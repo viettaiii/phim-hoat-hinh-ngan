@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý video</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; background: #f5f3f7; color: #2a1c2e; }
+  header { max-width: 900px; margin: 0 auto; padding: 24px 16px 8px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  #stats { color: #6f6275; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button, .btn { font: inherit; cursor: pointer; border: 1px solid #d6ccda; background: #fff; border-radius: 8px; padding: 6px 12px; color: inherit; text-decoration: none; }
+  button.on { background: #3b1f3f; border-color: #3b1f3f; color: #fff; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 16px 40px; }
+  article { display: grid; grid-template-columns: 190px 1fr; gap: 18px; background: #fff; border-radius: 14px; padding: 16px; margin-top: 16px; box-shadow: 0 1px 4px #0001; }
+  .media img, .media video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #ddd; display: block; }
+  .media { display: flex; flex-direction: column; gap: 8px; align-self: start; }
+  .media .btn { text-align: center; }
+  h2 { margin: 0; font-size: 18px; }
+  .date { color: #6f6275; font-size: 13px; }
+  .field { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .row button { padding: 2px 10px; font-size: 12px; }
+  input, textarea, select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid #d6ccda; border-radius: 8px; margin-top: 4px; background: #fff; color: inherit; }
+  textarea { resize: vertical; }
+  .platform { display: grid; grid-template-columns: 90px 130px 150px 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+  .platform input, .platform select { margin: 0; }
+  .platform select.done { background: #dff3e3; border-color: #8bc79a; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3b1f3f; color: #fff; padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    article { grid-template-columns: 1fr; }
+    .media { width: 190px; margin: 0 auto; }
+    .platform { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quản lý video</h1>
+  <div id="stats"></div>
+  <nav id="filters"></nav>
+</header>
+<main id="list"></main>
+<div id="toast"></div>
+<script>
+const PLATFORMS = ['TikTok', 'Facebook', 'YouTube'];
+const FILTERS = [['all', 'Tất cả', () => true], ...PLATFORMS.map(p => [p, 'Chưa đăng ' + p, v => v[p] !== 'Đã đăng'])];
+let videos = [], filter = 'all', saving = Promise.resolve(), timer;
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const media = path => '/media/' + path.split('/').map(encodeURIComponent).join('/');
+const today = () => new Date().toLocaleDateString('en-GB');
+function toast(text) {
+  const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(timer); timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function save(video, changes) {
+  Object.assign(video, changes);
+  saving = saving.then(async () => {
+    const r = await fetch('/api/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stt: video.STT, changes }) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    toast('Đã lưu');
+  }).catch(e => toast('Không lưu được: ' + e.message));
+  summary();
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Đã chép'); }
+  catch { toast('Không chép được, hãy bôi đen và chép tay'); }
+}
+function field(video, key, rows, label = key) {
+  const input = el(rows ? 'textarea' : 'input', { value: video[key] || '' });
+  if (rows) input.rows = rows;
+  input.onchange = () => save(video, { [key]: input.value });
+  input.setAttribute('aria-label', label);
+  const head = el('span', { className: 'row' }, label);
+  if (['Tiêu đề', 'Mô tả', 'Hashtag'].includes(key)) head.append(el('button', { type: 'button', textContent: 'Chép', onclick: () => copy(input.value) }));
+  return el('div', { className: 'field' }, head, input);
+}
+function platform(video, name) {
+  const status = el('select', {}, ...['Chưa', 'Đã đăng'].map(t => el('option', { value: t, textContent: t })));
+  status.value = video[name] === 'Đã đăng' ? 'Đã đăng' : 'Chưa';
+  const date = el('input', { value: video['Ngày đăng ' + name] || '', placeholder: 'Ngày đăng' });
+  const link = el('input', { value: video['Link ' + name] || '', placeholder: 'Dán link bài đăng' });
+  const paint = () => status.classList.toggle('done', status.value === 'Đã đăng');
+  status.onchange = () => {
+    date.value = status.value === 'Đã đăng' ? date.value || today() : '';
+    paint(); save(video, { [name]: status.value, ['Ngày đăng ' + name]: date.value });
+  };
+  date.onchange = () => save(video, { ['Ngày đăng ' + name]: date.value });
+  link.onchange = () => save(video, { ['Link ' + name]: link.value });
+  paint();
+  return el('div', { className: 'platform' }, el('strong', { textContent: name }), status, date, link);
+}
+function card(video) {
+  const side = el('div', { className: 'media' });
+  const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
+  if (video._video) {
+    side.append(el('video', { src: media(video._video), poster: thumb, controls: true, preload: 'none' }));
+    side.append(el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }));
+  } else if (thumb) side.append(el('img', { src: thumb, alt: '' }));
+  if (thumb) side.append(el('a', { className: 'btn', textContent: 'Tải thumbnail', href: thumb + '?download' }));
+  const body = el('div', {},
+    el('h2', { textContent: `${video.STT}. ${video.Video}` }),
+    el('div', { className: 'date', textContent: `Làm ngày ${video['Ngày làm']} · ${video['Thư mục']}` }),
+    field(video, 'Tiêu đề'), field(video, 'Mô tả', 3), field(video, 'Hashtag'),
+    el('div', { className: 'field', textContent: 'Đăng bài' }), ...PLATFORMS.map(p => platform(video, p)),
+    field(video, 'Lượt xem sau 7 ngày'), field(video, 'Ghi chú', 2));
+  return el('article', {}, side, body);
+}
+function summary() {
+  const done = p => videos.filter(v => v[p] === 'Đã đăng').length;
+  document.getElementById('stats').textContent = `${videos.length} video · ` + PLATFORMS.map(p => `${p}: đã đăng ${done(p)}/${videos.length}`).join(' · ');
+}
+function render() {
+  summary();
+  document.getElementById('filters').replaceChildren(...FILTERS.map(([id, text]) =>
+    el('button', { textContent: text, className: id === filter ? 'on' : '', onclick: () => { filter = id; render(); } })));
+  const shown = videos.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => Number(b.STT) - Number(a.STT));
+  document.getElementById('list').replaceChildren(...(shown.length ? shown.map(card) : [el('p', { textContent: 'Không có video nào.' })]));
+}
+async function load() {
+  await saving;
+  const r = await fetch('/api/videos');
+  const data = await r.json();
+  if (!r.ok) return toast('Không đọc được dữ liệu: ' + data.error);
+  if (JSON.stringify(data) !== JSON.stringify(videos)) { videos = data; render(); }
+}
+load();
+// Pick up rows added while the tab was in the background.
+addEventListener('focus', load);
+</script>
+</body>
+</html>

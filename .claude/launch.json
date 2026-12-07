@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "quan-ly-video", "runtimeExecutable": "node", "runtimeArgs": ["quan-ly-web/server.mjs"], "port": 4321 }
+  ]
+}
