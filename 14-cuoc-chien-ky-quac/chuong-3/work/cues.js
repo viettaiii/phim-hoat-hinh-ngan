@@ -1,0 +1,20 @@
+thunk(3, .8); squeak(30, .35, 900); boing(92); whoosh(129); thunk(145, .7); squeak(150, .3, 800); whoosh(227); ting(241, 784, .5);
+ting(286, 988, .4); ting(307, 1175, .4); ting(326, 1318, .4); whoosh(353); boing(361); thunk(399, .7);
+whoosh(446); thunk(455, .5); boing(481); thunk(522, .7); thunk(566, .7); whoosh(595); squeak(652, .3, 500);
+whoosh(688); for (let i = 0; i < 4; i++) squeak(708 + i * 6, .25, 700 + i * 90); whoosh(754); for (let i = 0; i < 4; i++) thunk(760 + i * 12, .4);
+whoosh(820); ting(842, 784, .45); ting(913, 1175, .35); whoosh(946); hiss(955, 50, .08); thunk(1016, 1);
+whoosh(1054); thunk(1061, 1.2); for (let f = 1064; f < 1146; f += 8) crunch(f, .55); squeak(1070, .4, 900); boing(1106);
+whoosh(1148); thunk(1202, .6); whoosh(1244); rumble(1250, 60, .25); thunk(1289, .9); ting(1295, 1760, .25);
+{ const o = sine(140, 30, .9), n = lp(.2); add(sfx, F(1322), .9, (s, u) => (o(u) + n() * 1.4) * Math.exp(-s * 4) * 1.8); }
+whoosh(1345, 1.6, .4); for (let i = 0; i < 4; i++) ting(1352 + i * 12, 784 + i * 196, .3);
+whoosh(1412); ting(1473, 1318, .4); squeak(1521, .3, 500); thunk(1558, .5); thunk(1596, 1.3); crunch(1598, .7);
+whoosh(1623); for (let i = 0; i < 5; i++) ting(1681 + i * 11, 1568 + i * 120, .4); whoosh(1741); boing(1752); thunk(1781, .9); thunk(1823, .9);
+whoosh(1866); for (let f = 1872; f < 1966; f += 11) thunk(f, .35); ting(1901, 988, .45);
+whoosh(1966); rumble(1975, 60, .3); thunk(2039, 1.3); whoosh(2082); thunk(2126, .9); thunk(2132, .9); for (let i = 0; i < 7; i++) thunk(2141 + i * 3, .25); for (let f = 2181; f < 2290; f += 13) thunk(f, .3);
+whoosh(2294); thunk(2329, .8); squeak(2354, .45, 800); thunk(2353, 1); whoosh(2386); ting(2396, 660, .3); squeak(2521, .3, 600); squeak(2556, .3, 900);
+whoosh(2584); thunk(2593, .8); whoosh(2636, .8, .5); thunk(2693, 1.3); whoosh(2710); ting(2752, 784, .35);
+whoosh(2864); ting(2875, 1047, .5); ting(2881, 1568, .5); whoosh(2922); ting(2933, 988, .35); thunk(2976, .7); whoosh(3010, .9, .4);
+whoosh(3076); ting(3089, 988, .4); ting(3134, 1318, .4); whoosh(3206); boing(3215); for (let i = 0; i < 12; i++) crunch(3256 + i * 2.5, .35); thunk(3263, 1);
+whoosh(3287); for (let i = 0; i < 5; i++) ting(3361 + i * 8, 1175 + i * 150, .25); whoosh(3416); ting(3426, 784, .4); thunk(3557, 1.1); ting(3560, 1568, .45);
+whoosh(3588); for (let f = 3602; f < 3668; f += 12) thunk(f, .25); whoosh(3673); thunk(3763, 1.3); squeak(3770, .35, 600);
+whoosh(3794); boing(3803); whoosh(3852); thunk(3895, .8); for (let i = 0; i < 6; i++) thunk(3928 + i * 4, .5); squeak(3935, .4, 1200);

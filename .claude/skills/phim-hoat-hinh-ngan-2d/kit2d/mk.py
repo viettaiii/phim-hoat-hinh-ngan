@@ -8,7 +8,8 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[2] if len(sys.argv) > 2 else '/Users/reo/Desktop/workspace/phim-hoat-hinh-ngan'
 spec = json.load(open(sys.argv[1], encoding='utf-8'))
 P = os.path.join(ROOT, spec['folder'])
-slug = spec['folder'][3:]
+parts = spec['folder'].strip('/').split('/')
+slug = '-'.join([parts[0][3:]] + parts[1:])  # chapters: <topic>-chuong-1
 assert os.path.exists(f'{P}/voice.mp3'), 'missing voice.mp3'
 for d in ('web', 'work', 'out', 'stills'):
     os.makedirs(os.path.join(P, d), exist_ok=True)

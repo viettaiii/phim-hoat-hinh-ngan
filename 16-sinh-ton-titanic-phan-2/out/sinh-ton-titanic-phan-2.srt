@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:03,267
+Trên tàu Titanic, bạn chọn lên thuyền hay về lấy tiền?
+
+2
+00:00:03,800 --> 00:00:04,300
+Đáp án đây.
+
+3
+00:00:04,800 --> 00:00:05,933
+Nếu bạn về lấy tiền.
+
+4
+00:00:06,467 --> 00:00:09,067
+Hành lang chật kín, nước dâng từng bậc thang.
+
+5
+00:00:09,533 --> 00:00:11,000
+Lúc bạn ôm túi tiền chạy ra,
+
+6
+00:00:11,333 --> 00:00:12,467
+thuyền gần như đã đi hết.
+
+7
+00:00:13,000 --> 00:00:16,333
+Tiền vẫn còn, nhưng tiền không giúp bạn nổi trên biển.
+
+8
+00:00:16,833 --> 00:00:17,867
+Còn nếu bạn lên thuyền.
+
+9
+00:00:18,167 --> 00:00:19,800
+Bạn run cầm cập giữa đêm đen.
+
+10
+00:00:20,100 --> 00:00:23,400
+2 giờ 20 sáng, con tàu không thể chìm... biến mất.
+
+11
+00:00:23,867 --> 00:00:25,633
+Quanh bạn vang lên tiếng kêu cứu.
+
+12
+00:00:26,000 --> 00:00:26,900
+Thuyền vẫn còn chỗ.
+
+13
+00:00:27,367 --> 00:00:28,700
+Quay lại, hay chèo đi?
+
+14
+00:00:29,133 --> 00:00:31,800
+Ngoài đời, phần lớn các thuyền đã không quay lại.
+
+15
+00:00:32,233 --> 00:00:34,433
+Khoảng 4 giờ sáng, tàu Carpathia tới.
+
+16
+00:00:34,633 --> 00:00:35,567
+Bạn sống rồi!
+
+17
+00:00:35,833 --> 00:00:39,200
+Nhưng khoảng 1.500 người đã không được may mắn như vậy.
+
+18
+00:00:39,633 --> 00:00:41,833
+Nếu là bạn, bạn có quay lại cứu họ không?
+

@@ -218,3 +218,14 @@ Các quy tắc, kế hoạch cảnh và mức âm lượng ở trên vẫn áp d
 - `story.js` xuất SHOTS, `shotAt`, `camAt`, `dofAt`, LIGHTS/`lightFor`, `worldAt`, `actorsAt(f, T)`, `fxAt(f, T)`; tất cả là hàm thuần theo khung hình.
 - `render.mjs`: Playwright → `renderFrame(f)` → `toDataURL('image/jpeg', .95)` → `frames/f0000.jpg`.
 - `mix.py`: khóa mức theo gated RMS. `finish.sh`: gain tuyến tính, giới hạn đỉnh, mã hóa, kiểm tra.
+
+## Video dài (10 phút trở lên, khung dọc 9:16)
+Mẫu đã chạy thật: `14-cuoc-chien-ky-quac/` (5 chương, khoảng 11 phút).
+- **Chia chương 2-2,5 phút.** Mỗi chương một file kịch bản `chuong-N.txt`, một file giọng `chuong-N.mp3` và một thư mục `chuong-N/`. Chương cuối câu hé lộ chương sau.
+- **Dựng thử chương 1 trước** để người dùng duyệt phong cách rồi mới làm tiếp. Nói số **từ** (đừng nói "tiếng", dễ bị hiểu là giờ).
+- **Canh thời gian:** `kit2d/align.py voice.mp3 chuong-N.txt work/phrases.json` khớp cụm câu theo dấu câu với khoảng lặng.
+- **Dùng chung:** `chung.js` (nhân vật, đạo cụ) ghép với `chuong-N/work/shots.js`; âm thanh ở `work/cues.js`. `build.py N` tạo phụ đề (tối đa 11 từ một dòng, năm viết bằng số) và dự án. Chép `build.py`, `chung.js`, `join.py` từ mẫu rồi sửa tên và bảng năm.
+- **Render:** khoảng 4.000 khung hình mỗi chương; chạy nền rồi viết chương kế tiếp. Sửa một cảnh thì chỉ render lại đoạn khung hình đó rồi chạy `finish.sh`.
+- **Ghép:** `join.py` nối 5 MP4 (không mã hóa lại hình) và gộp `.srt` vào `out/`, nơi web quản lý đọc `*-sub.mp4`.
+- Giới hạn đỉnh trong `finish.sh` đặt `limit=0.71` để sau khi mã hóa AAC đỉnh không vượt −1 dBFS.
+- Chữ to "..." bằng Arial trông như ô vuông: vẽ chấm tròn. Chữ đặt cao trong cảnh có zoom dễ bị cắt: kiểm tra ảnh tĩnh ở khung zoom lớn nhất.
