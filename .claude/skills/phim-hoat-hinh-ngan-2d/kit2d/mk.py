@@ -21,7 +21,7 @@ def fill(src, dst, **values):
         s = s.replace(f'__{k}__', str(v))
     open(f'{P}/{dst}', 'w', encoding='utf-8').write(s)
 
-for n in ('web/art.js', 'web/rats.js', 'web/cats.js', 'web/common.js', 'render.mjs', 'sheet.sh'):
+for n in ('web/art.js', 'web/rats.js', 'web/cats.js', 'web/common.js', 'render.mjs', 'sheet.sh', 'check.mjs'):
     shutil.copy(f'{KIT}/{n}', f'{P}/{n}')
 for page, last in (('index', 'subs'), ('thumb', 'thumb')):
     tags = ''.join(f'<script src="{n}.js"></script>\n' for n in ('art', 'rats', 'cats', 'common', 'film', last))

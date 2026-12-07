@@ -62,8 +62,19 @@ Hỏi thêm độ dài mong muốn nếu chưa biết. Mặc định 20-30 giây
 - Chuyện nào kể như sự thật thì phải tìm kiếm trên web để kiểm chứng các chi tiết chính trước khi đề xuất. Không trình bày giai thoại lan truyền như sự thật; nếu người dùng vẫn muốn, mở đầu bằng "Tương truyền rằng".
 - Không lấy người còn sống làm trò cười, không máu me, không chính trị.
 
+## Dạng "Bạn chọn gì?" (người xem là người trong cuộc)
+Người dùng muốn nội dung hồi hộp, có trải nghiệm. Mẫu đã dựng: `15-sinh-ton-titanic/` và `16-sinh-ton-titanic-phan-2/`. Chưa có số liệu lượt xem: sau 7 ngày so với video kể chuyện rồi mới quyết định làm tiếp.
+- Xưng "bạn", dài 35-45 giây. Mở đầu ném người xem vào tình huống có hạn giờ.
+- Hai lần chọn A/B, nút to giữa màn hình hiện đúng lúc giọng đọc chữ "A", "B". Đồng hồ đếm ngược cố định trên cùng.
+- Phần 1 dừng ở lựa chọn và hẹn phần 2; phần 2 nhắc lại lựa chọn trong 3 giây rồi trả lời. Viết phần 2 ngay, và dặn đăng cách phần 1 1-2 ngày, ghim bình luận ở phần 1.
+- Thảm họa có người chết thật: hồi hộp bằng lựa chọn, không đùa trên cái chết, không vẽ người chết; đoạn tưởng niệm ngừng nhạc, không pháo giấy.
+- Tách rõ phần có thật và phần dựng ra khi báo cáo.
+
+## Khán giả
+Đang nhắm (đề xuất, chưa có số liệu) người Việt khoảng 13-35 tuổi. Không coi là nội dung thiếu nhi: khi đăng YouTube gợi ý chọn "không dành cho trẻ em".
+
 ## Giai đoạn 3: Kịch bản (sau khi người dùng chọn)
-Chỉ viết lời dẫn (không chèn chỉ dẫn sân khấu vào lời đọc). Ước tính khoảng 4 tiếng mỗi giây: 20 giây ≈ 80 tiếng, 30 giây ≈ 120, 60 giây ≈ 240. Đây là con số ước lượng: sau bản thu đầu tiên, đo lại tốc độ thật của giọng đó và dùng cho các lần sau.
+Chỉ viết lời dẫn (không chèn chỉ dẫn sân khấu vào lời đọc). Giọng đang dùng (ElevenLabs "Ethan") đọc khoảng 3,3-3,7 từ mỗi giây: 20 giây ≈ 70 từ, 40 giây ≈ 136, 60 giây ≈ 200. Đổi giọng thì đo lại. Khi nói với người dùng, đếm bằng "từ", đừng nói "tiếng" (dễ bị hiểu là giờ).
 
 Công thức:
 1. **Câu móc** (câu đầu tiên, không rào đón): sự thật khó tin.
@@ -83,6 +94,22 @@ Sau đó trả lời gồm:
 - Lời nhờ: **"Bạn tải file giọng đọc lên, mình sẽ làm video hoàn chỉnh."**
 
 Giữ lại bản kịch bản cuối vì nó dùng để canh thời gian ở Giai đoạn 4. Nếu người dùng thu bản đã sửa, xin lại văn bản cuối.
+
+## Bảng kiểm 3 giây đầu và đoạn kết (soát trước khi render)
+Gợi ý lấy từ các bài hướng dẫn về giữ chân người xem, chưa có số liệu của kênh này để xác nhận.
+
+**3 giây đầu (khung 0-90):**
+- Khung 0 đã là chuyện giật mình nhất, có chuyển động ngay; không mở bằng cảnh nền trống hay bảng tựa đứng yên.
+- Có chữ to 2-5 từ đọc được khi tắt tiếng, đặt trên phụ đề, không che mặt.
+- Câu đầu không rào đón ("hôm nay mình kể..."), nghe một mình đã muốn biết tiếp.
+- Hình đổi ít nhất một lần trong 3 giây (đẩy máy, vật rơi vào, đổi cỡ cảnh).
+
+**Đoạn kết:**
+- Video kể chuyện: nếu hợp, câu cuối dẫn ngược về câu đầu để xem lại liền mạch; đừng ép khi nó làm yếu cú lật.
+- Dạng "Bạn chọn gì?": kết bằng câu hỏi và hẹn phần sau.
+- Không kéo thêm cảnh chào hay xin theo dõi sau cú lật.
+
+**Giữa các video:** đổi bối cảnh, cấu trúc và kiểu kết so với 2 video gần nhất, tránh na ná theo khuôn.
 
 ## Giai đoạn 4: Dựng video (sau khi có giọng đọc)
 Từ đây làm liền mạch. Chỉ hỏi lại khi không canh được thời gian.
@@ -181,11 +208,11 @@ Viết lại bảng cue theo câu chuyện, giữ nguyên các bộ tổng hợp
 Dùng bộ 2D `kit2d/` trong thư mục skill (đã chạy thật qua nhiều video). Chỉ cần Node (có sẵn `WebSocket`), Google Chrome trên macOS, ffmpeg và Python 3; không cài gói nào. Phong cách này **không có thế giới 3D**.
 
 Mỗi video:
-1. Đo khoảng lặng: `ffmpeg -i voice.mp3 -af silencedetect=noise=-35dB:d=0.12 -f null -`, rồi khớp tay các đoạn có tiếng với cụm câu trong kịch bản.
+1. Canh thời gian: `python3 <skill>/kit2d/align.py voice.mp3 script.txt work/phrases.json`. Đối chiếu với `ffmpeg -i voice.mp3 -af silencedetect=noise=-35dB:d=0.12 -f null -`: câu rất ngắn đứng cạnh câu dài hay bị lệch (một cụm kéo qua cả khoảng lặng), khi đó sửa tay `phrases.json` và nhờ người dùng nghe lại đúng đoạn ấy.
 2. Viết spec JSON `{folder, total, stop, key, subs: [[khung đầu, khung cuối, chữ]], cues}`. `total` = round(giây × 30), `stop` = khung bắt đầu câu lật, `key` = hệ số cao độ nhạc (0,8-1,26, mỗi video một số), `cues` = các lệnh SFX (`whoosh`, `thunk`, `ting`, `boing`, `crunch`, `rumble`, `squeak`, `hiss`, `meow`).
 3. `python3 <skill>/kit2d/mk.py spec.json` tạo web, phụ đề, `.srt`, `sound.mjs`, `finish.sh` trong thư mục video (đã phải có `voice.mp3`).
 4. Viết `web/film.js` (gọi `film(shots, flashes)`) và `web/thumb.js` (gán `window.renderFrame`). Hàm dùng chung ở `web/common.js`: `camera`, `view`, `shake`, `pop`, `card`, `hall`, `outdoors`, `LOOK`/`HATS`, voi, lợn, thuyền, cọc, sông, cờ, bát, lọ, đá. Nhân vật mới: thêm vào `LOOK` ngay trong `film.js`.
-5. `node render.mjs stills/a "5,80,..."` rồi `sh sheet.sh stills/a stills/sheet.jpg 4` để kiểm tra; sau đó `node render.mjs frames "0-<N-1>"`, `node sound.mjs`, `bash finish.sh`.
+5. `node render.mjs stills/a "5,80,..."` rồi `sh sheet.sh stills/a stills/sheet.jpg 4` để kiểm tra. Chạy thêm `node check.mjs` (và `PAGE=web/thumb.html node check.mjs`) để tìm chữ bị cắt ở mép hoặc bị che; xem từng ảnh trong `stills/check/`, sửa lỗi thật (che có chủ ý thì bỏ qua). Công cụ chỉ soát chữ, không thấy mặt hay đạo cụ bị che, nên vẫn phải xem ảnh. Sau đó `node render.mjs frames "0-<N-1>"`, `node sound.mjs`, `bash finish.sh`.
 6. Thumbnail: `PAGE=web/thumb.html node render.mjs stills/thumb "0"` rồi chép ra `out/thumbnail.jpg`.
 
 Hàm vẽ nào hay và dùng lại được thì bổ sung vào `kit2d/web/common.js`.
@@ -198,9 +225,13 @@ Hàm vẽ nào hay và dùng lại được thì bổ sung vào `kit2d/web/commo
 - Khung đầu phóng to làm đạo cụ chui xuống dưới phụ đề (y≈1560).
 - Bộ đếm hoặc bảng chữ bị cắt khi máy phóng to: đặt trong tọa độ màn hình.
 - Bong bóng thoại che mặt; trang phục dễ thành định kiến về một nhóm người.
-- Đỉnh âm vượt −1 dBFS: `alimiter=limit=0.76` trong `finish.sh`.
+- Đỉnh âm vượt −1 dBFS sau khi mã hóa AAC: đổi `alimiter=limit=0.76` thành `0.71` trong `finish.sh`.
+- Nhân vật nhỏ đặt sát đáy khung (y > 1480) bị phụ đề đè: nâng lên hoặc thu nhỏ.
+- Huy hiệu hay đồng hồ cố định ở trên cùng (y≈215) che bảng chữ của cảnh khi máy phóng to: đặt bảng thấp hơn, từ y≈560.
+- Cảnh kết chỉ có nút và chữ dễ đứng hình: thêm zoom chậm và cho vật nền trôi.
+- Chạy lại `mk.py` sẽ ghi đè `finish.sh` và các file web: gói bước tạo dự án, chép `film.js` và sửa `limit` vào một `build.py` (mẫu `15-sinh-ton-titanic/build.py`).
 
-Chi tiết tự thêm trên hình (năm, số liệu, lời thoại đùa) mà kịch bản không có: kiểm chứng, hoặc báo rõ với người dùng là chi tiết thêm.
+Chi tiết tự thêm trên hình (năm, số liệu, lời thoại đùa) mà kịch bản không có: kiểm chứng, hoặc báo rõ với người dùng là chi tiết thêm. Các nguồn ghi số khác nhau thì dùng cách nói bao được hết ("chưa tới ba mươi người"), không chọn bừa một số.
 
 Các quy tắc, kế hoạch cảnh và mức âm lượng ở trên vẫn áp dụng.
 
