@@ -1,0 +1,7 @@
+[curious] Hơn hai nghìn năm trước, có người đo được Trái Đất bằng một cái bóng.
+[storytelling] Ở thành Syene, giữa trưa ngày hạ chí, cây gậy dựng thẳng gần như không có bóng.
+[surprised] Cùng lúc đó, ở Alexandria, cây gậy lại đổ bóng.
+[suspicious] Ông Eratosthenes nghĩ: mặt đất mà phẳng thì đâu thể thế.
+[storytelling] Ông đo góc bóng, được một phần năm mươi vòng tròn.
+[excited] Vậy lấy khoảng cách hai thành nhân năm mươi, là ra cả vòng Trái Đất!
+[mischievously] Chẳng cần đi vòng quanh thế giới... chỉ cần để ý một cây gậy.

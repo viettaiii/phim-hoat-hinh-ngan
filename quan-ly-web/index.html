@@ -28,6 +28,11 @@
   .platform { display: grid; grid-template-columns: 90px 130px 150px 1fr; gap: 8px; align-items: center; margin-top: 8px; }
   .platform input, .platform select { margin: 0; }
   .platform select.done { background: #dff3e3; border-color: #8bc79a; }
+  article.draft { grid-template-columns: 1fr; }
+  pre { white-space: pre-wrap; font: inherit; background: #f7f4f9; border-radius: 8px; padding: 10px 12px; margin: 6px 0 0; }
+  .drop { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 14px; border: 2px dashed #c3b3ca; border-radius: 10px; }
+  .drop.over { background: #efe6f3; border-color: #3b1f3f; }
+  .drop input { border: 0; padding: 0; margin: 0; }
   #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3b1f3f; color: #fff; padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.show { opacity: 1; }
   @media (max-width: 640px) {
@@ -47,8 +52,9 @@
 <div id="toast"></div>
 <script>
 const PLATFORMS = ['TikTok', 'Facebook', 'YouTube'];
-const FILTERS = [['all', 'Tất cả', () => true], ...PLATFORMS.map(p => [p, 'Chưa đăng ' + p, v => v[p] !== 'Đã đăng'])];
-let videos = [], filter = 'all', saving = Promise.resolve(), timer;
+const stage = v => v._video ? 'Đã có video' : v._voice ? 'Đã có giọng, chờ dựng' : 'Chờ giọng đọc';
+const FILTERS = [['voice', 'Chờ giọng', v => stage(v) === 'Chờ giọng đọc'], ['build', 'Chờ dựng', v => stage(v) === 'Đã có giọng, chờ dựng'], ['todo', 'Chưa đăng', v => PLATFORMS.some(p => v[p] !== 'Đã đăng')], ['all', 'Tất cả', () => true], ...PLATFORMS.map(p => [p, 'Chưa đăng ' + p, v => v[p] !== 'Đã đăng'])];
+let videos = [], filter = 'todo', saving = Promise.resolve(), timer;
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const media = path => '/media/' + path.split('/').map(encodeURIComponent).join('/');
@@ -94,17 +100,50 @@ function platform(video, name) {
   paint();
   return el('div', { className: 'platform' }, el('strong', { textContent: name }), status, date, link);
 }
+function scriptBox(title, text) {
+  return el('div', { className: 'field' },
+    el('span', { className: 'row' }, title, el('button', { type: 'button', textContent: 'Chép', onclick: () => copy(text) })),
+    el('pre', { textContent: text }));
+}
+async function upload(video, file) {
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (video._voice && !confirm(`Video ${video.STT} đã có giọng đọc. Thay bằng file mới? (bản cũ vẫn được giữ lại)`)) return;
+  toast('Đang tải lên...');
+  const r = await fetch(`/api/voice?stt=${encodeURIComponent(video.STT)}&ext=${encodeURIComponent(ext)}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file });
+  if (!r.ok) return toast((await r.json()).error);
+  await load();
+  toast(`Đã lưu giọng cho video ${video.STT}`);
+}
+function voiceBox(video) {
+  const input = el('input', { type: 'file', accept: '.mp3,.wav,.m4a' });
+  input.onchange = () => upload(video, input.files[0]);
+  const box = el('div', { className: 'drop' },
+    el('strong', { textContent: video._voice ? 'Giọng đọc đã tải lên (chọn file khác để thay)' : 'Tải giọng đọc: chọn hoặc kéo file vào đây' }), input);
+  if (video._voice) box.append(el('audio', { src: media(video._voice), controls: true, preload: 'none' }));
+  box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
+  box.ondragleave = () => box.classList.remove('over');
+  box.ondrop = e => { e.preventDefault(); box.classList.remove('over'); upload(video, e.dataTransfer.files[0]); };
+  return box;
+}
 function card(video) {
+  const heading = [
+    el('h2', { textContent: `${video.STT}. ${video.Video}` }),
+    el('div', { className: 'date', textContent: `${stage(video)} · ${video['Thư mục']}` })];
+  // Not built yet: only the script and the voice upload matter.
+  if (!video._video) {
+    const body = el('div', {}, ...heading);
+    if (video._tagged) body.append(scriptBox('Kịch bản gắn thẻ (dán vào ElevenLabs v3)', video._tagged));
+    if (video._script) body.append(scriptBox('Kịch bản sạch (nếu tự thu)', video._script));
+    body.append(voiceBox(video));
+    return el('article', { className: 'draft' }, body);
+  }
   const side = el('div', { className: 'media' });
   const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
-  if (video._video) {
-    side.append(el('video', { src: media(video._video), poster: thumb, controls: true, preload: 'none' }));
-    side.append(el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }));
-  } else if (thumb) side.append(el('img', { src: thumb, alt: '' }));
+  side.append(el('video', { src: media(video._video), poster: thumb, controls: true, preload: 'none' }));
+  side.append(el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }));
   if (thumb) side.append(el('a', { className: 'btn', textContent: 'Tải thumbnail', href: thumb + '?download' }));
-  const body = el('div', {},
-    el('h2', { textContent: `${video.STT}. ${video.Video}` }),
-    el('div', { className: 'date', textContent: `Làm ngày ${video['Ngày làm']} · ${video['Thư mục']}` }),
+  const body = el('div', {}, ...heading,
     field(video, 'Tiêu đề'), field(video, 'Mô tả', 3), field(video, 'Hashtag'),
     el('div', { className: 'field', textContent: 'Đăng bài' }), ...PLATFORMS.map(p => platform(video, p)),
     field(video, 'Lượt xem sau 7 ngày'), field(video, 'Ghi chú', 2));
@@ -117,8 +156,8 @@ function summary() {
 function render() {
   summary();
   document.getElementById('filters').replaceChildren(...FILTERS.map(([id, text]) =>
-    el('button', { textContent: text, className: id === filter ? 'on' : '', onclick: () => { filter = id; render(); } })));
-  const shown = videos.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => Number(b.STT) - Number(a.STT));
+    el('button', { textContent: `${text} (${videos.filter(FILTERS.find(f => f[0] === id)[2]).length})`, className: id === filter ? 'on' : '', onclick: () => { filter = id; render(); } })));
+  const shown = videos.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => !!b._video - !!a._video || (a._video ? -1 : 1) * (Number(a.STT) - Number(b.STT)));
   document.getElementById('list').replaceChildren(...(shown.length ? shown.map(card) : [el('p', { textContent: 'Không có video nào.' })]));
 }
 async function load() {
@@ -128,6 +167,8 @@ async function load() {
   if (!r.ok) return toast('Không đọc được dữ liệu: ' + data.error);
   if (JSON.stringify(data) !== JSON.stringify(videos)) { videos = data; render(); }
 }
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => e.preventDefault());
 load();
 // Pick up rows added while the tab was in the background.
 addEventListener('focus', load);

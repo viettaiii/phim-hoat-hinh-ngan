@@ -9,7 +9,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(process.env.DATA_DIR || join(HERE, '..'));
 const CSV = join(ROOT, 'QUAN-LY.csv');
 const PORT = Number(process.env.PORT || 4321);
-const MEDIA = { '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4' };
+const MEDIA = { '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4' };
+const FOLDER = /^\d{2}-[a-z0-9-]+$/;
+const VOICE_EXT = ['mp3', 'wav', 'm4a'];
 const EDITABLE = ['Tiêu đề', 'Mô tả', 'Hashtag', 'TikTok', 'Ngày đăng TikTok', 'Link TikTok', 'Facebook', 'Ngày đăng Facebook', 'Link Facebook', 'YouTube', 'Ngày đăng YouTube', 'Link YouTube', 'Lượt xem sau 7 ngày', 'Ghi chú'];
 
 function parse(text) {
@@ -44,6 +46,32 @@ function videoOf(folder) {
   return pick ? `${folder}/out/${pick}` : '';
 }
 
+const readText = path => existsSync(path) ? readFileSync(path, 'utf8') : '';
+const voiceOf = folder => { const ext = FOLDER.test(folder) && VOICE_EXT.find(e => existsSync(join(ROOT, folder, `voice.${e}`))); return ext ? `${folder}/voice.${ext}` : ''; };
+function details(row) {
+  const folder = row['Thư mục'], ok = FOLDER.test(folder);
+  return { ...row, _video: videoOf(folder), _voice: voiceOf(folder), _script: ok ? readText(join(ROOT, folder, 'script.txt')) : '', _tagged: ok ? readText(join(ROOT, folder, 'script-the.txt')) : '' };
+}
+// Check the first bytes so only real audio is stored.
+const looksLike = { mp3: b => b.subarray(0, 3).toString() === 'ID3' || b[0] === 0xff && (b[1] & 0xe0) === 0xe0, wav: b => b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WAVE', m4a: b => b.subarray(4, 8).toString() === 'ftyp' };
+function receiveVoice(req, res, url) {
+  const ext = url.searchParams.get('ext'), row = load().rows.find(r => r.STT === url.searchParams.get('stt'));
+  if (!VOICE_EXT.includes(ext)) return json(res, 400, { error: 'Chỉ nhận file mp3, wav hoặc m4a' });
+  if (!row || !FOLDER.test(row['Thư mục']) || !existsSync(join(ROOT, row['Thư mục']))) return json(res, 404, { error: 'Không tìm thấy thư mục video' });
+  const chunks = []; let size = 0;
+  req.on('data', d => { size += d.length; if (size > 30e6) req.destroy(); else chunks.push(d); });
+  req.on('end', () => {
+    try {
+      const data = Buffer.concat(chunks), dir = join(ROOT, row['Thư mục']);
+      if (!looksLike[ext](data)) return json(res, 400, { error: 'File này không phải ' + ext });
+      // keep earlier takes instead of overwriting them
+      for (const e of VOICE_EXT) if (existsSync(join(dir, `voice.${e}`))) renameSync(join(dir, `voice.${e}`), join(dir, `voice-cu-${Date.now()}.${e}`));
+      writeFileSync(join(dir, `voice.${ext}`), data);
+      json(res, 200, { ok: true });
+    } catch (e) { json(res, 500, { error: e.message }); }
+  });
+}
+
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 
 createServer((req, res) => {
@@ -56,7 +84,11 @@ createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, 'index.html')));
     }
-    if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(r => ({ ...r, _video: videoOf(r['Thư mục']) })));
+    if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
+    if (req.method === 'POST' && url.pathname === '/api/voice') {
+      if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });
+      return receiveVoice(req, res, url);
+    }
     if (req.method === 'POST' && url.pathname === '/api/update') {
       if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });
       const chunks = []; let size = 0;

@@ -1,0 +1,6 @@
+# Tạo lại được từ mã nguồn và file giọng
+frames/
+stills/
+**/work/*.wav
+*.mp4
+.DS_Store
