@@ -1,6 +1,6 @@
 ---
 name: phim-hoat-hinh-ngan-2d
-description: Bản 2D đang dùng để làm video hoạt hình ngắn tiếng Việt trong dự án này. Có phụ đề, nhạc và hiệu ứng, thư mục đánh số, nhận giọng qua web, dựng lô bằng sub agent, thumbnail, bài đăng và bảng theo dõi. Ưu tiên dùng bản này thay cho phim-hoat-hinh-ngan (bản gốc để tham chiếu).
+description: Bản sao để thử cải tiến (màu sắc, phông chữ, series) của skill phim-hoat-hinh-ngan. Chỉ dùng khi người dùng gọi đích danh phim-hoat-hinh-ngan-2d hoặc nói muốn thử bản mới; mọi yêu cầu làm video khác dùng phim-hoat-hinh-ngan.
 ---
 
 # Phim hoạt hình ngắn: ý tưởng → kịch bản → giọng đọc → MP4 hoàn chỉnh
