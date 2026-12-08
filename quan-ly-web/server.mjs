@@ -5,6 +5,7 @@ import { createReadStream, existsSync, readdirSync, readFileSync, renameSync, st
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DAYS, FOLDER, clean, load as loadFrom, plan } from './don.mjs';
+import { EDITABLE } from './js/config.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(process.env.DATA_DIR || join(HERE, '..'));
@@ -12,7 +13,6 @@ const CSV = join(ROOT, 'QUAN-LY.csv');
 const PORT = Number(process.env.PORT || 4321);
 const MEDIA = { '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4' };
 const VOICE_EXT = ['mp3', 'wav', 'm4a'];
-const EDITABLE = ['Tiêu đề', 'Mô tả', 'Hashtag', 'TikTok', 'Ngày đăng TikTok', 'Link TikTok', 'Facebook', 'Ngày đăng Facebook', 'Link Facebook', 'YouTube', 'Ngày đăng YouTube', 'Link YouTube', 'Lượt xem sau 7 ngày', 'Ghi chú'];
 
 const quote = v => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
 const load = () => loadFrom(ROOT);
@@ -34,7 +34,7 @@ const readText = path => existsSync(path) ? readFileSync(path, 'utf8') : '';
 const voiceOf = folder => { const ext = FOLDER.test(folder) && VOICE_EXT.find(e => existsSync(join(ROOT, folder, `voice.${e}`))); return ext ? `${folder}/voice.${ext}` : ''; };
 function details(row) {
   const folder = row['Thư mục'], ok = FOLDER.test(folder);
-  return { ...row, _video: videoOf(folder), _voice: voiceOf(folder), _script: ok ? readText(join(ROOT, folder, 'script.txt')) : '', _tagged: ok ? readText(join(ROOT, folder, 'script-the.txt')) : '' };
+  return { ...row, _video: videoOf(folder), _voice: voiceOf(folder), _silent: ok && /"silent"\s*:\s*true/.test(readText(join(ROOT, folder, 'video.json'))), _script: ok ? readText(join(ROOT, folder, 'script.txt')) : '', _tagged: ok ? readText(join(ROOT, folder, 'script-the.txt')) : '' };
 }
 // Check the first bytes so only real audio is stored.
 const looksLike = { mp3: b => b.subarray(0, 3).toString() === 'ID3' || b[0] === 0xff && (b[1] & 0xe0) === 0xe0, wav: b => b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WAVE', m4a: b => b.subarray(4, 8).toString() === 'ftyp' };
@@ -68,8 +68,13 @@ createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, 'index.html')));
     }
+    // the page's own files only: app.css and js/**.mjs
+    if (req.method === 'GET' && /^\/(app\.css|js\/(pages\/)?[a-z-]+\.mjs)$/.test(url.pathname) && existsSync(join(HERE, url.pathname))) {
+      res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(readFileSync(join(HERE, url.pathname)));
+    }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
-    if (req.method === 'GET' && url.pathname === '/api/clean') return json(res, 200, { days: DAYS, items: plan(ROOT).map(({ files, ...v }) => v) });
+    if (req.method === 'GET' && url.pathname === '/api/clean') return json(res, 200, { days: DAYS, items: plan(ROOT).map(({ files, ...v }) => ({ ...v, count: files.length })) });
     if (req.method === 'POST' && url.pathname === '/api/clean') {
       if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });
       return json(res, 200, { items: clean(ROOT).map(({ files, ...v }) => v) });
@@ -87,7 +92,10 @@ createServer((req, res) => {
           const { stt, changes } = JSON.parse(Buffer.concat(chunks).toString('utf8'));
           const data = load(), row = data.rows.find(r => r.STT === stt);
           if (!row) return json(res, 404, { error: 'Không tìm thấy video ' + stt });
-          for (const [k, v] of Object.entries(changes)) if (EDITABLE.includes(k) && data.head.includes(k)) row[k] = String(v);
+          for (const [k, v] of Object.entries(changes)) if (EDITABLE.includes(k)) {
+            if (!data.head.includes(k)) data.head.push(k);
+            row[k] = String(v);
+          }
           save(data);
           json(res, 200, { ok: true });
         } catch (e) { json(res, 500, { error: e.message }); }

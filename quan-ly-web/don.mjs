@@ -5,10 +5,11 @@
 import { existsSync, lstatSync, readdirSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NAMES as PLATFORMS } from './js/config.mjs';
 
 export const DAYS = 2;
 export const FOLDER = /^\d{2}-[a-z0-9-]+$/;
-const PLATFORMS = ['TikTok', 'Facebook', 'YouTube'];
+
 
 export function parse(text) {
   const rows = [[]]; let cell = '', quoted = false;
