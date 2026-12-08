@@ -4,34 +4,18 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DAYS, FOLDER, clean, load as loadFrom, plan } from './don.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(process.env.DATA_DIR || join(HERE, '..'));
 const CSV = join(ROOT, 'QUAN-LY.csv');
 const PORT = Number(process.env.PORT || 4321);
 const MEDIA = { '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4' };
-const FOLDER = /^\d{2}-[a-z0-9-]+$/;
 const VOICE_EXT = ['mp3', 'wav', 'm4a'];
 const EDITABLE = ['Tiêu đề', 'Mô tả', 'Hashtag', 'TikTok', 'Ngày đăng TikTok', 'Link TikTok', 'Facebook', 'Ngày đăng Facebook', 'Link Facebook', 'YouTube', 'Ngày đăng YouTube', 'Link YouTube', 'Lượt xem sau 7 ngày', 'Ghi chú'];
 
-function parse(text) {
-  const rows = [[]]; let cell = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
-    else if (c === '"') quoted = true;
-    else if (c === ',' || c === ';' && rows.length === 1 && !text.slice(0, i).includes(',')) { rows.at(-1).push(cell); cell = ''; }
-    else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
-    else if (c !== '\r') cell += c;
-  }
-  if (cell || rows.at(-1).length) rows.at(-1).push(cell);
-  return rows.filter(r => r.some(v => v !== ''));
-}
 const quote = v => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
-function load() {
-  const [head, ...body] = parse(readFileSync(CSV, 'utf8').replace(/^﻿/, ''));
-  return { head, rows: body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))) };
-}
+const load = () => loadFrom(ROOT);
 function save({ head, rows }) {
   const text = [head, ...rows.map(r => head.map(h => r[h] ?? ''))].map(r => r.map(quote).join(',')).join('\r\n') + '\r\n';
   writeFileSync(CSV + '.tmp', '﻿' + text);
@@ -85,6 +69,11 @@ createServer((req, res) => {
       return res.end(readFileSync(join(HERE, 'index.html')));
     }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
+    if (req.method === 'GET' && url.pathname === '/api/clean') return json(res, 200, { days: DAYS, items: plan(ROOT).map(({ files, ...v }) => v) });
+    if (req.method === 'POST' && url.pathname === '/api/clean') {
+      if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });
+      return json(res, 200, { items: clean(ROOT).map(({ files, ...v }) => v) });
+    }
     if (req.method === 'POST' && url.pathname === '/api/voice') {
       if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });
       return receiveVoice(req, res, url);

@@ -35,6 +35,9 @@
   .drop input { border: 0; padding: 0; margin: 0; }
   #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3b1f3f; color: #fff; padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.show { opacity: 1; }
+  h3 { margin: 22px 0 0; font-size: 16px; }
+  .post { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 12px; padding: 10px; margin-top: 8px; box-shadow: 0 1px 4px #0001; }
+  .post img { width: 54px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; }
   @media (max-width: 640px) {
     article { grid-template-columns: 1fr; }
     .media { width: 190px; margin: 0 auto; }
@@ -52,8 +55,10 @@
 <div id="toast"></div>
 <script>
 const PLATFORMS = ['TikTok', 'Facebook', 'YouTube'];
-const stage = v => v._video ? 'Đã có video' : v._voice ? 'Đã có giọng, chờ dựng' : 'Chờ giọng đọc';
-const FILTERS = [['voice', 'Chờ giọng', v => stage(v) === 'Chờ giọng đọc'], ['build', 'Chờ dựng', v => stage(v) === 'Đã có giọng, chờ dựng'], ['todo', 'Chưa đăng', v => PLATFORMS.some(p => v[p] !== 'Đã đăng')], ['all', 'Tất cả', () => true], ...PLATFORMS.map(p => [p, 'Chưa đăng ' + p, v => v[p] !== 'Đã đăng'])];
+const posted = v => PLATFORMS.some(p => v[p] === 'Đã đăng');
+const built = v => !!v._video || posted(v);
+const stage = v => v._video ? 'Đã có video' : posted(v) ? 'Đã đăng, đã dọn file video' : v._voice ? 'Đã có giọng, chờ dựng' : 'Chờ giọng đọc';
+const FILTERS = [['voice', 'Chờ giọng', v => stage(v) === 'Chờ giọng đọc'], ['build', 'Chờ dựng', v => stage(v) === 'Đã có giọng, chờ dựng'], ['todo', 'Chưa đăng', v => PLATFORMS.some(p => v[p] !== 'Đã đăng')], ['days', 'Theo ngày đăng', posted], ['all', 'Tất cả', () => true], ...PLATFORMS.map(p => [p, 'Chưa đăng ' + p, v => v[p] !== 'Đã đăng'])];
 let videos = [], filter = 'todo', saving = Promise.resolve(), timer;
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -131,7 +136,7 @@ function card(video) {
     el('h2', { textContent: `${video.STT}. ${video.Video}` }),
     el('div', { className: 'date', textContent: `${stage(video)} · ${video['Thư mục']}` })];
   // Not built yet: only the script and the voice upload matter.
-  if (!video._video) {
+  if (!video._video && !posted(video)) {
     const body = el('div', {}, ...heading);
     if (video._tagged) body.append(scriptBox('Kịch bản gắn thẻ (dán vào ElevenLabs v3)', video._tagged));
     if (video._script) body.append(scriptBox('Kịch bản sạch (nếu tự thu)', video._script));
@@ -140,14 +145,51 @@ function card(video) {
   }
   const side = el('div', { className: 'media' });
   const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
-  side.append(el('video', { src: media(video._video), poster: thumb, controls: true, preload: 'none' }));
-  side.append(el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }));
+  if (video._video) {
+    side.append(el('video', { src: media(video._video), poster: thumb, controls: true, preload: 'none' }));
+    side.append(el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }));
+  } else if (thumb) side.append(el('img', { src: thumb, alt: video.Video }));
   if (thumb) side.append(el('a', { className: 'btn', textContent: 'Tải thumbnail', href: thumb + '?download' }));
   const body = el('div', {}, ...heading,
     field(video, 'Tiêu đề'), field(video, 'Mô tả', 3), field(video, 'Hashtag'),
     el('div', { className: 'field', textContent: 'Đăng bài' }), ...PLATFORMS.map(p => platform(video, p)),
     field(video, 'Lượt xem sau 7 ngày'), field(video, 'Ghi chú', 2));
-  return el('article', {}, side, body);
+  return el('article', { id: 'v' + video.STT }, side, body);
+}
+// "dd/mm/yyyy" -> sortable "yyyymmdd"
+const dateKey = d => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d) ? d.split('/').reverse().map(x => x.padStart(2, '0')).join('') : '';
+function byDate() {
+  const days = new Map();
+  for (const v of videos) for (const p of PLATFORMS) if (v[p] === 'Đã đăng') {
+    const day = (v['Ngày đăng ' + p] || '').trim() || 'Chưa ghi ngày';
+    if (!days.has(day)) days.set(day, new Map());
+    if (!days.get(day).has(v)) days.get(day).set(v, []);
+    days.get(day).get(v).push(p);
+  }
+  return [...days].sort(([a], [b]) => dateKey(b).localeCompare(dateKey(a))).map(([day, list]) =>
+    el('section', {}, el('h3', { textContent: `${day} · ${list.size} video` }),
+      ...[...list].sort(([a], [b]) => Number(a.STT) - Number(b.STT)).map(([v, names]) => {
+        const info = el('div', {},
+          el('strong', { textContent: `${v.STT}. ${v.Video}` }),
+          el('div', { textContent: v['Tiêu đề'] }),
+          el('div', { className: 'date' }, ...names.flatMap((p, i) => {
+            const link = v['Link ' + p];
+            return [i ? ' · ' : '', /^https?:\/\//.test(link) ? el('a', { href: link, target: '_blank', rel: 'noreferrer', textContent: p }) : p];
+          }), v['Lượt xem sau 7 ngày'] ? ` · ${v['Lượt xem sau 7 ngày']} lượt xem` : ''));
+        const row = el('div', { className: 'post' }, v.Thumbnail ? el('img', { src: media(v.Thumbnail), alt: '' }) : el('span'), info,
+          el('button', { textContent: 'Chi tiết', onclick: () => { filter = 'all'; render(); document.getElementById('v' + v.STT)?.scrollIntoView(); } }));
+        return row;
+      })));
+}
+async function cleanup() {
+  const r = await fetch('/api/clean'), { days, items } = await r.json();
+  if (!items.length) return toast(`Chưa có video nào đăng đủ ${days} ngày còn file để dọn`);
+  const size = Math.round(items.reduce((s, v) => s + v.bytes, 0) / 1048576);
+  if (!confirm(`Xóa vĩnh viễn video MP4 và file render của ${items.length} video (${size} MB)?\n\n${items.map(v => `${v.stt}. ${v.video}`).join('\n')}\n\nThông tin bài đăng, kịch bản, giọng đọc và thumbnail vẫn được giữ.`)) return;
+  const done = await fetch('/api/clean', { method: 'POST' });
+  if (!done.ok) return toast('Không dọn được');
+  await load();
+  toast(`Đã dọn ${items.length} video`);
 }
 function summary() {
   const done = p => videos.filter(v => v[p] === 'Đã đăng').length;
@@ -156,8 +198,10 @@ function summary() {
 function render() {
   summary();
   document.getElementById('filters').replaceChildren(...FILTERS.map(([id, text]) =>
-    el('button', { textContent: `${text} (${videos.filter(FILTERS.find(f => f[0] === id)[2]).length})`, className: id === filter ? 'on' : '', onclick: () => { filter = id; render(); } })));
-  const shown = videos.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => !!b._video - !!a._video || (a._video ? -1 : 1) * (Number(a.STT) - Number(b.STT)));
+    el('button', { textContent: `${text} (${videos.filter(FILTERS.find(f => f[0] === id)[2]).length})`, className: id === filter ? 'on' : '', onclick: () => { filter = id; render(); } })),
+    el('button', { textContent: 'Dọn file bài đã đăng', onclick: cleanup }));
+  if (filter === 'days') return document.getElementById('list').replaceChildren(...byDate());
+  const shown = videos.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => built(b) - built(a) || (built(a) ? -1 : 1) * (Number(a.STT) - Number(b.STT)));
   document.getElementById('list').replaceChildren(...(shown.length ? shown.map(card) : [el('p', { textContent: 'Không có video nào.' })]));
 }
 async function load() {
