@@ -45,7 +45,7 @@ function rendered(dir, inside = false, found = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, e.name);
     if (e.isDirectory()) rendered(path, inside || e.name === 'frames' || e.name === 'stills', found);
-    else if (e.isFile() && (inside || e.name.endsWith('.mp4') || e.name.endsWith('.wav') && basename(dir) === 'work')) found.push(path);
+    else if (e.isFile() && (inside || e.name.endsWith('.mp4') && (basename(dir) === 'out' || e.name.endsWith('-sub.mp4')) || e.name.endsWith('.wav') && basename(dir) === 'work')) found.push(path);
   }
   return found;
 }

@@ -1,0 +1,14 @@
+[serious] Chắn tàu đã hạ.
+Một người đi xe máy va vào, ngã xuống đường ray, không dậy nổi.
+[whispers] Tàu đang tới.
+[serious] Đúng lúc đó, một người ông chở cháu đi ngang.
+[urgent] Ông buông tay lái. Nhảy xuống. Lao thẳng ra đường ray.
+Phía sau, chiếc xe vẫn trôi, trên xe là cậu bé mười hai tuổi.
+[nervous] Một mét. Hai mét. Hơn ba mét.
+[urgent] Cậu chồm lên, chụp tay lái. Không vặn ga.
+Cậu nhón chân, ghì xe đứng lại.
+[urgent] Phía trước, tàu hú còi, phanh gấp.
+Ông túm lấy người bị nạn.
+[shouts] Kéo!
+[relieved] Cả hai vừa lọt ra ngoài... ngay trước mũi tàu.
+[warmly] Một người lao đi. Một người giữ lại.
