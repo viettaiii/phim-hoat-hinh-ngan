@@ -2,12 +2,12 @@
 # One linear gain to about -14 LUFS plus a -1 dBFS peak limiter, encode, then QA.
 set -e
 cd "$(dirname "$0")"
-OUT=out/__SLUG__-sub.mp4
+OUT=out/toi-lien-sub.mp4
 I=$(ffmpeg -hide_banner -nostats -i work/mix.wav -af ebur128 -f null - 2>&1 | awk '/^ +I:/ {v=$2} END {print v}')
 GAIN=$(awk -v i="$I" 'BEGIN {printf "%.2f", -14 - i}')
 echo "mix loudness $I LUFS, applying $GAIN dB"
 ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i work/mix.wav \
-  -af "volume=${GAIN}dB,alimiter=limit=0.76:level=disabled" \
+  -af "volume=${GAIN}dB,alimiter=limit=0.71:level=disabled" \
   -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 echo "--- file"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration,size -of compact "$OUT"

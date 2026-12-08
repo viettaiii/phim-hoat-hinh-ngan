@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const SR = 48000, FPS = 30, TOTAL = __TOTAL__, N = Math.round(TOTAL / FPS * SR);
+const SR = 48000, FPS = 30, TOTAL = 1455, N = Math.round(TOTAL / FPS * SR);
 const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', 'voice.mp3', '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
 const voice = new Float32Array(N);
 for (let i = 0; i < Math.min(N, raw.length / 4); i++) voice[i] = raw.readFloatLE(i * 4);
@@ -22,8 +22,8 @@ const lp = k => { let y = 0; return () => (y += (noise() - y) * k); };
 const sine = (f0, f1, dur) => { let ph = 0; return u => Math.sin(ph += TAU * (f0 + (f1 - f0) * u) / SR); };
 
 // ---------- music: a small march that stops at the twist ----------
-const BEAT = 60 / 112, STOP = __STOP__ / FPS;
-const KEY = __KEY__;
+const BEAT = 60 / 112, STOP = 1273 / FPS;
+const KEY = 1.12;
 const BASS = [98, 146.8, 98, 146.8, 130.8, 196, 146.8, 110];
 const CHORDS = [[196, 246.9, 293.7], [196, 246.9, 293.7], [261.6, 329.6, 392], [220, 293.7, 370]];
 for (let b = 0; b * BEAT < STOP; b++) {
@@ -50,7 +50,20 @@ const rumble = (f, len, amp = .7) => { const n = lp(.025); add(sfx, F(f), F(len)
 const squeak = (f, amp = .45, freq = 2100) => add(sfx, F(f), .11, (s, u) => Math.sin(TAU * (freq * s + 2600 * s * s)) * Math.sin(Math.PI * u) * amp);
 const meow = (f, amp = .4, base = 620) => { let ph = 0; add(sfx, F(f), .42, (s, u) => { ph += TAU * base * (1 + .55 * Math.sin(Math.PI * Math.min(1, u * 1.25)) - .25 * u) / SR; return (Math.sin(ph) + .5 * Math.sin(2 * ph) + .25 * Math.sin(3 * ph)) * Math.sin(Math.PI * u) ** 1.5 * amp; }); };
 const hiss = (f, len, amp = .5) => { const n = lp(.9), m = lp(.3); add(sfx, F(f), F(len), (s, u) => (n() - m()) * Math.min(1, s * 20) * Math.min(1, (1 - u) * 6) * amp); };
-__CUES__
+[104,168,255,308,388,488,560,627,686,728,779,881,936,962,997,1045,1143].forEach(f => whoosh(f - 3));
+ting(4, 1760, .5); boing(51); ting(110, 988, .35);
+for (let f = 170; f < 202; f += 5) ting(f, 2200, .25);
+[270, 520, 754, 906, 1299, 1331].forEach(f => { ting(f, 1318, .45); ting(f + 5, 1760, .45); });
+[351, 730, 883].forEach(f => squeak(f, .3, 900));
+[390, 1047].forEach(f => { ting(f, 988, .6); ting(f + 10, 784, .6); });
+whoosh(425, .7, .4); ting(591, 1568, .4); thunk(565, .6);
+squeak(669, .6, 500); squeak(675, .6, 500); hiss(690, 28, .08);
+hiss(800, 78, .3); whoosh(845, 1.3, .6);
+[940, 947, 954].forEach(f => { thunk(f, .8); ting(f, 1100, .35); });
+squeak(967, .55, 280); squeak(977, .55, 260); [1001, 1011, 1021].forEach((f, i) => ting(f, 1047 + i * 262, .35));
+thunk(1108, 1); thunk(1228, .9); ting(1238, 1568, .45);
+whoosh(1389, 1.3, .6); thunk(1427, 1.5);
+
 
 // ---------- levels ----------
 function gatedRms(x) {

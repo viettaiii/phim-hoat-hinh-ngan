@@ -202,7 +202,7 @@ function face(expr, f, seed) {
   else poly([[-26, 58], [26, 58]], null, 9, true);
   ell(-86, 32, 22, 13, 'rgba(240,110,110,.5)', 0); ell(86, 32, 22, 13, 'rgba(240,110,110,.5)', 0);
 }
-// Bean-head person, feet at (0,0). arms: hang | thumb | up | point | hold | cross | cheek | flail
+// Bean-head person, feet at (0,0). arms: hang | thumb | up | point | hold | cross | cheek | flail | hips | think | shrug | clap | wave
 function person(x, y, s, { kind = 'soldier', expr = 'flat', arms = 'hang', walk = null, f = 0, seed = 0, tilt = 0, hat = true, noLegs = false } = {}) {
   at(x, y, s, () => {
     const look = LOOK[kind], shirt = look.shirt, cloth = look.cloth;
@@ -229,6 +229,11 @@ function person(x, y, s, { kind = 'soldier', expr = 'flat', arms = 'hang', walk 
       cross: [[[-100, -160], [50, -205]], [[100, -160], [-50, -215]]],
       cheek: [[[-190, -220], [-118, -355]], [[190, -220], [118, -355]]],
       flail: [[[-200, -300 + w * 90], [-215, -380 - w * 110]], [[200, -300 - w * 90], [215, -380 + w * 110]]],
+      hips: [[[-185, -220], [-90, -165]], [[185, -220], [90, -165]]],
+      think: [[[-100, -160], [60, -190]], [[165, -190], [58, -280]]],
+      shrug: [[[-170, -185], [-210, -272]], [[170, -185], [210, -272]]],
+      clap: [[[-135, -170], [-24 - Math.abs(w) * 46, -222]], [[135, -170], [24 + Math.abs(w) * 46, -222]]],
+      wave: [[[-130, -190], [-122, -130]], [[190, -290], [178 + w * 38, -408]]],
     }[arms];
     P.forEach(([elbow, hand], i) => {
       const side = i ? 1 : -1, h = [hand[0] + (arms === 'hang' ? sw * side : 0), hand[1]];
@@ -240,7 +245,9 @@ function person(x, y, s, { kind = 'soldier', expr = 'flat', arms = 'hang', walk 
     ell(0, 0, 138, 134, SKIN, 8);
     face(expr, f, seed);
     look.face?.(); if (hat) look.hat(); else HATS.hair();
-    ctx.restore(); ctx.restore();
+    ctx.restore();
+    if (arms === 'think') ell(58, -282, 27, 27, SKIN, 7);  // the hand sits in front of the chin
+    ctx.restore();
   });
 }
 

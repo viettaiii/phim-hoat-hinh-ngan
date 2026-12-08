@@ -27,7 +27,7 @@ total = data['total']
 spec = {'folder': f'14-cuoc-chien-ky-quac/chuong-{n}', 'total': total, 'stop': total, 'key': 1.0,
         'subs': [r[:3] for r in rows], 'cues': open(f'{d}/work/cues.js').read()}
 json.dump(spec, open(f'{d}/work/spec.json', 'w'), ensure_ascii=False)
-subprocess.run(['python3', f'{root}/.claude/skills/phim-hoat-hinh-ngan-2d/kit2d/mk.py', f'{d}/work/spec.json', root], check=True)
+subprocess.run(['python3', os.path.expanduser('~/.claude/skills/phim-hoat-hinh-ngan/kit2d/mk.py'), f'{d}/work/spec.json', root], check=True)
 open(f'{d}/web/film.js', 'w').write(open(f'{here}/chung.js').read() + open(f'{d}/work/shots.js').read())
 print(len(rows), 'dòng phụ đề')
 p = f'{d}/finish.sh'; s = open(p).read(); open(p, 'w').write(s.replace('limit=0.76', 'limit=0.71'))
