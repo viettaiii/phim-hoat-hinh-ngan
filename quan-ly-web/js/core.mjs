@@ -1,7 +1,7 @@
 // Shared state, data access and small helpers. Pages register themselves with addPage().
 import { NAMES, DUE_DAYS, KINDS } from './config.mjs';
 
-export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', tab: '' };
+export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', tab: '', platform: 'TikTok' };
 export const pages = [];
 export const addPage = page => pages.push(page);
 
@@ -19,13 +19,22 @@ export async function copy(text) {
 }
 
 // ---------- facts about a video ----------
-export const posted = v => NAMES.some(p => v[p] === 'Đã đăng');
-export const allPosted = v => NAMES.every(p => v[p] === 'Đã đăng');
-export const built = v => !!v._video || posted(v);
-export const stage = v => v._video ? 'Đã có video' : posted(v) ? 'Đã dọn file video' : v._voice || v._silent ? 'Chờ dựng' : 'Chờ giọng đọc';
-export const kindOf = v => KINDS.includes(v['Dạng video']) ? v['Dạng video'] : '';
 // "dd/mm/yyyy" -> sortable "yyyymmdd"
 export const dateKey = d => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test((d || '').trim()) ? d.trim().split('/').reverse().map(x => x.padStart(2, '0')).join('') : '';
+// "Đã đăng" with a date after today means scheduled: it turns into posted when the day comes.
+export const marked = (v, p) => v[p] === 'Đã đăng';
+export const planned = (v, p) => marked(v, p) && dateKey(v['Ngày đăng ' + p]) > dateKey(today());
+export const live = (v, p) => marked(v, p) && !planned(v, p);
+export const posted = v => NAMES.some(p => live(v, p));          // at least one post is out
+export const taken = v => NAMES.some(p => marked(v, p));         // out or scheduled
+export const handled = v => NAMES.every(p => marked(v, p));      // nothing left to post
+export const built = v => !!v._video || taken(v);
+export const stage = v => v._video ? 'Đã có video' : taken(v) ? 'Đã dọn file video' : v._voice || v._silent ? 'Chờ dựng' : 'Chờ giọng đọc';
+export const shortDate = d => d.split('/').slice(0, 2).map(Number).join('/');
+export function dayFromNow(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toLocaleDateString('en-GB'); }
+// Mark a platform posted (or scheduled) on a date; an empty date removes the mark.
+export const mark = (video, p, date) => save(video, { [p]: date ? 'Đã đăng' : 'Chưa', ['Ngày đăng ' + p]: date });
+export const kindOf = v => KINDS.includes(v['Dạng video']) ? v['Dạng video'] : '';
 export const daysSince = d => { const k = dateKey(d); return k ? Math.round((new Date().setHours(0, 0, 0, 0) - new Date(+k.slice(0, 4), k.slice(4, 6) - 1, +k.slice(6))) / 864e5) : NaN; };
 // "12.500" -> 12500, "1,2k" -> 1200, "2tr" -> 2000000; anything else (or empty) -> null
 export function num(text) {
@@ -40,9 +49,9 @@ export function total(video, metric) {
   return values.length ? values.reduce((a, b) => a + b, 0) : null;
 }
 // Platforms posted long enough ago that still have no view count.
-export const due = v => NAMES.filter(p => v[p] === 'Đã đăng' && daysSince(v['Ngày đăng ' + p]) >= DUE_DAYS && num(v['Xem ' + p]) === null);
+export const due = v => NAMES.filter(p => live(v, p) && daysSince(v['Ngày đăng ' + p]) >= DUE_DAYS && num(v['Xem ' + p]) === null);
 // A later part of a series whose earlier part is already out.
-export const nextPart = v => !posted(v) && /phần\s*[2-9]/i.test(v.Video) && state.videos.some(o => Number(o.STT) === Number(v.STT) - 1 && posted(o));
+export const nextPart = v => !taken(v) && /phần\s*[2-9]/i.test(v.Video) && state.videos.some(o => Number(o.STT) === Number(v.STT) - 1 && posted(o));
 export const table = (head, rows) => el('div', { className: 'panel scroll' }, el('table', {},
   el('thead', {}, el('tr', {}, ...head.map(h => el('th', { textContent: h })))),
   el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map(c => el('td', { textContent: c })))))));

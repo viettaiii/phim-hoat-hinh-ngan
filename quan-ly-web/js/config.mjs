@@ -1,9 +1,9 @@
 // One place to extend the manager. Used by both the browser and the server.
 // A new platform or metric gets its CSV columns the first time a value is saved.
 export const PLATFORMS = [
-  { name: 'TikTok', short: 'TT' },
-  { name: 'Facebook', short: 'FB' },
-  { name: 'YouTube', short: 'YT' },
+  { name: 'TikTok', short: 'TT', upload: 'https://www.tiktok.com/tiktokstudio/upload' },
+  { name: 'Facebook', short: 'FB', upload: 'https://www.facebook.com/reels/create' },
+  { name: 'YouTube', short: 'YT', upload: 'https://studio.youtube.com' },
 ];
 export const NAMES = PLATFORMS.map(p => p.name);
 export const METRICS = ['Xem', 'Thích', 'Bình luận'];

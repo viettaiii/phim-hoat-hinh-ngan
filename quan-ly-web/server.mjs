@@ -34,7 +34,7 @@ const readText = path => existsSync(path) ? readFileSync(path, 'utf8') : '';
 const voiceOf = folder => { const ext = FOLDER.test(folder) && VOICE_EXT.find(e => existsSync(join(ROOT, folder, `voice.${e}`))); return ext ? `${folder}/voice.${ext}` : ''; };
 function details(row) {
   const folder = row['Thư mục'], ok = FOLDER.test(folder);
-  return { ...row, _video: videoOf(folder), _voice: voiceOf(folder), _silent: ok && /"silent"\s*:\s*true/.test(readText(join(ROOT, folder, 'video.json'))), _script: ok ? readText(join(ROOT, folder, 'script.txt')) : '', _tagged: ok ? readText(join(ROOT, folder, 'script-the.txt')) : '' };
+  return { ...row, _video: videoOf(folder), _videoNgang: videoOf(folder ? folder + '/ngang' : ''), _thumbNgang: folder && existsSync(join(ROOT, folder, 'ngang/out/thumbnail.jpg')) ? folder + '/ngang/out/thumbnail.jpg' : '', _voice: voiceOf(folder), _silent: ok && /"silent"\s*:\s*true/.test(readText(join(ROOT, folder, 'video.json'))), _script: ok ? readText(join(ROOT, folder, 'script.txt')) : '', _tagged: ok ? readText(join(ROOT, folder, 'script-the.txt')) : '' };
 }
 // Check the first bytes so only real audio is stored.
 const looksLike = { mp3: b => b.subarray(0, 3).toString() === 'ID3' || b[0] === 0xff && (b[1] & 0xe0) === 0xe0, wav: b => b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WAVE', m4a: b => b.subarray(4, 8).toString() === 'ftyp' };

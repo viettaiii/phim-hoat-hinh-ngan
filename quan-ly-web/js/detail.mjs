@@ -1,5 +1,5 @@
 // The panel for one video: content, posting, numbers, files.
-import { state, el, media, today, toast, copy, save, posted, stage, kindOf, num } from './core.mjs';
+import { state, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow } from './core.mjs';
 import { PLATFORMS, NAMES, METRICS, KINDS } from './config.mjs';
 
 function field(video, key, rows, label = key, copyable = false) {
@@ -13,39 +13,62 @@ function field(video, key, rows, label = key, copyable = false) {
 const select = (options, value, onchange) => { const s = el('select', {}, ...options.map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; s.onchange = () => onchange(s); return s; };
 
 function content(video) {
-  const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
   return [
-    video._video ? el('video', { className: 'player', src: media(video._video), poster: thumb, controls: true, preload: 'none' })
-      : thumb ? el('img', { className: 'player', src: thumb, alt: video.Video }) : null,
-    el('div', { className: 'actions' }, el('button', { type: 'button', className: 'primary', textContent: 'Chép tất cả',
-      onclick: () => copy([video['Tiêu đề'], video['Mô tả'], video.Hashtag].filter(Boolean).join('\n\n')) })),
     field(video, 'Tiêu đề', 0, 'Tiêu đề', true), field(video, 'Mô tả', 3, 'Mô tả', true), field(video, 'Hashtag', 0, 'Hashtag', true),
     el('div', { className: 'field' }, 'Dạng video', select([['', '(chưa chọn)'], ...KINDS.map(k => [k, k])], kindOf(video), s => save(video, { 'Dạng video': s.value }))),
     field(video, 'Ghi chú', 2)];
 }
-function posting(video, redraw) {
-  const all = el('button', { type: 'button', className: 'primary', textContent: 'Đã đăng cả ' + NAMES.length, onclick: () => {
-    const changes = {};
-    for (const p of NAMES) if (video[p] !== 'Đã đăng') Object.assign(changes, { [p]: 'Đã đăng', ['Ngày đăng ' + p]: video['Ngày đăng ' + p] || today() });
-    if (!Object.keys(changes).length) return toast('Đã đăng đủ rồi');
-    if (!confirm(`Đánh dấu video ${video.STT} đã đăng mọi nền tảng, ngày ${today()}?`)) return;
-    save(video, changes); redraw();
-  } });
-  return [el('div', { className: 'actions' }, all), ...PLATFORMS.map(({ name }) => {
-    const date = el('input', { value: video['Ngày đăng ' + name] || '', placeholder: 'Ngày đăng (dd/mm/yyyy)' });
-    const link = el('input', { className: 'wide', value: video['Link ' + name] || '', placeholder: 'Dán link bài đăng' });
-    const status = select([['Chưa', 'Chưa'], ['Đã đăng', 'Đã đăng']], video[name] === 'Đã đăng' ? 'Đã đăng' : 'Chưa', s => {
-      date.value = s.value === 'Đã đăng' ? date.value || today() : '';
-      s.classList.toggle('done', s.value === 'Đã đăng');
-      save(video, { [name]: s.value, ['Ngày đăng ' + name]: date.value });
-    });
-    status.classList.toggle('done', status.value === 'Đã đăng');
-    date.onchange = () => save(video, { ['Ngày đăng ' + name]: date.value });
-    link.onchange = () => save(video, { ['Link ' + name]: link.value });
-    const url = video['Link ' + name];
-    return el('div', { className: 'platform' }, el('strong', { textContent: name }), status, date,
-      /^https?:\/\//.test(url) ? el('a', { className: 'btn', href: url, target: '_blank', rel: 'noreferrer', textContent: 'Mở bài' }) : el('span'), link);
-  })];
+
+const button = (textContent, onclick, className = '') => el('button', { type: 'button', textContent, onclick, className });
+const outside = (textContent, href) => el('a', { className: 'btn', textContent, href, target: '_blank', rel: 'noreferrer' });
+// A date picker that only reports a complete date (typing the year fires several changes).
+function datePicker(value, done) {
+  const input = el('input', { type: 'date', value: /^\d+\/\d+\/\d{4}$/.test(value) ? value.split('/').reverse().map(x => x.padStart(2, '0')).join('-') : '' });
+  input.setAttribute('aria-label', 'Ngày đăng');
+  input.onchange = () => { if (input.value >= '2020') done(input.value.split('-').reverse().join('/')); };
+  return input;
+}
+const step = (number, title, ...kids) => el('div', { className: 'step' }, el('div', { className: 'step-title' }, el('span', { className: 'num', textContent: number }), title), ...kids);
+
+function platformRow(video, { name, upload }, redraw, editing) {
+  const date = video['Ngày đăng ' + name] || '';
+  const set = value => { editing.delete(name); mark(video, name, value); redraw(); };
+  const choose = el('div', { className: 'choose' },
+    button('Đăng hôm nay', () => set(today())), button('Hẹn ngày mai', () => set(dayFromNow(1))), el('span', { className: 'muted', textContent: 'hoặc' }), datePicker(date, set));
+  if (!marked(video, name)) return el('div', { className: 'post' }, el('div', { className: 'line' }, el('strong', { textContent: name }), outside('Mở trang đăng', upload)), choose);
+  const link = el('input', { value: video['Link ' + name] || '', placeholder: 'Dán link bài đăng' });
+  link.onchange = () => { save(video, { ['Link ' + name]: link.value }); redraw(); };
+  const url = video['Link ' + name];
+  const later = planned(video, name);
+  return el('div', { className: 'post' },
+    el('div', { className: 'line' }, el('strong', { textContent: name }),
+      el('span', { className: later ? 'warn' : 'good', textContent: later ? `Hẹn ${date}` : `✓ Đã đăng ${date}` })),
+    el('div', { className: 'choose' }, button(editing.has(name) ? 'Đóng' : 'Sửa ngày', () => { editing.has(name) ? editing.delete(name) : editing.add(name); redraw(); }),
+      button(later ? 'Hủy hẹn' : 'Bỏ đánh dấu', () => { if (confirm(`${later ? 'Hủy hẹn' : 'Bỏ đánh dấu'} ${name} của video ${video.STT}?`)) set(''); }),
+      /^https?:\/\//.test(url) ? outside('Mở bài', url) : null),
+    editing.has(name) ? choose : null, link);
+}
+function posting(video, redraw, editing) {
+  const left = NAMES.filter(p => !marked(video, p));
+  return [
+    step('1', 'Tải file', el('div', { className: 'choose' },
+      video._video ? el('a', { className: 'btn', textContent: video._videoNgang ? 'Tải video dọc' : 'Tải video', href: media(video._video) + '?download' })
+        : el('span', { className: 'muted', textContent: taken(video) ? 'File video đã được dọn.' : 'Chưa có video, xem tab File.' }),
+      video._videoNgang ? el('a', { className: 'btn', textContent: 'Tải video ngang (Facebook)', href: media(video._videoNgang) + '?download' }) : null,
+      video._thumbNgang ? el('a', { className: 'btn', textContent: 'Tải thumbnail ngang', href: media(video._thumbNgang) + '?download' }) : null,
+      video.Thumbnail ? el('a', { className: 'btn', textContent: video._thumbNgang ? 'Tải thumbnail dọc' : 'Tải thumbnail', href: media(video.Thumbnail) + '?download' }) : null)),
+    step('2', 'Chép nội dung', el('div', { className: 'choose' },
+      button('Tiêu đề', () => copy(video['Tiêu đề'] || '')),
+      button('Mô tả + hashtag', () => copy([video['Mô tả'], video.Hashtag].filter(Boolean).join('\n\n'))),
+      button('Tất cả', () => copy([video['Tiêu đề'], video['Mô tả'], video.Hashtag].filter(Boolean).join('\n\n')))),
+      el('div', { className: 'small muted', textContent: video['Tiêu đề'] || '' })),
+    step('3', 'Đăng và đánh dấu',
+      left.length > 1 ? el('div', { className: 'choose' }, button(left.length === NAMES.length ? `Đăng cả ${left.length} hôm nay` : `Đăng ${left.length} nền tảng còn lại hôm nay`, () => {
+        if (!confirm(`Đánh dấu video ${video.STT} đã đăng ${left.join(', ')}, ngày ${today()}?`)) return;
+        for (const p of left) mark(video, p, today());
+        redraw();
+      })) : null,
+      ...PLATFORMS.map(p => platformRow(video, p, redraw, editing)))];
 }
 function numbers(video) {
   return [
@@ -83,22 +106,30 @@ function files(video) {
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); upload(video, e.dataTransfer.files[0]); };
   return [
     el('p', { className: 'muted small', textContent: `${stage(video)} · thư mục ${video['Thư mục']}` }),
-    el('div', { className: 'actions' },
-      video._video ? el('a', { className: 'btn', textContent: 'Tải video', href: media(video._video) + '?download' }) : null,
-      video.Thumbnail ? el('a', { className: 'btn', textContent: 'Tải thumbnail', href: media(video.Thumbnail) + '?download' }) : null),
     script('Kịch bản gắn thẻ (dán vào ElevenLabs v3)', video._tagged), script('Kịch bản sạch', video._script),
-    posted(video) ? null : drop];
+    taken(video) ? null : drop];
 }
 
-const TABS = [['content', 'Nội dung', content], ['posting', 'Đăng bài', posting], ['numbers', 'Số liệu', numbers], ['files', 'File', files]];
+const TABS = [['posting', 'Đăng bài', posting], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers], ['files', 'File', files]];
 export function detail(video) {
-  const box = el('section', { className: 'panel detail' });
+  const box = el('section', { className: 'panel detail' }), editing = new Set();
+  let playing = false, wide = false;
+  // posted everywhere: numbers are next; not built yet: the script and the voice upload matter
+  const first = !built(video) ? 'files' : NAMES.every(p => live(video, p)) ? 'numbers' : 'posting';
   const draw = () => {
-    // not built yet: the script and the voice upload are what matter
-    const current = state.tab || (video._video || posted(video) ? 'content' : 'files');
-    box.replaceChildren(el('h2', { textContent: `${video.STT}. ${video.Video}` }),
+    const current = state.tab || first;
+    const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
+    const preview = el(video._video ? 'button' : 'span', { className: 'preview', title: video._video ? 'Xem video' : '' },
+      thumb ? el('img', { src: thumb, alt: '' }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
+    if (video._video) { preview.type = 'button'; preview.onclick = () => { playing = !playing; draw(); }; }
+    const missing = NAMES.filter(p => !marked(video, p));
+    box.replaceChildren(...[
+      el('div', { className: 'head' }, preview, el('div', {}, el('h2', { textContent: `${video.STT}. ${video.Video}` }),
+        el('div', { className: 'small muted', textContent: [kindOf(video), !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
+      playing && video._videoNgang ? el('div', { className: 'choose' }, button('Bản dọc', () => { wide = false; draw(); }), button('Bản ngang', () => { wide = true; draw(); })) : null,
+      playing ? el('video', { className: wide && video._videoNgang ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
       el('div', { className: 'tabs' }, ...TABS.map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; draw(); } }))),
-      ...TABS.find(t => t[0] === current)[2](video, draw).filter(Boolean));
+      ...TABS.find(t => t[0] === current)[2](video, draw, editing)].filter(Boolean));
   };
   draw();
   return box;

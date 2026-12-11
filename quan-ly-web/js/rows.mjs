@@ -1,12 +1,22 @@
-// One compact line for a video, used by every list.
-import { el, media, stage, kindOf, due, nextPart, built } from './core.mjs';
+// One compact line for a video, used by every list. With onchip, the platform chips are buttons.
+import { el, media, stage, kindOf, due, nextPart, built, marked, planned, shortDate } from './core.mjs';
 import { PLATFORMS } from './config.mjs';
 
-export function row(v, { selected = false, onclick, note, plain = false } = {}) {
+function chip(v, { name, short }, onchip) {
+  const date = v['Ngày đăng ' + name] || '';
+  const [kind, text, tip] = planned(v, name) ? ['plan', `${short} ${shortDate(date)}`, `${name}: hẹn ${date}`]
+    : marked(v, name) ? ['ok', `✓ ${short}`, `${name}: đã đăng ${date}`]
+    : ['', short, `${name}: chưa đăng`];
+  const node = el(onchip ? 'button' : 'span', { className: 'chip ' + kind, textContent: text, title: onchip ? `${tip}. Bấm để ${marked(v, name) ? 'bỏ đánh dấu' : 'đánh dấu đăng hôm nay'}.` : tip });
+  if (onchip) { node.type = 'button'; node.onclick = () => onchip(v, name); }
+  return node;
+}
+export function row(v, { selected = false, onclick, onchip, note, plain = false } = {}) {
   const hint = note || (nextPart(v) ? 'Phần trước đã đăng, nên đăng sớm' : due(v).length ? 'Đến hạn nhập số' : !built(v) ? stage(v) : '');
-  return el('button', { type: 'button', className: 'row' + (selected ? ' on' : ''), onclick },
-    v.Thumbnail ? el('img', { className: 'thumb', src: media(v.Thumbnail), alt: '', loading: 'lazy' }) : el('span', { className: 'thumb' }),
-    el('span', {}, el('div', { className: 'title', textContent: `${v.STT}. ${v.Video}` }),
-      el('div', { className: 'small ' + (hint && !plain ? 'warn' : 'muted'), textContent: hint || kindOf(v) || '(chưa chọn dạng)' })),
-    el('span', { className: 'chips' }, ...PLATFORMS.map(p => el('span', { className: 'chip' + (v[p.name] === 'Đã đăng' ? ' ok' : ''), textContent: p.short, title: `${p.name}: ${v[p.name] || 'Chưa'}` }))));
+  return el('div', { className: 'row' + (selected ? ' on' : '') },
+    el('button', { type: 'button', className: 'open', onclick, title: kindOf(v) },
+      v.Thumbnail ? el('img', { className: 'thumb', src: media(v.Thumbnail), alt: '', loading: 'lazy' }) : el('span', { className: 'thumb' }),
+      el('span', {}, el('span', { className: 'title', textContent: `${v.STT}. ${v.Video}` }),
+        hint ? el('span', { className: 'hint small ' + (plain ? 'muted' : 'warn'), textContent: hint }) : null)),
+    el('span', { className: 'chips' }, ...PLATFORMS.map(p => chip(v, p, onchip))));
 }
