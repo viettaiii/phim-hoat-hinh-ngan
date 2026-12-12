@@ -37,6 +37,9 @@ function card(r) {
       el('div', { style: 'flex:1;min-width:300px' }, body)),
     el('div', { className: 'actions' },
       el('button', { type: 'button', className: 'primary', textContent: 'Chép nội dung', onclick: () => copy(body.value) }),
+      shown(r) === 'Đã đăng'
+        ? el('button', { type: 'button', className: 'chip ok', textContent: '✓ Đã đăng ' + (r['Ngày đăng'] || '') + ' · bấm để bỏ', onclick: async () => { Object.assign(r, { 'Trạng thái': 'Nháp', 'Ngày đăng': '' }); if (await send('set', r.ID, { 'Trạng thái': 'Nháp', 'Ngày đăng': '' })) redraw(); } })
+        : el('button', { type: 'button', className: 'primary', textContent: 'Đánh dấu đã đăng hôm nay', onclick: async () => { Object.assign(r, { 'Trạng thái': 'Đã đăng', 'Ngày đăng': today() }); if (await send('set', r.ID, { 'Trạng thái': 'Đã đăng', 'Ngày đăng': today() })) redraw(); } }),
       input(r, 'Ảnh', 'Ảnh kèm (đường dẫn trong thư mục dự án)', '300px'),
       input(r, 'Ghi chú', 'Ghi chú', '260px'),
       el('button', { type: 'button', textContent: 'Xóa', onclick: async () => { if (confirm('Xóa bài #' + r.ID + '?') && await send('del', r.ID)) await reload(); } })));

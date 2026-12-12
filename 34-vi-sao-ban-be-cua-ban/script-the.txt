@@ -1,0 +1,25 @@
+[curious] Bạn có hay thấy bạn bè mình đông bạn hơn mình không?
+[playful] Nghe như ghen tị, nhưng thật ra là toán học.
+[serious] Năm một nghìn chín trăm chín mươi mốt, nhà xã hội học Scott Feld chỉ ra một điều lạ. Trung bình, bạn bè của bạn có nhiều bạn hơn chính bạn.
+[surprised] Nghe vô lý đúng không? Nếu ai cũng vậy, thì ai cũng ít bạn nhất à?
+[curious] Thử một việc nhé. Bạn nghĩ về một người bạn thân của mình. Rồi đoán xem người đó có bao nhiêu bạn, so với bạn.
+[calm] Mình im lặng năm giây. Bạn cứ nghĩ đi.
+[playful] Xong rồi. Mình giải thích bằng một nhóm nhỏ nhé.
+[curious] Có năm người. Một người ở giữa, quen cả bốn người còn lại. Bốn người kia, mỗi người chỉ quen đúng một người, là người ở giữa.
+Đếm bạn nhé. Người ở giữa có bốn bạn. Mỗi người ngoài rìa có một bạn.
+[serious] Cộng lại là tám. Chia cho năm người. Trung bình mỗi người có một phẩy sáu bạn.
+[curious] Giờ hỏi ngược lại. Bạn của mỗi người có bao nhiêu bạn?
+Người ngoài rìa chỉ có một bạn, là người ở giữa, có bốn bạn.
+Người ở giữa có bốn bạn, mỗi bạn chỉ có một bạn.
+Tính cho cả nhóm. Bốn người thấy bạn mình có bốn bạn. Một người thấy bạn mình có một bạn. Tổng là mười bảy, chia năm, được ba phẩy bốn.
+[excited] Vậy mỗi người trung bình có một phẩy sáu bạn, nhưng bạn của họ có tới ba phẩy bốn bạn.
+Bốn trên năm người thấy bạn mình đông bạn hơn mình.
+[surprised] Vì sao lại thế? Vì người nhiều bạn xuất hiện trong danh sách bạn của rất nhiều người.
+[curious] Người ở giữa được bốn người nhắc tới. Còn mỗi người ngoài rìa chỉ được nhắc tới một lần.
+Nên khi bạn chọn một người bạn bất kỳ, bạn có nhiều khả năng chọn trúng người đông bạn.
+Đó gọi là thiên lệch về người đông bạn. Không phải bạn kém hấp dẫn đâu.
+[serious] Nhưng cần nhớ, đây là chuyện trung bình. Không phải ai cũng gặp. Người ở giữa thì không.
+[serious] Nghịch lý này nói về số người quen. Nó không đo chất lượng tình bạn.
+[warmly] Nên lần sau lướt mạng xã hội, thấy ai cũng đông bạn hơn mình, đừng buồn.
+[warmly] Có thể bạn chỉ đang nhìn vào những người ở giữa.
+[mischievously] Cảm giác mình ít bạn, đôi khi chỉ là một phép tính.

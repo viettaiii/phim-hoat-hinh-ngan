@@ -1,0 +1,15 @@
+# Brief chung cho video 30-39 (short dọc 9:16, 2-3 phút, tiếng Việt, kiểu Kiến thức/đố cùng người xem)
+
+Bạn làm TRỌN MỘT video, chỉ ghi trong thư mục video của mình. KHÔNG dùng pkill/killall (nhiều render chạy song song), KHÔNG sửa QUAN-LY.csv hay thư mục khác. Dùng thư mục mới cho stills (stills/s1...), không rm -rf với dấu *.
+
+Quy trình (theo skill phim-hoat-hinh-ngan và các video 25-29 làm mẫu, xem 29-vi-sao-thoi-gian-troi-nhanh/work/shots.js và _tmp/prelude.js):
+1. Đọc y-tuong.md trong thư mục. Viết script.txt (bản sạch) và script-the.txt (thẻ cảm xúc ElevenLabs v3). Chỉ khoảng 470-520 từ (~145-160 giây; giọng ~3,3-3,7 từ/giây). Giọng kể tự nhiên, câu 8-15 từ, số viết bằng chữ, câu móc ngay câu đầu, cú lật/kết ở câu cuối. Dạng thử cùng người xem: có lúc báo "Mình im lặng N giây" (khoảng lặng thật sẽ chèn sau).
+2. Dữ kiện: chỉ nêu điều chắc chắn; điều còn tranh cãi thì nói rõ "còn tranh cãi"/"giả thuyết". Có thể WebSearch để kiểm chứng nhanh số liệu chính. Không bịa số.
+3. Tạo giọng bằng connector ElevenLabs (tải schema bằng ToolSearch: creative_generate_speech, creative_get_generations): model eleven_v3, giọng Ethan EcENCamMHdzIoMysqdsv, generations_count 1, văn bản = script-the.txt. Lấy preview_url trong creative_get_generations, curl về voice-goc.mp3. Nếu dài hơn 175 giây thì rút ngắn kịch bản và tạo lại một lần.
+4. Chèn khoảng lặng bằng ffmpeg (atrim + anullsrc + concat, trong zsh viết ${sr}), lưu voice.mp3; align: python3 /Users/reo/.claude/skills/phim-hoat-hinh-ngan/kit2d/align.py voice.mp3 script.txt work/phrases.json. Tổng ≤ 180 giây. Tách cụm phụ đề >50 ký tự trong work/phrases.json (tách giữa câu, chia khung theo tỉ lệ).
+5. Dựng: video.json ({"stop":<khung cuối trừ ~60>,"key":0.8-1.26,"numbers":{...}}), work/shots.js (prelude + film([...])), work/cues.js, work/thumb.js. Tuyệt đối không khai báo lại tên toàn cục của kit (kể cả khai báo bằng dấu phẩy; tên hay trùng: card, paper, note, bar, plane, palm, sc, P...). Layout: phụ đề ở y≈1560; không đặt chữ to/nhân vật ở y 1360-1650; biển ở y≈250; tag/chữ nhỏ size ≥50; không có emoji nào ngoài ✨💡🎵😎👂🐻🏆♥✔✖ (đã thử render tốt).
+6. python3 .../kit2d/build.py . ; render mẫu các cảnh (node render.mjs stills/s1 "..." rồi sheet.sh), XEM ảnh; node check.mjs và PAGE=web/thumb.html node check.mjs; sửa lỗi thật. Thumbnail: PAGE=web/thumb.html node render.mjs stills/t1 "0" -> chép sang out/thumbnail.jpg và thumbnail.jpg, xem ảnh.
+7. Render đầy đủ ở nền: (node render.mjs frames "0-<N-1>" > work/render.log 2>&1 && node sound.mjs >> work/render.log 2>&1 && bash finish.sh >> work/render.log 2>&1) </dev/null >/dev/null 2>&1 & rồi chờ bằng vòng lặp có giới hạn (sleep 8 x ≤55 mỗi lệnh) đến khi out/qa_sheet.jpg có; kiểm tra không đứng hình/đen; xem qa_sheet.
+8. Báo cáo ngắn bằng tiếng Việt: đường dẫn mp4, thời lượng, dung lượng, tiêu đề + mô tả 1-2 câu + 5 hashtag gợi ý (để phiên chính ghi CSV), các điều chưa kiểm chứng, vấn đề còn lại. Không nghe được âm thanh nên nói rõ độ dài các khoảng lặng.
+
+Hạn chế nội dung: không máu me, không chính trị, không nêu tên thương hiệu/người thật còn sống.

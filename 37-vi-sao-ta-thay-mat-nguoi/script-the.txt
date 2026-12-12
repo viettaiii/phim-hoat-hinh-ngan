@@ -1,0 +1,24 @@
+[curious] Bạn có thấy mặt người trong cái ổ điện không?
+[playfully] Hai lỗ nhỏ ở trên, một khe dài ở dưới. Chỉ vậy thôi, mà trông như một khuôn mặt đang ngạc nhiên.
+[excited] Hôm nay mình kể vì sao não ta hay thấy mặt người ở khắp nơi.
+[calm] Thử với hai hình rất đơn giản. Hình thứ nhất có hai chấm ở trên và một vạch ở dưới. Hình thứ hai thì ngược lại, một vạch ở trên và hai chấm ở dưới.
+[curious] Bạn thấy mặt ở hình nào? Mình im lặng ba giây.
+[cheerful] Xong rồi.
+[calm] Nhiều người thấy mặt ở hình thứ nhất. Hình thứ hai chỉ là ba nét lộn xộn.
+[curious] Cùng những nét ấy, chỉ khác chỗ đặt. Vậy mà não phân biệt gần như tức thì.
+[friendly] Hiện tượng này có tên là pareidolia. Nghĩa là thấy một hình quen thuộc trong thứ chẳng có ý nghĩa gì.
+[playfully] Bạn có thể thấy mặt người trong ổ điện, trong vòi nước, hay trên một lát bánh mì nướng đang cười.
+[warmly] Còn có cả ông trăng nữa. Ở Việt Nam, nhiều người kể rằng vết trên mặt trăng là chú Cuội ngồi dưới gốc cây đa.
+[curious] Vậy vì sao não ta làm thế?
+[serious] Có một giả thuyết, mình nhấn mạnh là giả thuyết. Khuôn mặt là thứ rất quan trọng với con người.
+[thoughtful] Thời xa xưa, nhận ra một khuôn mặt trong bụi rậm có thể là chuyện sống còn, người hay thú dữ.
+[calm] Nhìn nhầm một bụi cây thành khuôn mặt thì chẳng mất gì. Bỏ sót một khuôn mặt thật mới nguy hiểm.
+[mischievously] Nên có thể não đã quen báo động sớm. Thà nhầm còn hơn sót.
+[curious] Một số nghiên cứu cho thấy trẻ sơ sinh vài ngày tuổi đã chú ý hơn tới những hình giống mặt, nhất là hình có nhiều chi tiết ở phía trên, như hai con mắt.
+[calm] Não còn có những vùng chuyên xử lý khuôn mặt, nhưng nguồn gốc của khả năng này vẫn còn được bàn.
+[reassuring] Đây không phải bệnh. Hầu như ai cũng gặp.
+[playfully] Ta còn hay gán cảm xúc cho chúng. Ổ điện trông ngạc nhiên, cái đèn xe trông cau có.
+[friendly] Vài ngày tới, bạn thử tìm mặt người trong đồ vật quanh mình nhé.
+[mischievously] Một khi đã thấy, bạn sẽ khó mà không thấy nữa.
+[whispers] Và nếu lần sau bạn nhìn vào ổ điện, mà thấy nó đang nhìn lại mình...
+[warmly] Thì không sao đâu. Đó chỉ là bộ não của bạn đang làm việc rất chăm chỉ.
