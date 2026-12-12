@@ -3,6 +3,7 @@ import { state, addPage, el, toast, copy, media, dateKey, today } from '../core.
 
 const TYPES = ['Giới thiệu kênh', 'Hỏi ý kiến', 'Đố vui', 'Hậu trường', 'Tổng kết', 'Khác'];
 const STATUS = ['Nháp', 'Đã hẹn', 'Đã đăng'];
+const PLATFORMS = ['Facebook', 'TikTok', 'YouTube', 'Instagram'];
 let posts = [], filter = 'Nháp', redraw = () => {};
 
 async function send(op, id, changes) {
@@ -28,6 +29,7 @@ function card(r) {
   const side = el('div', { className: 'actions' },
     select(TYPES, r['Loại'] || 'Khác', v => { r['Loại'] = v; send('set', r.ID, { 'Loại': v }); }),
     select(STATUS, r['Trạng thái'] || 'Nháp', async v => { r['Trạng thái'] = v; if (v === 'Đã đăng' && !r['Ngày đăng']) r['Ngày đăng'] = today(); if (await send('set', r.ID, { 'Trạng thái': v, 'Ngày đăng': r['Ngày đăng'] })) redraw(); }),
+    select(PLATFORMS, r['Nền tảng'] || 'Facebook', v => { r['Nền tảng'] = v; send('set', r.ID, { 'Nền tảng': v }); }),
     input(r, 'Ngày đăng', 'dd/mm/yyyy', '110px'));
   return el('div', { className: 'panel', style: 'padding:14px;margin-bottom:14px' },
     el('div', { className: 'actions' }, el('strong', { textContent: '#' + r.ID }), input(r, 'Tiêu đề', 'Tên gọi nội bộ', '320px'), shown(r) !== r['Trạng thái'] ? el('span', { className: 'chip ok', textContent: 'đến ngày đăng' }) : null),

@@ -25,6 +25,20 @@ function hook() {
   const mask = document.createElement('canvas'); mask.width = W; mask.height = H;
   const mx = mask.getContext('2d', { willReadFrequently: true });
   let log = null;
+  // Heads of characters (top 40% of the pixels each person() call changed), to catch text painted over a face.
+  const heads = [], origPerson = window.person;
+  if (typeof origPerson === 'function') window.person = function (...a) {
+    if (!log) return origPerson.apply(this, a);
+    const c = main.getContext('2d'), before = c.getImageData(0, 0, W, H).data;
+    const r = origPerson.apply(this, a), after = c.getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
+      const i = (y * W + x) * 4;
+      if (Math.abs(before[i] - after[i]) + Math.abs(before[i + 1] - after[i + 1]) > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 > x0) heads.push([x0, y0, x1, y0 + (y1 - y0) * .4]);
+    return r;
+  };
   P.fillText = function (t, x, y, ...rest) {
     fill.call(this, t, x, y, ...rest);
     if (!log || this.canvas !== main || this.globalAlpha < .6 || !String(t).trim()) return;
@@ -35,6 +49,11 @@ function hook() {
     const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
     const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     if (box[3] - box[1] < 30) return;  // coin faces, cartoon eyes: decoration, not reading text
+    let over = 0;
+    for (const h of heads) {
+      const iw = Math.min(box[2], h[2]) - Math.max(box[0], h[0]), ih = Math.min(box[3], h[3]) - Math.max(box[1], h[1]);
+      if (iw > 0 && ih > 0) over = Math.max(over, iw * ih / ((h[2] - h[0]) * (h[3] - h[1])));
+    }
     const x0 = Math.max(0, Math.floor(box[0])), y0 = Math.max(0, Math.floor(box[1]));
     const w = Math.min(W, Math.ceil(box[2])) - x0, h = Math.min(H, Math.ceil(box[3])) - y0;
     if (w < 2 || h < 2) return;  // fully off screen: nobody sees it
@@ -48,10 +67,10 @@ function hook() {
     const samples = solid.filter((_, i) => i % every === 0).map(i => [i, now[i], now[i + 1], now[i + 2]]);
     // A drop shadow or outline pass of the same word is not "covering" it.
     log = log.filter(r => !(r.t === String(t) && Math.abs(r.box[0] - box[0]) < 30 && Math.abs(r.box[1] - box[1]) < 30));
-    log.push({ t: String(t), box, rect: [x0, y0, w, h], samples });
+    log.push({ t: String(t), box, rect: [x0, y0, w, h], samples, over });
   };
   window.checkFrame = f => {
-    log = [];
+    log = []; heads.length = 0;
     renderFrame(f);
     const ctx = main.getContext('2d'), found = [];
     for (const r of log) {
@@ -60,6 +79,7 @@ function hook() {
       const covered = r.samples.length ? gone / r.samples.length : 0;
       const cut = Math.max(-r.box[0], -r.box[1], r.box[2] - W, r.box[3] - H);
       if (cut > 6) found.push({ t: r.t, kind: 'cut', amount: Math.round(cut), box: r.box });
+      if (r.over > .15) found.push({ t: r.t, kind: 'overlap', amount: Math.round(r.over * 100), box: r.box });
       if (covered > .12) found.push({ t: r.t, kind: 'covered', amount: Math.round(covered * 100), box: r.box });
     }
     log = null;
@@ -126,7 +146,7 @@ try {
   for (const [n, r] of real.entries()) {
     const file = `${out}/${String(n + 1).padStart(2, '0')}-f${r.at}.jpg`;
     writeFileSync(file, Buffer.from((await run(`markFrame(${r.at}, ${JSON.stringify(r.box)})`)).split(',')[1], 'base64'));
-    const what = r.kind === 'cut' ? `bị cắt ${r.amount}px ở mép khung` : `bị che ${r.amount}%`;
+    const what = r.kind === 'cut' ? `bị cắt ${r.amount}px ở mép khung` : r.kind === 'overlap' ? `đè lên đầu nhân vật ${r.amount}%` : `bị che ${r.amount}%`;
     console.log(`${n + 1}. "${r.t}" ${what}, khung ${r.from}-${r.last} -> ${file}`);
   }
   console.log(real.length ? `${real.length} chỗ cần xem (${frames.length} khung đã kiểm tra)` : `Không thấy chữ bị cắt hay che (${frames.length} khung)`);

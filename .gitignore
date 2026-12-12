@@ -4,3 +4,6 @@ stills/
 **/work/*.wav
 *.mp4
 .DS_Store
+**/work/render*.log
+voice-goc-qua-dai.mp3
+_tmp/*.jpg

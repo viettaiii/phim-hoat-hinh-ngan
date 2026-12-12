@@ -1,6 +1,8 @@
 // Local-only video manager. Data stays in ../QUAN-LY.csv. No packages needed.
 // Run: node server.mjs   (DATA_DIR and PORT can be overridden)
 import { createServer } from 'node:http';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
@@ -18,7 +20,7 @@ const VOICE_EXT = ['mp3', 'wav', 'm4a'];
 // Research sheets: small CSV files next to QUAN-LY.csv, same format (UTF-8 BOM, CRLF).
 const SHEETS = {
   ideas: { file: 'NGHIEN-CUU-Y-TUONG.csv', cols: ['ID', 'Ý tưởng', 'Dạng', 'Nguồn', 'Trạng thái', 'Video', 'Ghi chú'] },
-  posts: { file: 'BAI-DANG-FB.csv', cols: ['ID', 'Loại', 'Tiêu đề', 'Nội dung', 'Ảnh', 'Ngày đăng', 'Trạng thái', 'Ghi chú'] },
+  posts: { file: 'BAI-DANG-FB.csv', cols: ['ID', 'Loại', 'Tiêu đề', 'Nội dung', 'Ảnh', 'Ngày đăng', 'Trạng thái', 'Ghi chú', 'Nền tảng'] },
   channels: { file: 'NGHIEN-CUU-KENH.csv', cols: ['ID', 'Tên', 'Nền tảng', 'Link', 'Vì sao hút'] },
 };
 function readSheet(name) {
@@ -112,6 +114,30 @@ function receiveVoice(req, res, url) {
   });
 }
 
+// ElevenLabs allowance: the numbers come from account_get_usage, saved by hand in HAN-MUC-GIONG.json; the need is computed here.
+const BUDGET = join(ROOT, 'HAN-MUC-GIONG.json');
+function voiceBudget() {
+  const saved = existsSync(BUDGET) ? JSON.parse(readFileSync(BUDGET, 'utf8')) : { used: 0, limit: 0, reset: '' };
+  const waiting = readdirSync(ROOT).filter(n => FOLDER.test(n) && !voiceOf(n) && !videoOf(n) && existsSync(join(ROOT, n, 'script-the.txt')))
+    .map(n => ({ folder: n, credits: Math.round(readText(join(ROOT, n, 'script-the.txt')).length / 2) }));
+  return { ...saved, left: Math.max(0, (saved.limit || 0) - (saved.used || 0)), waiting, need: waiting.reduce((a, w) => a + w.credits, 0) };
+}
+// Everything needed to post one video, in one zip: video, thumbnails, subtitles and the post text.
+function packageOf(res, stt) {
+  const row = load().rows.find(r => r.STT === stt);
+  if (!row || !FOLDER.test(row['Thư mục'])) return json(res, 404, { error: 'Không tìm thấy video' });
+  const dir = join(ROOT, row['Thư mục']), mp4 = videoOf(row['Thư mục']);
+  const files = [mp4 && join(ROOT, mp4), join(dir, 'out/thumbnail.jpg'), join(dir, 'dang-bai.md'), ...readdirSync(join(dir, 'out')).filter(n => n.endsWith('.srt')).map(n => join(dir, 'out', n))].filter(f => f && existsSync(f));
+  if (!files.length) return json(res, 404, { error: 'Chưa có file nào để đóng gói' });
+  const tmp = mkdtempSync(join(tmpdir(), 'goi-')), zip = join(tmp, 'goi.zip');
+  try {
+    execFileSync('zip', ['-q', '-j', zip, ...files]);
+    const buf = readFileSync(zip);
+    res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Length': buf.length, 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent('goi-dang-bai-' + row['Thư mục'] + '.zip')}` });
+    res.end(buf);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
+
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 
 createServer((req, res) => {
@@ -128,6 +154,19 @@ createServer((req, res) => {
     if (req.method === 'GET' && /^\/(app\.css|js\/(pages\/)?[a-z-]+\.mjs)$/.test(url.pathname) && existsSync(join(HERE, url.pathname))) {
       res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, url.pathname)));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/voice-budget') return json(res, 200, voiceBudget());
+    if (req.method === 'GET' && url.pathname === '/api/package') return packageOf(res, url.searchParams.get('stt'));
+    if (req.method === 'POST' && url.pathname === '/api/voice-budget') {
+      if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });
+      const chunks = [];
+      return req.on('data', d => chunks.push(d)).on('end', () => {
+        try {
+          const b = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          writeFileSync(BUDGET, JSON.stringify({ used: Number(b.used) || 0, limit: Number(b.limit) || 0, reset: String(b.reset || '').slice(0, 40) }, null, 1));
+          json(res, 200, voiceBudget());
+        } catch (e) { json(res, 500, { error: e.message }); }
+      });
     }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
     if (req.method === 'GET' && url.pathname === '/api/research') return json(res, 200, { ideas: readSheet('ideas'), channels: readSheet('channels'), posts: readSheet('posts') });

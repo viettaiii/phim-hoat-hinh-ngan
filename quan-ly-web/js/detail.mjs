@@ -56,6 +56,8 @@ function posting(video, redraw, editing) {
         : el('span', { className: 'muted', textContent: taken(video) ? 'File video đã được dọn.' : 'Chưa có video, xem tab File.' }),
       video._videoNgang ? el('a', { className: 'btn', textContent: 'Tải video ngang (Facebook)', href: media(video._videoNgang) + '?download' }) : null,
       video._thumbNgang ? el('a', { className: 'btn', textContent: 'Tải thumbnail ngang', href: media(video._thumbNgang) + '?download' }) : null,
+      video._video ? el('a', { className: 'btn', textContent: 'Tải cả gói (zip)', title: 'Video, thumbnail, phụ đề và nội dung bài đăng', href: '/api/package?stt=' + video.STT }) : null,
+      video._giay > 180 ? el('span', { className: 'chip', style: 'background:#fde2e2;color:#a40', textContent: '⚠ Dài ' + clock(video._giay) + ' (>3 phút: không vào Shorts)' }) : null,
       video.Thumbnail ? el('a', { className: 'btn', textContent: video._thumbNgang ? 'Tải thumbnail dọc' : 'Tải thumbnail', href: media(video.Thumbnail) + '?download' }) : null)),
     step('2', 'Chép nội dung', el('div', { className: 'choose' },
       button('Tiêu đề', () => copy(video['Tiêu đề'] || '')),

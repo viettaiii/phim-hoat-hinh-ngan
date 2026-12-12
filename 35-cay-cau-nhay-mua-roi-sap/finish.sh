@@ -18,3 +18,10 @@ ffmpeg -hide_banner -nostats -i "$OUT" -vf "freezedetect=n=-55dB:d=0.4,blackdete
 VW=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT")
 if [ "$VW" -gt 1500 ]; then TILE="scale=480:270,tile=5x8"; else TILE="scale=270:480,tile=8x5"; fi
 ffmpeg -v error -y -i "$OUT" -vf "fps=1,$TILE:padding=6:color=white" -frames:v 1 -q:v 3 out/qa_sheet.jpg
+# Whole-video contact sheet (one frame every 6 s) so the middle and the end can be reviewed, not only the first 40 s.
+ffmpeg -v error -y -i "$OUT" -vf "fps=1/6,$TILE:padding=6:color=white" -frames:v 1 -q:v 3 out/qa_full.jpg
+# Spoken-silence check: list pauses of 2 s or more in the voice; the picture must count exactly those seconds.
+if [ -f voice.mp3 ]; then
+  echo "--- khoảng lặng >= 2s trong giọng (so với số giây đếm trên hình)"
+  ffmpeg -hide_banner -nostats -i voice.mp3 -af silencedetect=noise=-40dB:d=2 -f null - 2>&1 | awk '/silence_start/ {s=$5} /silence_duration/ {printf "  từ %.1fs dài %.1fs (khung %d)\n", s, $8, s*30}' || true
+fi

@@ -18,6 +18,6 @@ export function row(v, { selected = false, onclick, onchip, note, plain = false 
       v.Thumbnail ? el('img', { className: 'thumb', src: media(v.Thumbnail), alt: '', loading: 'lazy' }) : el('span', { className: 'thumb' }),
       el('span', {}, el('span', { className: 'title', textContent: `${v.STT}. ${v.Video}` }),
         hint ? el('span', { className: 'hint small ' + (plain ? 'muted' : 'warn'), textContent: hint }) : null)),
-    v._giay ? el('span', { className: 'len', title: 'Độ dài video', textContent: clock(v._giay) }) : null,
+    v._giay ? el('span', { className: 'len', title: v._giay > 180 ? 'Dài hơn 3 phút: không vào Shorts' : 'Độ dài video', style: v._giay > 180 ? 'color:#c33;font-weight:700' : '', textContent: clock(v._giay) + (v._giay > 180 ? ' ⚠' : '') }) : null,
     el('span', { className: 'chips' }, ...PLATFORMS.map(p => chip(v, p, onchip))));
 }
