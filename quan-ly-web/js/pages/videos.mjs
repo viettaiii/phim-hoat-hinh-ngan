@@ -1,4 +1,4 @@
-import { state, addPage, el, today, mark, marked, taken, posted, handled, planned, stage, kindOf, due } from '../core.mjs';
+import { state, addPage, remember, el, today, mark, marked, taken, posted, handled, planned, stage, kindOf, due } from '../core.mjs';
 import { NAMES, KINDS } from '../config.mjs';
 import { row } from '../rows.mjs';
 import { detail } from '../detail.mjs';
@@ -49,6 +49,7 @@ function render() {
       history.replaceState(null, '', '#/videos/' + v.STT);   // so a reload keeps this video, not an older link
       if (innerWidth <= 1050) side.scrollIntoView({ behavior: 'smooth' });
     } })) : [el('div', { className: 'empty', textContent: 'Không có video nào khớp bộ lọc.' })]));
+    remember();
     if ((current?.STT || '') !== shownId) { shownId = current?.STT || ''; side.replaceChildren(...(current ? [detail(current)] : [])); }
   };
   drawList();

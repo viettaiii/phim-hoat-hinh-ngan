@@ -7,7 +7,8 @@ export const PLATFORMS = [
 ];
 export const NAMES = PLATFORMS.map(p => p.name);
 export const METRICS = ['Xem', 'Thích', 'Bình luận'];
-export const KINDS = ['Đời thường', 'Chuyện thật', 'Lịch sử / dân gian', 'Bạn chọn gì?'];
+export const KINDS = ['Đời thường', 'Chuyện thật', 'Lịch sử / dân gian', 'Bạn chọn gì?', 'Kiến thức', 'Video ngang'];
+export const WIDE_KIND = 'Video ngang';   // independent 16:9 videos, never a re-cut of a short
 export const DUE_DAYS = 7;   // when numbers should be entered
 export const EDITABLE = [
   'Tiêu đề', 'Mô tả', 'Hashtag', 'Dạng video', 'Ghi chú', 'Lượt xem sau 7 ngày',

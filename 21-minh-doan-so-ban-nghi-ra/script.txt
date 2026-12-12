@@ -1,0 +1,18 @@
+Nghĩ một con số từ một đến mười. Nghĩ trong đầu thôi, đừng nói ra.
+Mình sẽ đoán trước số của bạn. Và nhiều khả năng, mình đoán đúng.
+Chọn đi. Mình chờ. Một. Hai. Ba.
+Xong rồi chứ? Số của bạn là... bảy.
+Nếu đúng thì bạn đừng sợ, mình không đọc được suy nghĩ. Còn nếu sai thì bạn thuộc nhóm người hiếm hơn.
+Trong rất nhiều cuộc khảo sát, khi được yêu cầu chọn một số từ một đến mười, số bảy luôn là số được chọn nhiều nhất. Không phải ai cũng chọn bảy, nhưng bảy thường đứng đầu.
+Thử lần hai. Lần này, chọn một số có hai chữ số, từ mười đến năm mươi, nhưng hai chữ số phải khác nhau và đều là số lẻ.
+Một. Hai. Ba.
+Có phải là ba mươi bảy không?
+Con số ba mươi bảy cũng hay xuất hiện nhiều bất thường khi người ta được bảo chọn một số ngẫu nhiên.
+Vậy tại sao lại thế?
+Vì khi được bảo chọn ngẫu nhiên, não bạn tự tránh những số trông có vẻ có quy luật.
+Số một và số mười nằm ở hai đầu, nghe như quá dễ đoán. Số chẵn thì nghe có vẻ đều đặn, quá ngay ngắn. Số năm ở ngay giữa, cũng thấy quá hiển nhiên.
+Còn số bảy thì sao? Nó lẻ, nó không nằm ở giữa, không nằm ở đầu. Nó cảm giác như ngẫu nhiên nhất. Mà chính cảm giác đó khiến nó thành dễ đoán.
+Nói cách khác, con người chọn ngẫu nhiên rất tệ. Ta nghĩ mình đang tung xúc xắc, nhưng thật ra ta đang chọn theo thói quen.
+Cho nên máy tính không dựa vào cảm giác của con người để tạo số ngẫu nhiên. Nó dùng những cách khác hẳn.
+Giờ đến lượt bạn. Nếu mình đoán sai, hãy cho mình biết bạn đã chọn số mấy.
+Vì người chọn ra một con số kỳ lạ, mới thật sự là người ngẫu nhiên.

@@ -1,6 +1,6 @@
 // The panel for one video: content, posting, numbers, files.
-import { state, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow } from './core.mjs';
-import { PLATFORMS, NAMES, METRICS, KINDS } from './config.mjs';
+import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow } from './core.mjs';
+import { PLATFORMS, NAMES, METRICS, KINDS, WIDE_KIND } from './config.mjs';
 
 function field(video, key, rows, label = key, copyable = false) {
   const input = el(rows ? 'textarea' : 'input', { value: video[key] || '' });
@@ -119,16 +119,16 @@ export function detail(video) {
   const draw = () => {
     const current = state.tab || first;
     const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
-    const preview = el(video._video ? 'button' : 'span', { className: 'preview', title: video._video ? 'Xem video' : '' },
+    const preview = el(video._video ? 'button' : 'span', { className: 'preview' + (kindOf(video) === WIDE_KIND ? ' wide' : ''), title: video._video ? 'Xem video' : '' },
       thumb ? el('img', { src: thumb, alt: '' }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
     if (video._video) { preview.type = 'button'; preview.onclick = () => { playing = !playing; draw(); }; }
     const missing = NAMES.filter(p => !marked(video, p));
     box.replaceChildren(...[
       el('div', { className: 'head' }, preview, el('div', {}, el('h2', { textContent: `${video.STT}. ${video.Video}` }),
-        el('div', { className: 'small muted', textContent: [kindOf(video), !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
+        el('div', { className: 'small muted', textContent: [kindOf(video), video._giay ? 'dọc ' + clock(video._giay) : '', video._giayNgang ? 'ngang ' + clock(video._giayNgang) : '', !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
       playing && video._videoNgang ? el('div', { className: 'choose' }, button('Bản dọc', () => { wide = false; draw(); }), button('Bản ngang', () => { wide = true; draw(); })) : null,
-      playing ? el('video', { className: wide && video._videoNgang ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
-      el('div', { className: 'tabs' }, ...TABS.map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; draw(); } }))),
+      playing ? el('video', { className: (wide && video._videoNgang) || kindOf(video) === WIDE_KIND ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
+      el('div', { className: 'tabs' }, ...TABS.map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; remember(); draw(); } }))),
       ...TABS.find(t => t[0] === current)[2](video, draw, editing)].filter(Boolean));
   };
   draw();

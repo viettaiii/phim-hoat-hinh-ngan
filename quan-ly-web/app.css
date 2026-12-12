@@ -87,3 +87,9 @@ th:first-child, td:first-child { text-align: left; }
   #stats { display: none; }
   .toolbar { grid-template-columns: 1fr; }
 }
+
+.len { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wide-row .thumb { width: 96px; height: 54px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.badge.hot { background: var(--warn-bg); border-color: #e3bd72; color: var(--warn); }
+.preview.wide { width: 128px; height: 72px; }

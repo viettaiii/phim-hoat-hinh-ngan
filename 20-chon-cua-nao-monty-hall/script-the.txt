@@ -1,0 +1,21 @@
+[curious] Có ba cánh cửa. Sau một cánh có chiếc xe. Sau hai cánh còn lại chỉ có con dê.
+[excited] Bạn chọn một cửa đi. Cứ chọn trong đầu, mình chờ một chút.
+Một. Hai. Ba.
+[curious] Xong rồi chứ? Giờ người dẫn chương trình, người biết chính xác xe nằm sau cửa nào, mở ra một cánh cửa khác. Và sau đó là con dê.
+[serious] Ông ấy hỏi: bạn muốn giữ nguyên cửa đã chọn, hay đổi sang cánh cửa còn lại?
+[thoughtful] Nghĩ thử nhé. Còn hai cửa, một cửa có xe, một cửa có dê. Vậy là năm mươi, năm mươi, đúng không? Giữ hay đổi cũng như nhau.
+[dramatic] Sai rồi. Nếu bạn đổi cửa, cơ hội thắng của bạn tăng gấp đôi.
+[surprised] Nghe vô lý đúng không? Bạn không đơn độc đâu. Khi chuyện này được đăng trên một tờ báo ở Mỹ năm một nghìn chín trăm chín mươi, hàng nghìn người viết thư phản đối, trong đó có cả người có bằng tiến sĩ.
+[curious] Vậy sự thật là gì? Hãy quay lại lúc bạn mới chọn.
+Lúc đó, bạn có một phần ba cơ hội chọn đúng cửa có xe. Và hai phần ba cơ hội chọn nhầm.
+Hai phần ba kia không biến mất khi người dẫn mở cửa dê. Nó dồn hết vào cánh cửa còn lại.
+[serious] Cho nên, nếu giữ cửa, bạn thắng một phần ba số lần. Nếu đổi cửa, bạn thắng hai phần ba số lần.
+[whispers] Vẫn chưa tin à? Mình đổi cách nghĩ.
+[excited] Giả sử có một trăm cánh cửa. Bạn chọn một. Rồi người dẫn mở chín mươi tám cửa dê, chỉ chừa lại đúng một cửa khác.
+[curious] Bây giờ, bạn vẫn giữ cửa đầu tiên, hay đổi?
+[amused] Chắc ai cũng đổi. Vì cửa bạn chọn đầu tiên gần như chắc chắn là chọn bừa, còn cửa người dẫn cố tình chừa lại thì rất đáng ngờ.
+Mình còn cho máy chơi thử rất nhiều ván, giữ cửa mỗi lần, rồi chơi lại bằng cách đổi cửa mỗi lần.
+Kết quả: giữ cửa thắng khoảng một phần ba. Đổi cửa thắng khoảng hai phần ba. Đúng như tính.
+[serious] Nhưng có một điều kiện rất quan trọng: người dẫn phải biết xe ở đâu, và luôn mở cửa có dê.
+[mischievously] Nếu ông ấy mở cửa ngẫu nhiên, lỡ mở trúng xe thì sao? Khi đó mọi thứ thay đổi, và giữ hay đổi lại như nhau.
+[whispers] Cái làm nên cú lật, không phải ba cánh cửa. Mà là ông ấy biết.

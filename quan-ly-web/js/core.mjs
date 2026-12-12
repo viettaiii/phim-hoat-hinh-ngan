@@ -2,6 +2,12 @@
 import { NAMES, DUE_DAYS, KINDS } from './config.mjs';
 
 export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', tab: '', platform: 'TikTok' };
+// Remember where the user was (page, open video, tab, filters) so a reload comes back to the same place.
+const KEEP = ['page', 'selected', 'search', 'kind', 'status', 'tab', 'platform'], STORE = 'quan-ly-vi-tri';
+try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ignore a broken saved state */ }
+export const remember = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, state[k]])))); } catch { /* storage may be blocked */ } };
+// 179 -> "2:59"
+export const clock = s => s > 0 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
 export const pages = [];
 export const addPage = page => pages.push(page);
 

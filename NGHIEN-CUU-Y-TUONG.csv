@@ -1,0 +1,22 @@
+﻿ID,Ý tưởng,Dạng,Nguồn,Trạng thái,Video,Ghi chú
+1,Chọn cửa nào? (Monty Hall),Trò thử,Tự nghĩ,Đã làm,20,Đổi cửa thì xác suất thắng lên 2/3. Làm mô phỏng 100 lần chọn.
+2,Mình đoán số bạn nghĩ ra,Trò thử,Tự nghĩ,Đã làm,21,Nhiều người chọn số 7 khi chọn từ 1 đến 10. Cần kiểm chứng nguồn.
+3,Tại sao bạn không cù được chính mình?,Trò thử,Tự nghĩ,Đã làm,22,Não đoán trước cảm giác do chính nó gây ra.
+4,"Chữ nói một đằng, màu nói một nẻo (Stroop)",Trò thử,Tự nghĩ,Đã làm,23,"Ba lượt, lượt sau khó hơn."
+5,"Lớp 23 người, hai người trùng sinh nhật?",Kiến thức,Tự nghĩ,Đã làm,25,Với 23 người xác suất đã hơn 50%.
+6,Vì sao giọng ghi âm nghe lạ vậy?,Trò thử,Tự nghĩ,Đã làm,24,Nghe qua không khí và qua xương sọ. Cần kiểm chứng.
+7,Tử vi nói đúng quá (hiệu ứng Barnum),Kiến thức,Tự nghĩ,Đã làm,26,"Kể nhẹ nhàng, không chê người tin tử vi."
+8,Chiếc máy bay đầy lỗ đạn (Abraham Wald),Lịch sử,Tự nghĩ,Đã làm,27,Lỗi chỉ nhìn người sống sót. Cần kiểm chứng chi tiết.
+9,Vì sao ngáp lại lây?,Kiến thức,Tự nghĩ,Đã làm,28,"Còn tranh cãi, nói rõ phần chưa chắc."
+10,Vì sao thời gian trôi nhanh dần khi lớn?,Kiến thức,Tự nghĩ,Đã làm,29,"Chỉ là giả thuyết thường gặp, không khẳng định."
+11,Mắt bạn đang lừa bạn,Trò thử,Tự nghĩ,Đã làm,19,Có cả bản dọc và bản ngang.
+12,Vì sao bạn nghe thấy tên mình giữa chỗ ồn? (hiệu ứng tiệc cocktail),Trò thử,Tự nghĩ,Mới,,Người xem thử tập trung nghe một giọng giữa nhiều tiếng
+13,Đừng nghĩ đến con gấu trắng!,Trò thử,Tự nghĩ,Mới,,Càng cấm càng nghĩ tới; người xem thử 10 giây
+14,Bài hát cứ lặp mãi trong đầu (earworm),Kiến thức,Tự nghĩ,Mới,,"Giải thích nhẹ nhàng, hài; nói rõ phần giả thuyết"
+15,Người ta chỉ dùng 10% bộ não?,Kiến thức,Tự nghĩ,Mới,,Phá một lầm tưởng quen thuộc; cần kiểm chứng
+16,Vì sao bạn bè của bạn luôn có nhiều bạn hơn bạn? (nghịch lý tình bạn),Kiến thức,Tự nghĩ,Mới,,Có ví dụ đếm bạn trên hình; cần kiểm chứng
+17,"Cây cầu nhảy múa rồi sập (Tacoma Narrows, 1940)",Lịch sử,Tự nghĩ,Mới,,Có tư liệu phim thật; cần kiểm chứng chi tiết
+18,Dunning-Kruger: hiểu đúng và hiểu sai,Kiến thức,Tự nghĩ,Mới,,Hay bị nói quá; nói rõ phần còn tranh cãi
+19,"Vì sao ta thấy mặt người trong ổ điện, đám mây?",Trò thử,Tự nghĩ,Mới,,Người xem thử tìm mặt trong đồ vật quanh mình
+20,Con khỉ đột trong trận bóng (đếm số lần chuyền),Trò thử,Tự nghĩ,Mới,,"Thí nghiệm Simons-Chabris; cần tự dựng cảnh, không dùng lại video gốc"
+21,Bàn tay cao su: não bị lừa nhận tay giả,Trò thử,Tự nghĩ,Mới,,Giải thích bằng hình; người xem thử với đạo cụ đơn giản

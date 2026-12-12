@@ -1,0 +1,30 @@
+Thế chiến thứ hai. Quân đội Mỹ muốn bọc thép cho máy bay, để bớt bị bắn rơi.
+Nhưng giáp thép rất nặng, nên chỉ bọc được vài chỗ. Vậy bọc chỗ nào?
+Họ kiểm tra những chiếc máy bay đã quay về căn cứ.
+Lỗ đạn nằm nhiều ở thân, ở cánh và ở đuôi. Còn động cơ và buồng lái thì ít lỗ hơn.
+Kết luận có vẻ hiển nhiên: bọc thép đúng những chỗ nhiều lỗ đạn.
+Bạn thấy sao? Nghĩ thử xem, rồi mình nói tiếp.
+Nghĩ trong ba giây.
+Một.
+Hai.
+Ba.
+Nhà thống kê Abraham Wald, người được nhờ phân tích, nói ngược lại.
+Cần bọc thép ở những chỗ không có lỗ đạn.
+Vì sao? Vì ta chỉ nhìn thấy những chiếc máy bay đã bay về được.
+Chiếc nào trúng đạn vào động cơ thì không bao giờ quay về để ta đếm lỗ.
+Những lỗ đạn ở thân và cánh cho biết: trúng chỗ đó, máy bay vẫn bay về được.
+Còn chỗ trống không có lỗ, chính là chỗ nguy hiểm nhất.
+Đây gọi là thiên kiến người sống sót.
+Câu chuyện này được kể rất nhiều, và có thể chi tiết đã được kể lại cho gọn hơn thực tế.
+Nhưng bài học thì vẫn đúng.
+Wald không chỉ nhìn bằng mắt.
+Ông tính xem máy bay trúng đạn ở từng vị trí thì có khả năng bay về được bao nhiêu.
+Cách nghĩ của ông là: đừng chỉ nhìn dữ liệu có sẵn, hãy hỏi dữ liệu còn thiếu những gì.
+Một ví dụ khác: một trung tâm khen khóa học của họ rất tuyệt, vì học viên hoàn thành khóa đều đạt điểm cao.
+Nhưng những người học nửa chừng rồi bỏ thì sao? Họ không có trong số liệu.
+Bạn từng nghe: đồ ngày xưa bền thật, dùng mấy chục năm không hỏng?
+Có thể vì đồ hỏng sớm đã bị vứt từ lâu, và ta chỉ còn thấy những món bền.
+Hoặc câu chuyện về người bỏ học mà thành tỷ phú. Ta nghe kể rất nhiều.
+Nhưng những người bỏ học mà không thành công thì ít khi được kể.
+Vậy nên lần sau nghe một câu chuyện thành công, hãy hỏi thêm một câu.
+Mình đang không nhìn thấy ai?

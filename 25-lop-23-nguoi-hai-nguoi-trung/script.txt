@@ -1,0 +1,31 @@
+Lớp bạn có hai mươi ba người. Cược không: ít nhất hai người trùng ngày sinh!
+Một năm có ba trăm sáu mươi lăm ngày. Hai mươi ba người nghe ít quá, đúng không?
+Nhiều người đoán khả năng trùng chỉ khoảng năm phần trăm.
+Nhưng sự thật là, khả năng đó cao hơn năm mươi phần trăm.
+Thử đoán nhé. Cần bao nhiêu người thì khả năng trùng ngày sinh vượt một nửa?
+Nghĩ trong ba giây.
+Một.
+Hai.
+Ba.
+Đáp án là hai mươi ba người.
+Vì sao ta đoán sai? Vì ta hay nghĩ: có ai trùng với mình không?
+Khi đó chỉ có hai mươi hai cặp cần xét. Khả năng thấp thật.
+Nhưng câu hỏi thật là: có hai người nào đó trùng nhau không?
+Lúc này phải xét mọi cặp có thể ghép.
+Hai mươi ba người tạo ra hai trăm năm mươi ba cặp khác nhau.
+Mỗi cặp là một lần quay số may rủi. Quay hai trăm năm mươi ba lần, trùng đâu còn hiếm.
+Cách tính dễ hơn là tính khả năng không ai trùng.
+Nhân dần lên đến người thứ hai mươi ba, khả năng không ai trùng chỉ còn khoảng bốn mươi chín phần trăm.
+Nghĩa là khả năng có trùng là khoảng năm mươi mốt phần trăm.
+Tăng lên năm mươi bảy người, khả năng này vượt chín mươi chín phần trăm.
+Hiện tượng này gọi là nghịch lý ngày sinh.
+Gọi là nghịch lý, vì kết quả trái với trực giác, chứ phép tính không hề sai.
+Nhưng nếu đổi câu hỏi thì mọi thứ đổi khác.
+Muốn có người trùng đúng ngày sinh của riêng bạn, thì cần bao nhiêu người để đạt khả năng một nửa?
+Không phải hai mươi ba, mà là hai trăm năm mươi ba người.
+Vì lúc này chỉ có một cặp cần xét cho mỗi người, là cặp có bạn.
+Cùng là chuyện trùng ngày sinh, nhưng trùng với ai đó khác xa trùng với mình.
+Lưu ý nhỏ: cách tính này coi ngày sinh phân bố đều. Thực tế hơi lệch một chút, nhưng kết quả vẫn gần như vậy.
+Lần sau ở một buổi họp lớp hay một đội bóng, bạn thử hỏi xem.
+Rất có thể có hai người cùng ngày sinh, mà chưa ai biết.
+Trực giác của ta giỏi nhiều thứ, nhưng đếm cặp thì không.

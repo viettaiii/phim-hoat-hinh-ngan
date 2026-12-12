@@ -1,10 +1,13 @@
 // Entry point: menu, routing, reload. To add a page: create pages/<name>.mjs and import it here.
-import { state, pages, el, load, afterSave, posted, live, today } from './core.mjs';
+import { state, pages, el, load, afterSave, posted, live, today, remember } from './core.mjs';
 import { NAMES } from './config.mjs';
 import './pages/overview.mjs';
 import './pages/videos.mjs';
 import './pages/calendar.mjs';
 import './pages/stats.mjs';
+import './pages/research.mjs';
+import './pages/ngang.mjs';
+import './pages/baidang.mjs';
 import './pages/cleanup.mjs';
 
 function chrome() {
@@ -16,13 +19,16 @@ function chrome() {
     ...NAMES.map(n => `${n}: ${state.videos.filter(v => live(v, n)).length}`)].join('\n');
 }
 function render() {
-  const [, id, selected = ''] = location.hash.split('/');
+  const [, hashId, hashSelected = ''] = location.hash.split('/');
+  const id = hashId || state.page, selected = hashId ? hashSelected : (hashSelected || (id === 'videos' ? state.selected : ''));
   const page = pages.find(p => p.id === id) || pages.find(p => p.id === 'videos');
   state.page = page.id;
   if (selected && selected !== state.selected) { state.selected = selected; state.tab = ''; state.status = ''; }
   chrome();
   afterSave(() => { chrome(); page.saved?.(); });
   document.getElementById('page').replaceChildren(...page.render());
+  if (location.hash !== '#/' + page.id + (page.id === 'videos' && state.selected ? '/' + state.selected : '')) history.replaceState(null, '', '#/' + page.id + (page.id === 'videos' && state.selected ? '/' + state.selected : ''));
+  remember();
 }
 addEventListener('hashchange', render);
 addEventListener('dragover', e => e.preventDefault());
