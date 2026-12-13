@@ -8,9 +8,11 @@ export const PLATFORMS = [
 export const NAMES = PLATFORMS.map(p => p.name);
 export const METRICS = ['Xem', 'Thích', 'Bình luận'];
 export const KINDS = ['Đời thường', 'Chuyện thật', 'Lịch sử / dân gian', 'Bạn chọn gì?', 'Kiến thức', 'Video ngang'];
-export const WIDE_KIND = 'Video ngang';   // independent 16:9 videos, never a re-cut of a short
+export const WIDE_KIND = 'Video ngang';
+export const WIDE_GOAL = 8;       // default length goal in minutes: 8 min is where YouTube mid-roll ads start (unverified)   // independent 16:9 videos, never a re-cut of a short
 export const DUE_DAYS = 7;   // when numbers should be entered
 export const EDITABLE = [
   'Tiêu đề', 'Mô tả', 'Hashtag', 'Dạng video', 'Ghi chú', 'Lượt xem sau 7 ngày',
+  'Mục tiêu phút', 'Chương', 'Xem TB YouTube', 'Giữ chân YouTube',
   ...NAMES.flatMap(p => [p, `Ngày đăng ${p}`, `Link ${p}`, ...METRICS.map(m => `${m} ${p}`)]),
 ];

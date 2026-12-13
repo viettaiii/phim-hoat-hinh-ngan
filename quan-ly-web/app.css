@@ -124,3 +124,16 @@ th:first-child, td:first-child { text-align: left; }
 .kpi.okcard { border-color: #8bc79a; }
 .grp { margin-top: 10px; font-weight: 600; }
 .warn { color: var(--warn); }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; align-items: start; }
+.bcol { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 80px; }
+.bhead { font-weight: 600; }
+.wcard { text-align: left; display: flex; flex-direction: column; gap: 4px; border-radius: 8px; padding: 8px; }
+.wcard.sel { outline: 2px solid var(--brand); }
+.wcard.idea { background: var(--soft); border: 1px dashed #d6ccda; }
+.lenbar { position: relative; height: 6px; background: var(--soft); border-radius: 3px; margin: 4px 0; overflow: visible; }
+.lenbar i { display: block; height: 100%; background: var(--ok); border-radius: 3px; }
+.lenbar u { position: absolute; top: -2px; bottom: -2px; width: 1px; background: #8a7d90; }
+.wdetail textarea { font-family: ui-monospace, Menlo, monospace; }
+.stats3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.chip.bad { background: #fde3e3; border-color: #e09a9a; color: #9a1f1f; }
+@media (max-width: 1050px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
