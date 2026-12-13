@@ -1,6 +1,5 @@
 // One compact line for a video, used by every list. With onchip, the platform chips are buttons.
-import { el, clock, media, stage, kindOf, due, nextPart, built, marked, planned, shortDate } from './core.mjs';
-import { PLATFORMS } from './config.mjs';
+import { el, clock, media, stage, kindOf, due, nextPart, built, marked, planned, shortDate, platformsOf } from './core.mjs';
 
 function chip(v, { name, short }, onchip) {
   const date = v['Ngày đăng ' + name] || '';
@@ -19,5 +18,5 @@ export function row(v, { selected = false, onclick, onchip, note, plain = false 
       el('span', {}, el('span', { className: 'title', textContent: `${v.STT}. ${v.Video}` }),
         hint ? el('span', { className: 'hint small ' + (plain ? 'muted' : 'warn'), textContent: hint }) : null)),
     v._giay ? el('span', { className: 'len', title: v._giay > 180 ? 'Dài hơn 3 phút: không vào Shorts' : 'Độ dài video', style: v._giay > 180 ? 'color:#c33;font-weight:700' : '', textContent: clock(v._giay) + (v._giay > 180 ? ' ⚠' : '') }) : null,
-    el('span', { className: 'chips' }, ...PLATFORMS.map(p => chip(v, p, onchip))));
+    el('span', { className: 'chips' }, ...platformsOf(v).map(p => chip(v, p, onchip))));
 }

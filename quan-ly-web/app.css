@@ -113,6 +113,7 @@ th:first-child, td:first-child { text-align: left; }
 .queue { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 8px; }
 @media (max-width: 1050px) { .split2 { grid-template-columns: 1fr; } }
 .tag.done { background: #dff3e3; color: #1f7a43; }
+.tag.wide { background: #ece6fb; color: #4a2d9c; }
 .tag.part { background: #fdf0d5; color: #9a5b00; }
 .day.partial { border-color: #e3bd72; }
 .kpi.alert { border-color: #e3bd72; background: #fdf0d5; }

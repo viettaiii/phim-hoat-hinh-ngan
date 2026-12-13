@@ -1,7 +1,7 @@
 // Landscape (16:9) videos, 5-10 minutes, for YouTube and Facebook. Independent of shorts: own topics, scripts and numbers.
 // A video moves through: idea -> script -> voice -> built -> posted. The stage is derived from the files, not typed in.
 import { state, addPage, el, media, clock, go, copy, toast, save, mark, marked, planned, live, taken, today, kindOf, num, show, shortDate } from '../core.mjs';
-import { PLATFORMS, WIDE_KIND, WIDE_GOAL } from '../config.mjs';
+import { PLATFORMS, WIDE_KIND, WIDE_GOAL, WIDE_PLATFORMS } from '../config.mjs';
 
 const MIN = 5 * 60, MAX = 10 * 60, MIDROLL = 8 * 60, WPS = 3.8;   // VieNeu reads about 3.8 words per second
 const isWide = v => kindOf(v) === WIDE_KIND;
@@ -78,6 +78,7 @@ function detail(v) {
     return el('button', { type: 'button', className: 'chip ' + (planned(v, p.name) ? 'plan' : on ? 'ok' : ''), style: 'padding:6px 12px', textContent: planned(v, p.name) ? `${p.name} hẹn ${shortDate(date)}` : on ? `✓ ${p.name} ${date}` : `${p.name}: chưa đăng`,
       onclick: () => mark(v, p.name, on ? '' : today()) });
   };
+  const wide = PLATFORMS.filter(p => WIDE_PLATFORMS.includes(p.name));
   const goalIn = el('input', { type: 'number', min: 1, max: 30, value: Number(v['Mục tiêu phút']) || WIDE_GOAL, style: 'width:60px;display:inline;padding:2px 6px' });
   goalIn.onchange = () => save(v, { 'Mục tiêu phút': goalIn.value });
   const yt = num(v['Xem YouTube']);
@@ -95,11 +96,13 @@ function detail(v) {
       el('button', { type: 'button', textContent: 'Chép mô tả + chương + hashtag', onclick: () => check() ? copy(full()) : toast('Sửa mốc chương trước khi chép') }),
       el('button', { type: 'button', textContent: 'Chép chương', onclick: () => copy(chapText()) })),
     el('div', { className: 'small muted', style: 'margin-top:6px', textContent: 'Nhớ bật nhãn nội dung do AI tạo khi đăng YouTube và Facebook.' }),
-    el('h3', { textContent: 'Đăng bài' }), el('div', { className: 'actions' }, ...PLATFORMS.filter(p => p.name !== 'TikTok').map(platform)),
-    ...(PLATFORMS.some(p => p.name !== 'TikTok' && live(v, p.name)) ? [el('h3', { textContent: 'Số liệu' }),
+    el('h3', { textContent: 'Đăng bài (chỉ YouTube và Facebook)' }), el('div', { className: 'actions' }, ...wide.map(platform)),
+    ...wide.filter(p => marked(v, p.name)).map(p => linkIn(v, p)),
+    ...(wide.some(p => live(v, p.name)) ? [el('h3', { textContent: 'Số liệu' }),
       el('div', { className: 'stats3' }, num_('Xem YouTube', 'Xem YouTube', '1.200'), num_('Thời gian xem TB (phút:giây)', 'Xem TB YouTube', '3:40'), num_('Giữ chân YouTube (%)', 'Giữ chân YouTube', '42'), num_('Xem Facebook', 'Xem Facebook', '800')),
       avgNote(v, yt)] : []));
 }
+const linkIn = (v, p) => { const i = el('input', { value: v['Link ' + p.name] || '', placeholder: `Dán link bài ${p.name}`, style: 'margin-top:6px' }); i.onchange = () => save(v, { ['Link ' + p.name]: i.value.trim() }); return i; };
 // average view duration as a share of the video length, to compare with the typed retention
 function avgNote(v) {
   const m = /^(\d+):(\d{2})$/.exec((v['Xem TB YouTube'] || '').trim());
@@ -107,6 +110,17 @@ function avgNote(v) {
   return el('div', { className: 'small muted', textContent: `Xem trung bình ${Math.round((Number(m[1]) * 60 + Number(m[2])) / v._giay * 100)}% độ dài video.` });
 }
 
+// every landscape video that is out or scheduled: where, when, link and numbers in one table
+function posted(mine) {
+  const out = mine.filter(taken);
+  if (!out.length) return null;
+  const cell = (v, p) => { const d = v['Ngày đăng ' + p], u = v['Link ' + p]; return !marked(v, p) ? el('td', { className: 'muted', textContent: 'chưa đăng' }) : el('td', {}, /^https?:\/\//.test(u || '') ? el('a', { href: u, target: '_blank', rel: 'noreferrer', textContent: `${planned(v, p) ? 'hẹn ' : ''}${d || 'chưa ghi ngày'}` }) : el('span', { textContent: `${planned(v, p) ? 'hẹn ' : '✓ '}${d || 'chưa ghi ngày'}` }), /^https?:\/\//.test(u || '') ? null : el('span', { className: 'small warn', textContent: ' · thiếu link' })); };
+  const n = (v, k) => v[k] ? v[k] : '–';
+  return el('div', {}, el('h3', { textContent: `Video ngang đã đăng (${out.length})` }), el('div', { className: 'panel scroll' }, el('table', {},
+    el('thead', {}, el('tr', {}, ...['Video', 'YouTube', 'Facebook', 'Xem YT', 'Xem TB YT', 'Giữ chân', 'Xem FB'].map(h => el('th', { textContent: h })))),
+    el('tbody', {}, ...out.map(v => el('tr', { onclick: () => { selected = v.STT; redraw(); scrollTo(0, 0); }, style: 'cursor:pointer' }, el('td', { textContent: `${v.STT}. ${v.Video}` }), cell(v, 'YouTube'), cell(v, 'Facebook'),
+      el('td', { textContent: n(v, 'Xem YouTube') }), el('td', { textContent: n(v, 'Xem TB YouTube') }), el('td', { textContent: v['Giữ chân YouTube'] ? v['Giữ chân YouTube'] + '%' : '–' }), el('td', { textContent: n(v, 'Xem Facebook') })))))));
+}
 function view() {
   const mine = state.videos.filter(isWide).sort((a, b) => Number(b.STT) - Number(a.STT));
   const sel = mine.find(v => v.STT === selected) || mine[0];
@@ -116,6 +130,7 @@ function view() {
   return [el('div', { className: 'kpis' }, kpi('Video ngang', String(mine.length), `tổng ${clock(total) || '0:00'}`), kpi('Đủ mốc 8 phút', String(mine.filter(v => length(v) >= MIDROLL).length), 'điều kiện chèn quảng cáo giữa video (cần xác minh)'),
       kpi('Đã đăng', String(mine.filter(taken).length), 'YouTube hoặc Facebook'), kpi('Chờ làm', String(mine.filter(v => !v._video && !taken(v)).length), 'chưa có file video')),
     board(mine), sel ? detail(sel) : el('div', { className: 'panel pad muted', textContent: 'Chưa có video ngang nào. Hãy nhờ mình đề xuất chủ đề: video ngang dài 5-10 phút, nội dung riêng, không cắt từ video short.' }),
+    posted(mine),
     (() => { const old = state.videos.filter(v => !isWide(v) && v._videoNgang);
       return old.length ? el('div', {}, el('h3', { textContent: `Bản ngang thử theo cách cũ (${old.length})` }), el('div', { className: 'panel' }, ...old.map(v => el('div', { className: 'row' },
         el('button', { type: 'button', className: 'open', onclick: () => go('videos', v.STT) }, el('span', { className: 'title', textContent: `${v.STT}. ${v.Video}` }), el('span', { className: 'hint small muted', textContent: `chuyển khổ từ video dọc · ${clock(v._giayNgang)}` })),

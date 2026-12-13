@@ -1,4 +1,4 @@
-import { state, addPage, remember, el, today, mark, marked, taken, posted, handled, planned, stage, kindOf, due } from '../core.mjs';
+import { state, addPage, remember, el, today, mark, marked, taken, posted, handled, planned, stage, kindOf, due, namesOf } from '../core.mjs';
 import { NAMES, KINDS } from '../config.mjs';
 import { row } from '../rows.mjs';
 import { detail } from '../detail.mjs';
@@ -13,7 +13,7 @@ const STATUS = [
   ['posted', 'Đã đăng', posted],
   ['voice', 'Chờ giọng đọc', v => stage(v) === 'Chờ giọng đọc'],
   ['build', 'Chờ dựng', v => stage(v) === 'Chờ dựng'],
-  ...NAMES.map(n => ['no-' + n, 'Chưa đăng ' + n, v => !marked(v, n)]),
+  ...NAMES.map(n => ['no-' + n, 'Chưa đăng ' + n, v => namesOf(v).includes(n) && !marked(v, n)]),
 ];
 const matches = v => STATUS.find(s => s[0] === state.status)[2](v)
   && (!state.kind || kindOf(v) === state.kind)

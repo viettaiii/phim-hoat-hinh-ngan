@@ -1,6 +1,6 @@
 // The panel for one video: content, posting, numbers, files.
-import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow } from './core.mjs';
-import { PLATFORMS, NAMES, METRICS, KINDS, WIDE_KIND } from './config.mjs';
+import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow, namesOf, platformsOf } from './core.mjs';
+import { METRICS, KINDS, WIDE_KIND } from './config.mjs';
 
 function field(video, key, rows, label = key, copyable = false) {
   const input = el(rows ? 'textarea' : 'input', { value: video[key] || '' });
@@ -49,7 +49,7 @@ function platformRow(video, { name, upload }, redraw, editing) {
     editing.has(name) ? choose : null, link);
 }
 function posting(video, redraw, editing) {
-  const left = NAMES.filter(p => !marked(video, p));
+  const names = namesOf(video), left = names.filter(p => !marked(video, p));
   return [
     step('1', 'Tải file', el('div', { className: 'choose' },
       video._video ? el('a', { className: 'btn', textContent: video._videoNgang ? 'Tải video dọc' : 'Tải video', href: media(video._video) + '?download' })
@@ -65,17 +65,17 @@ function posting(video, redraw, editing) {
       button('Tất cả', () => copy([video['Tiêu đề'], video['Mô tả'], video.Hashtag].filter(Boolean).join('\n\n')))),
       el('div', { className: 'small muted', textContent: video['Tiêu đề'] || '' })),
     step('3', 'Đăng và đánh dấu',
-      left.length > 1 ? el('div', { className: 'choose' }, button(left.length === NAMES.length ? `Đăng cả ${left.length} hôm nay` : `Đăng ${left.length} nền tảng còn lại hôm nay`, () => {
+      left.length > 1 ? el('div', { className: 'choose' }, button(left.length === names.length ? `Đăng cả ${left.length} hôm nay` : `Đăng ${left.length} nền tảng còn lại hôm nay`, () => {
         if (!confirm(`Đánh dấu video ${video.STT} đã đăng ${left.join(', ')}, ngày ${today()}?`)) return;
         for (const p of left) mark(video, p, today());
         redraw();
       })) : null,
-      ...PLATFORMS.map(p => platformRow(video, p, redraw, editing)))];
+      ...platformsOf(video).map(p => platformRow(video, p, redraw, editing)))];
 }
 function numbers(video) {
   return [
     el('div', { className: 'metrics small muted' }, el('span'), ...METRICS.map(m => el('span', { textContent: m }))),
-    ...NAMES.map(name => el('div', { className: 'metrics' }, el('strong', { textContent: name }), ...METRICS.map(m => {
+    ...namesOf(video).map(name => el('div', { className: 'metrics' }, el('strong', { textContent: name }), ...METRICS.map(m => {
       const key = `${m} ${name}`, input = el('input', { value: video[key] || '', inputMode: 'numeric' });
       input.setAttribute('aria-label', key);
       const check = () => input.classList.toggle('bad', !!input.value.trim() && num(input.value) === null);
@@ -117,14 +117,14 @@ export function detail(video) {
   const box = el('section', { className: 'panel detail' }), editing = new Set();
   let playing = false, wide = false;
   // posted everywhere: numbers are next; not built yet: the script and the voice upload matter
-  const first = !built(video) ? 'files' : NAMES.every(p => live(video, p)) ? 'numbers' : 'posting';
+  const first = !built(video) ? 'files' : namesOf(video).every(p => live(video, p)) ? 'numbers' : 'posting';
   const draw = () => {
     const current = state.tab || first;
     const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
     const preview = el(video._video ? 'button' : 'span', { className: 'preview' + (kindOf(video) === WIDE_KIND ? ' wide' : ''), title: video._video ? 'Xem video' : '' },
       thumb ? el('img', { src: thumb, alt: '' }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
     if (video._video) { preview.type = 'button'; preview.onclick = () => { playing = !playing; draw(); }; }
-    const missing = NAMES.filter(p => !marked(video, p));
+    const missing = namesOf(video).filter(p => !marked(video, p));
     box.replaceChildren(...[
       el('div', { className: 'head' }, preview, el('div', {}, el('h2', { textContent: `${video.STT}. ${video.Video}` }),
         el('div', { className: 'small muted', textContent: [kindOf(video), video._giay ? 'dọc ' + clock(video._giay) : '', video._giayNgang ? 'ngang ' + clock(video._giayNgang) : '', !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),

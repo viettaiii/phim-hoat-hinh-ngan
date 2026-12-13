@@ -1,5 +1,5 @@
 // Shared state, data access and small helpers. Pages register themselves with addPage().
-import { NAMES, DUE_DAYS, KINDS } from './config.mjs';
+import { NAMES, PLATFORMS, DUE_DAYS, KINDS, WIDE_KIND, WIDE_PLATFORMS } from './config.mjs';
 
 export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', tab: '', platform: 'TikTok' };
 // Remember where the user was (page, open video, tab, filters) so a reload comes back to the same place.
@@ -31,9 +31,13 @@ export const dateKey = d => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test((d || '').trim()) ?
 export const marked = (v, p) => v[p] === 'Đã đăng';
 export const planned = (v, p) => marked(v, p) && dateKey(v['Ngày đăng ' + p]) > dateKey(today());
 export const live = (v, p) => marked(v, p) && !planned(v, p);
-export const posted = v => NAMES.some(p => live(v, p));          // at least one post is out
-export const taken = v => NAMES.some(p => marked(v, p));         // out or scheduled
-export const handled = v => NAMES.every(p => marked(v, p));      // nothing left to post
+// Landscape videos go to Facebook and YouTube only; every other video goes to all three platforms.
+export const isWide = v => v['Dạng video'] === WIDE_KIND;
+export const namesOf = v => isWide(v) ? WIDE_PLATFORMS : NAMES;
+export const platformsOf = v => PLATFORMS.filter(p => namesOf(v).includes(p.name));
+export const posted = v => namesOf(v).some(p => live(v, p));          // at least one post is out
+export const taken = v => namesOf(v).some(p => marked(v, p));         // out or scheduled
+export const handled = v => namesOf(v).every(p => marked(v, p));      // nothing left to post
 export const built = v => !!v._video || taken(v);
 export const stage = v => v._video ? 'Đã có video' : taken(v) ? 'Đã dọn file video' : v._voice || v._silent ? 'Chờ dựng' : 'Chờ giọng đọc';
 export const shortDate = d => d.split('/').slice(0, 2).map(Number).join('/');
@@ -51,11 +55,11 @@ export function num(text) {
 }
 export const show = n => n === null ? '–' : Math.round(n).toLocaleString('vi-VN');
 export function total(video, metric) {
-  const values = NAMES.map(p => num(video[`${metric} ${p}`])).filter(n => n !== null);
+  const values = namesOf(video).map(p => num(video[`${metric} ${p}`])).filter(n => n !== null);
   return values.length ? values.reduce((a, b) => a + b, 0) : null;
 }
 // Platforms posted long enough ago that still have no view count.
-export const due = v => NAMES.filter(p => live(v, p) && daysSince(v['Ngày đăng ' + p]) >= DUE_DAYS && num(v['Xem ' + p]) === null);
+export const due = v => namesOf(v).filter(p => live(v, p) && daysSince(v['Ngày đăng ' + p]) >= DUE_DAYS && num(v['Xem ' + p]) === null);
 // A later part of a series whose earlier part is already out.
 export const nextPart = v => !taken(v) && /phần\s*[2-9]/i.test(v.Video) && state.videos.some(o => Number(o.STT) === Number(v.STT) - 1 && posted(o));
 export const table = (head, rows) => el('div', { className: 'panel scroll' }, el('table', {},
