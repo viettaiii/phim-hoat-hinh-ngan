@@ -1,0 +1,3 @@
+# Video 42 (ngang): Vì sao ta sợ nói trước đám đông?
+Chủ đề 3. Nguồn: Gilovich, Medvec, Savitsky 2000 (hiệu ứng ánh đèn sân khấu, áo Barry Manilow: dự đoán ~một nửa, thực tế ~20%); Savitsky & Gilovich 2003 (ảo tưởng trong suốt, nhóm được trấn an nói tốt hơn); Brooks 2014 (karaoke, thuyết trình, toán: nói "tôi phấn khích" tốt hơn "tôi bình tĩnh"; mẫu nhỏ). Giả thuyết bầy đàn nói rõ là giả thuyết.
+Cấu trúc: móc (Na đứng trước lớp) -> ch1 cơ thể báo động -> ch2 ánh đèn -> ch3 ảo tưởng trong suốt -> ch4 gọi tên cảm xúc -> ch5 chuẩn bị + thở -> ch6 bốn lỗi -> ch7 lộ trình năm bậc -> kết (Na nói tốt, Tí run vì tới lượt).
