@@ -1,0 +1,13 @@
+whoosh(52);
+whoosh(338);
+whoosh(829);
+whoosh(2199);
+whoosh(3631);
+thunk(2749, .9);
+thunk(1111, .9);
+ting(3006, 1175, .4);
+ting(3090, 1175, .4);
+ting(3177, 1175, .4);
+boing(259);
+boing(3494);
+boing(3572);

@@ -1,0 +1,236 @@
+1
+00:00:00,000 --> 00:00:01,700
+Mặc áo vào, kẻo cảm bây giờ!
+
+2
+00:00:02,267 --> 00:00:03,900
+Câu này chắc bạn nghe cả trăm lần.
+
+3
+00:00:04,567 --> 00:00:07,600
+Tí cãi: cảm là do virus, đâu phải do lạnh.
+
+4
+00:00:08,167 --> 00:00:08,500
+Na đáp:
+
+5
+00:00:08,800 --> 00:00:10,500
+thế sao cứ trở lạnh là cả lớp sổ mũi?
+
+6
+00:00:11,100 --> 00:00:11,633
+Vậy ai đúng?
+
+7
+00:00:12,233 --> 00:00:13,633
+Trước hết, điều đã chắc chắn.
+
+8
+00:00:14,233 --> 00:00:16,300
+Cảm lạnh là do virus nhiễm vào mũi và họng.
+
+9
+00:00:17,100 --> 00:00:18,867
+Có hơn 200 loại virus gây ra nó,
+
+10
+00:00:19,233 --> 00:00:20,533
+hay gặp nhất là rhinovirus.
+
+11
+00:00:21,133 --> 00:00:22,633
+Không có virus thì dù rét run,
+
+12
+00:00:22,933 --> 00:00:24,567
+bạn cũng không tự mọc ra bệnh cảm.
+
+13
+00:00:25,167 --> 00:00:26,967
+Và bạn có thể bị cảm vào bất cứ mùa nào,
+
+14
+00:00:27,233 --> 00:00:27,967
+kể cả giữa hè.
+
+15
+00:00:28,567 --> 00:00:30,300
+Nghe tới đây, Tí cởi phăng áo khoác.
+
+16
+00:00:30,900 --> 00:00:31,733
+Khoan đã.
+
+17
+00:00:32,300 --> 00:00:35,200
+Năm 1968, người ta nhỏ virus vào mũi người tình nguyện.
+
+18
+00:00:35,767 --> 00:00:37,133
+Rồi cho một số người chịu lạnh,
+
+19
+00:00:37,467 --> 00:00:38,767
+để xem ai bệnh nặng hơn.
+
+20
+00:00:39,400 --> 00:00:41,433
+Kết quả: không thấy lạnh làm khác đi đáng kể.
+
+21
+00:00:42,067 --> 00:00:42,800
+Tí thắng một không.
+
+22
+00:00:43,467 --> 00:00:46,567
+Nhưng năm 2005, một nhóm ở xứ Wales thử kiểu khác.
+
+23
+00:00:47,167 --> 00:00:49,833
+180 người, một nửa bị làm lạnh bàn chân.
+
+24
+00:00:50,433 --> 00:00:51,000
+Vài ngày sau,
+
+25
+00:00:51,267 --> 00:00:53,167
+13 người nhóm lạnh chân nói mình bị cảm.
+
+26
+00:00:53,800 --> 00:00:55,133
+Nhóm còn lại chỉ có năm người.
+
+27
+00:00:55,733 --> 00:00:57,933
+Nhưng đó là người ta tự kể, không xét nghiệm virus.
+
+28
+00:00:58,567 --> 00:01:00,500
+Có giả thuyết là virus đã nằm sẵn đó,
+
+29
+00:01:00,700 --> 00:01:01,767
+gặp lạnh thì mới phát ra.
+
+30
+00:01:02,300 --> 00:01:03,700
+Giả thuyết này chưa được chứng minh.
+
+31
+00:01:04,267 --> 00:01:05,533
+Còn trong phòng thí nghiệm thì sao?
+
+32
+00:01:06,200 --> 00:01:09,467
+Rhinovirus sinh sôi tốt ở khoảng 33 đến 35 độ.
+
+33
+00:01:10,133 --> 00:01:12,200
+Đó là nhiệt độ trong mũi, mát hơn thân người.
+
+34
+00:01:12,767 --> 00:01:14,833
+Trên tế bào đường thở của chuột, lúc mát,
+
+35
+00:01:15,033 --> 00:01:16,500
+lớp phòng thủ cũng phản ứng yếu hơn.
+
+36
+00:01:17,100 --> 00:01:19,000
+Một nghiên cứu khác xem tế bào mũi người.
+
+37
+00:01:19,633 --> 00:01:22,267
+Chúng nhả ra những túi nhỏ xíu, như lưới bẫy virus.
+
+38
+00:01:22,867 --> 00:01:24,967
+Gặp lạnh, lưới ít đi và bắt kém hơn.
+
+39
+00:01:25,533 --> 00:01:27,367
+Nhưng đây là thí nghiệm với tế bào và mẫu mô,
+
+40
+00:01:27,667 --> 00:01:28,933
+chưa phải người đi ngoài đường.
+
+41
+00:01:29,533 --> 00:01:30,700
+Mùa lạnh còn thêm chuyện khác.
+
+42
+00:01:31,267 --> 00:01:33,967
+Không khí khô lạnh có thể giúp virus tồn tại và lây dễ hơn.
+
+43
+00:01:34,600 --> 00:01:36,733
+Trời lạnh, người ta đóng cửa, ngồi sát nhau,
+
+44
+00:01:36,733 --> 00:01:38,533
+một cái hắt hơi là đủ cho cả phòng.
+
+45
+00:01:39,133 --> 00:01:40,500
+Vậy câu trả lời: đúng một nửa.
+
+46
+00:01:41,167 --> 00:01:42,400
+Lạnh không tạo ra virus.
+
+47
+00:01:43,033 --> 00:01:45,033
+Nhưng lạnh có thể khiến virus dễ làm ăn hơn.
+
+48
+00:01:45,633 --> 00:01:47,167
+Nên mặc ấm không thừa, mà chưa đủ.
+
+49
+00:01:47,800 --> 00:01:49,033
+Rửa tay bằng xà phòng cho kỹ.
+
+50
+00:01:49,667 --> 00:01:51,400
+Đừng đưa tay chưa rửa lên mắt, mũi.
+
+51
+00:01:52,000 --> 00:01:54,167
+Đừng dùng chung ly, chung khăn với người đang cảm.
+
+52
+00:01:54,733 --> 00:01:56,967
+Hắt hơi thì che bằng khăn giấy, rồi bỏ đi.
+
+53
+00:01:57,567 --> 00:01:59,833
+Còn nếu khó thở, đau ngực, sốt hơn 3 ngày,
+
+54
+00:02:00,133 --> 00:02:01,633
+hay 10 ngày chưa đỡ, hãy đi khám.
+
+55
+00:02:02,267 --> 00:02:04,667
+Người có bệnh nền hoặc đề kháng yếu thì nên đi khám sớm.
+
+56
+00:02:05,233 --> 00:02:07,033
+Tí nghe lời, mặc liền năm cái áo,
+
+57
+00:02:07,167 --> 00:02:08,067
+quấn thêm hai cái khăn.
+
+58
+00:02:08,633 --> 00:02:11,100
+Rồi quay sang uống chung ly với thằng bạn đang hắt xì.
+
+59
+00:02:11,700 --> 00:02:12,867
+Bạn hay bị cảm vào lúc nào?
+

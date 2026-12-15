@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; { echo '// Built from phrases.json + p.js: run work/assemble.sh after editing.'; python3 -c "import json;d=json.load(open('phrases.json',encoding='utf-8'));print('const TOTAL = %d, PHR = %s;'%(d['total'],json.dumps([p[:3] for p in d['phrases']],ensure_ascii=False)))"; cat p.js; } > shots.js

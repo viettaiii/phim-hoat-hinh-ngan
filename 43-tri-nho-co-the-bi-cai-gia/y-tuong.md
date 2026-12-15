@@ -1,0 +1,4 @@
+# Video 43 (ngang): Trí nhớ của bạn có thể bị cài giả
+Chủ đề 4. Nguồn đã tra: Loftus & Palmer 1974 (đổi động từ -> ước tốc độ khác, một tuần sau nhiều người "thấy" kính vỡ; không nêu số mph vì chưa xác nhận); Loftus & Pickrell 1995 (24 người, khoảng 25% nhớ chuyện lạc, bị tranh luận, bản lặp lại 2023 với 123 người ~35%); Wade, Garry, Read, Lindsay 2002 (ảnh khinh khí cầu, 20 người, ~một nửa nhớ một phần/đủ; mẫu nhỏ, lặp lại cho tỷ lệ thấp hơn); Neisser & Harsch 1992 (Challenger, hỏi lại sau ~2,5 năm, trí nhớ lệch đáng kể).
+Cấu trúc: móc (bình xanh, hai người nhớ khác nhau) -> ch1 không phải máy quay -> ch2 một chữ đổi ký ức -> ch3 lạc trong trung tâm thương mại + ảnh khinh khí cầu -> ch4 chắc chắn != chính xác -> ch5 pháp luật + giới hạn công bằng -> ch6 năm thói quen -> kết (video: bình vẫn trên kệ, cú lật con mèo).
+Đã bỏ giai thoại "đó là chữ tôi nhưng chuyện không phải vậy" vì không kiểm chứng được nguồn.

@@ -1,0 +1,5 @@
+# Video 48: Apollo 13 và vấn đề thành công (video ngang, ~9:30)
+Góc kể: nhóm giải quyết vấn đề dưới áp lực: bình tĩnh, chia nhỏ, dùng đúng thứ đang có, phân vai, không đổ lỗi, ghi lại bài học.
+Nguồn đã tra: NASA (nasa.gov/missions/apollo/apollo-13; Review Board report 15/06/1970, Cortright), Wikipedia "Apollo 13", PBS/Wikipedia về câu "Failure is not an option" (câu của phim 1995; Kranz đặt tên hồi ký 2000).
+Số liệu: phóng 11/04/1970; nổ ~55:54:53 sau phóng (tối 13/04 giờ Mỹ), ~180.000 hải lý (>300.000 km); "we've had a problem" (Swigert "Okay, Houston, we've had a problem here", Lovell nhắc lại); LM thiết kế 2 người ~2 ngày, dùng 3 người ~4 ngày; lạnh có lúc ~3 °C; hộp lọc CO2 vuông/tròn -> "mailbox"; hạ cánh 17/04/1970 Thái Bình Dương, tàu Iwo Jima, ~5 ngày 23 giờ; nguyên nhân: công tắc nhiệt bình oxy 2 rated 28 V, thử mặt đất 65 V, hỏng Teflon dây quạt, quạt bật -> hồ quang.
+Cấu trúc: móc Tí-Na máy tính tắt -> ch1 chuyến đi thứ ba -> ch2 tiếng nổ -> ch3 thuyền cứu sinh -> ch4 hộp thư -> ch5 đường về -> ch6 năm bài học -> ch7 lật: Tí điều tra, thủ phạm là chân Tí giẫm dây sạc.

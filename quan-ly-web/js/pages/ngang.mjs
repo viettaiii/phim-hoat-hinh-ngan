@@ -42,7 +42,7 @@ const range = v => {
 const bar = v => {
   const n = length(v), pct = Math.min(100, n / MAX * 100), goal = Number(v['Mục tiêu phút']) || WIDE_GOAL;
   return el('div', { className: 'lenbar', title: `Vạch: 5 phút, 8 phút, ${goal} phút mục tiêu, 10 phút` },
-    el('i', { style: `width:${pct}%` + (n > MAX ? ';background:#c33' : n < MIN ? ';background:#e3a02c' : '') }),
+    el('i', { style: `width:${pct}%` + (n > MAX ? ';background:var(--bad)' : n < MIN ? ';background:#e3a02c' : '') }),
     ...[MIN, MIDROLL].map(t => el('u', { style: `left:${t / MAX * 100}%` })));
 };
 

@@ -4,9 +4,9 @@
 
 **Mô tả:** Chiếc áo 99.000đ rẻ hơn chiếc 100.000đ chỉ một nghìn, vậy mà Tí mua ngay. Vì sao con số lẻ, giá gạch ngang, ly cỡ vừa, chữ miễn phí hay đồng hồ đếm ngược lại làm ta móc ví nhanh vậy? Video kể sáu chiêu tâm lý trong bảng giá (hiệu ứng chữ số bên trái, hiệu ứng neo, món mồi nhử, giá bằng không, hiệu ứng sở hữu, khan hiếm), kèm các thí nghiệm của Thomas và Morwitz, Tversky và Kahneman, Ariely, Kahneman, Knetsch và Thaler. Cuối video có năm câu hỏi tự hỏi trước khi trả tiền.
 
-Lưu ý: các nghiên cứu về giá tận cùng bằng chín cho kết quả không đồng đều, video nói rõ điều này. Giọng đọc và hình hoạt hình do AI tạo.
+Lưu ý: các nghiên cứu về giá tận cùng bằng chín cho kết quả không đồng đều, video nói rõ điều này.
 
-**Hashtag:** #tâmlýtiêudùng #muasắm #kỹnăngsống #hoạthình #tàichínhcánhân
+**Hashtag:** #tamlytieudung #muasam #kynangsong #hoathinh #taichinhcanhan
 
 Nhớ bật nhãn nội dung do AI tạo (giọng đọc AI).
 

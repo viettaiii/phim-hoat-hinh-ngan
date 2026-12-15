@@ -1,0 +1,18 @@
+whoosh(322);
+whoosh(1184);
+whoosh(1485);
+whoosh(2153);
+whoosh(3364);
+whoosh(3408);
+thunk(325, 1.0);
+thunk(3561, 1.0);
+ting(377, 1175, .4);
+ting(696, 1175, .4);
+ting(2417, 1175, .4);
+ting(2508, 1175, .4);
+ting(3506, 1175, .4);
+boing(451);
+boing(1251);
+boing(3170);
+squeak(3095);
+hiss(1398, 30, .3);

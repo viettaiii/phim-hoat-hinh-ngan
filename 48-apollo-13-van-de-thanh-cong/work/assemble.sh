@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; { echo '// Video 48 (landscape). Built from lib.js + head.js + p1..p4.js: run work/assemble.sh after editing parts.'; cat lib.js head.js p1.js p2.js p3.js p4.js; echo 'film([...P1, ...P2, ...P3, ...P4], [S(90.7), S(139.4), S(215.3), S(280.7), S(346.8), S(401.5), S(497.3)]);'; } > shots.js

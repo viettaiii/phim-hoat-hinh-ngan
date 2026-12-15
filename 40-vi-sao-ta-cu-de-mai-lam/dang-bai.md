@@ -4,9 +4,7 @@
 
 **Mô tả:** Tí đã nói 'mai mình dọn nhà' 40 lần. Vì sao ta cứ để mai làm, và làm sao để thôi? Trong video này: trì hoãn không phải lười, ba kiểu trì hoãn, vì sao phần thưởng gần thắng phần thưởng xa, ảo tưởng lập kế hoạch, sức mạnh của hạn chót, cái giá của việc để mai, và bốn cách tự lừa bộ não bắt đầu. Hãy thử một cách ngay tối nay và cho mình biết ở bình luận nhé.
 
-Video có giọng đọc AI và hình hoạt hình do mình tự vẽ.
-
-**Hashtag:** #trìhoãn #kỹnăngsống #tâmlý #hoạthình #năngsuất
+**Hashtag:** #trihoan #kynangsong #tamly #hoathinh #nangsuat
 
 Nhớ bật nhãn nội dung do AI tạo (giọng đọc AI).
 

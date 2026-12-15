@@ -1,0 +1,23 @@
+mix loudness -22.2 LUFS, applying 8.20 dB
+--- file
+stream|codec_name=h264|width=1920|height=1080|r_frame_rate=30/1|nb_frames=15794
+stream|codec_name=aac|r_frame_rate=0/0|nb_frames=24680
+format|duration=526.466667|size=266730569
+--- loudness
+    I:         -15.3 LUFS
+    Peak:       -1.9 dBFS
+--- freeze / black (nothing below = none found)
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_start: 309.7
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_duration: 0.633333
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_end: 310.333333
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_start: 310.333333
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_duration: 0.6
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_end: 310.933333
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_start: 348.7
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_duration: 0.4
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_end: 349.1
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_start: 349.1
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_duration: 0.4
+[Parsed_freezedetect_0 @ 0x137f04c70] lavfi.freezedetect.freeze_end: 349.5
+--- khoảng lặng >= 2s trong giọng (so với số giây đếm trên hình)
+  từ 524.0s dài 2.5s (khung 15718)

@@ -1,5 +1,6 @@
 // Standalone Facebook posts about the channel (not made from a video). Data: BAI-DANG-FB.csv.
 import { state, addPage, el, toast, copy, media, dateKey, today } from '../core.mjs';
+import { findBait } from '../bait.mjs';
 
 const TYPES = ['Giới thiệu kênh', 'Hỏi ý kiến', 'Đố vui', 'Hậu trường', 'Tổng kết', 'Khác'];
 const STATUS = ['Nháp', 'Đã hẹn', 'Đã đăng'];
@@ -26,6 +27,14 @@ const shown = r => r['Trạng thái'] === 'Đã hẹn' && dateKey(r['Ngày đăn
 function card(r) {
   const body = el('textarea', { value: r['Nội dung'] || '', rows: 9, style: 'width:100%;font:inherit;line-height:1.5' });
   body.onchange = () => { r['Nội dung'] = body.value; send('set', r.ID, { 'Nội dung': body.value }); };
+  const warn = el('p', { className: 'small warn', style: 'margin:6px 0 0' });
+  const check = () => {
+    const found = shown(r) === 'Đã đăng' ? [] : findBait(body.value);
+    warn.hidden = !found.length;
+    warn.textContent = '⚠ Câu xin tương tác, Facebook có thể hạn chế bài: ' + found.map(t => `“${t}”`).join(', ') + '. Nên đổi thành một câu hỏi thật về trải nghiệm hoặc lý do của người đọc.';
+  };
+  body.oninput = check;
+  check();
   const side = el('div', { className: 'actions' },
     select(TYPES, r['Loại'] || 'Khác', v => { r['Loại'] = v; send('set', r.ID, { 'Loại': v }); }),
     select(STATUS, r['Trạng thái'] || 'Nháp', async v => { r['Trạng thái'] = v; if (v === 'Đã đăng' && !r['Ngày đăng']) r['Ngày đăng'] = today(); if (await send('set', r.ID, { 'Trạng thái': v, 'Ngày đăng': r['Ngày đăng'] })) redraw(); }),
@@ -36,7 +45,7 @@ function card(r) {
     side,
     el('div', { style: 'display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap' },
       r['Ảnh'] ? el('div', {}, el('img', { src: media(r['Ảnh']), alt: '', style: 'width:200px;height:200px;border-radius:10px;display:block', loading: 'lazy', onerror: e => e.target.remove() }), el('a', { className: 'btn', textContent: 'Tải ảnh', href: media(r['Ảnh']) + '?download', style: 'display:inline-block;margin-top:6px' })) : null,
-      el('div', { style: 'flex:1;min-width:300px' }, body)),
+      el('div', { style: 'flex:1;min-width:300px' }, body, warn)),
     el('div', { className: 'actions' },
       el('button', { type: 'button', className: 'primary', textContent: 'Chép nội dung', onclick: () => copy(body.value) }),
       shown(r) === 'Đã đăng'

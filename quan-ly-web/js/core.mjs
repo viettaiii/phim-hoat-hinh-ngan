@@ -1,9 +1,9 @@
 // Shared state, data access and small helpers. Pages register themselves with addPage().
 import { NAMES, PLATFORMS, DUE_DAYS, KINDS, WIDE_KIND, WIDE_PLATFORMS } from './config.mjs';
 
-export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', tab: '', platform: 'TikTok' };
+export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', orient: '', nop: '', tab: '', platform: 'TikTok' };
 // Remember where the user was (page, open video, tab, filters) so a reload comes back to the same place.
-const KEEP = ['page', 'selected', 'search', 'kind', 'status', 'tab', 'platform'], STORE = 'quan-ly-vi-tri';
+const KEEP = ['page', 'selected', 'search', 'kind', 'status', 'orient', 'nop', 'tab', 'platform'], STORE = 'quan-ly-vi-tri';
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ignore a broken saved state */ }
 export const remember = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, state[k]])))); } catch { /* storage may be blocked */ } };
 // 179 -> "2:59"
