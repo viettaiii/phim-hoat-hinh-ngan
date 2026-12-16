@@ -99,7 +99,7 @@ async function upload(video, file) {
 const script = (title, text) => !text ? null : el('div', { className: 'field' },
   el('div', { className: 'line' }, title, el('button', { type: 'button', textContent: 'Chép', onclick: () => copy(text) })), el('pre', { textContent: text }));
 function files(video) {
-  const input = el('input', { type: 'file', accept: '.mp3,.wav,.m4a' });
+  const input = el('input', { type: 'file', accept: '.mp3,.wav,.m4a', 'aria-label': 'Chọn file giọng đọc' });
   input.onchange = () => upload(video, input.files[0]);
   const drop = el('div', { className: 'drop' }, el('strong', { textContent: video._voice ? 'Giọng đọc đã tải lên (chọn file khác để thay)' : 'Tải giọng đọc: chọn hoặc kéo file vào đây' }), input,
     video._voice ? el('audio', { src: media(video._voice), controls: true, preload: 'none' }) : null);

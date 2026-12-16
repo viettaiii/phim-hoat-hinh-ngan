@@ -11,7 +11,7 @@ export const clock = s => s > 0 ? `${Math.floor(s / 60)}:${String(s % 60).padSta
 export const pages = [];
 export const addPage = page => pages.push(page);
 
-export const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k !== null && k !== false)); return n; };
+export const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k.includes('-') ? n.setAttribute(k, v) : (n[k] = v); n.append(...kids.filter(k => k !== null && k !== false)); return n; };
 export const media = path => '/media/' + path.split('/').map(encodeURIComponent).join('/');
 export const today = () => new Date().toLocaleDateString('en-GB');
 let timer;

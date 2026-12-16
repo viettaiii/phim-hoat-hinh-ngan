@@ -25,7 +25,7 @@ const input = (row, key, placeholder, width) => {
 // A scheduled date that has passed counts as posted once the day comes, like the video pages.
 const shown = r => r['Trạng thái'] === 'Đã hẹn' && dateKey(r['Ngày đăng']) && dateKey(r['Ngày đăng']) <= dateKey(today()) ? 'Đã đăng' : r['Trạng thái'];
 function card(r) {
-  const body = el('textarea', { value: r['Nội dung'] || '', rows: 9, style: 'width:100%;font:inherit;line-height:1.5' });
+  const body = el('textarea', { value: r['Nội dung'] || '', rows: 9, 'aria-label': 'Nội dung bài đăng', style: 'width:100%;font:inherit;line-height:1.5' });
   body.onchange = () => { r['Nội dung'] = body.value; send('set', r.ID, { 'Nội dung': body.value }); };
   const warn = el('p', { className: 'small warn', style: 'margin:6px 0 0' });
   const check = () => {

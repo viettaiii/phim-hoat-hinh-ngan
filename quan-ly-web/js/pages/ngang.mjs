@@ -79,7 +79,7 @@ function detail(v) {
       onclick: () => mark(v, p.name, on ? '' : today()) });
   };
   const wide = PLATFORMS.filter(p => WIDE_PLATFORMS.includes(p.name));
-  const goalIn = el('input', { type: 'number', min: 1, max: 30, value: Number(v['Mục tiêu phút']) || WIDE_GOAL, style: 'width:60px;display:inline;padding:2px 6px' });
+  const goalIn = el('input', { type: 'number', min: 1, max: 30, value: Number(v['Mục tiêu phút']) || WIDE_GOAL, 'aria-label': 'Mục tiêu số phút', style: 'width:60px;display:inline;padding:2px 6px' });
   goalIn.onchange = () => save(v, { 'Mục tiêu phút': goalIn.value });
   const yt = num(v['Xem YouTube']);
   return el('div', { className: 'panel pad wdetail' },

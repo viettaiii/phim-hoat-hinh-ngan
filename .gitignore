@@ -9,3 +9,6 @@ voice-goc-qua-dai.mp3
 _tmp/*.jpg
 voice/
 **/mau-giong/
+
+# Bản sao lưu tự động của web quản lý
+.sao-luu/

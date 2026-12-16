@@ -1,3 +1,7 @@
+:root { --pico-font-size: 14px; --pico-line-height: 1.45; --pico-spacing: .6rem; --pico-form-element-spacing-vertical: .4rem; --pico-form-element-spacing-horizontal: .65rem;
+  --pico-block-spacing-vertical: 0; --pico-block-spacing-horizontal: 0; --pico-border-radius: 8px; --pico-primary: #3b1f3f; --pico-primary-background: #3b1f3f; --pico-primary-hover-background: #52305a;
+  --pico-primary-border: #3b1f3f; --pico-primary-hover-border: #52305a; --pico-primary-focus: rgba(59,31,63,.25); --pico-background-color: #f5f3f7; --pico-color: #2a1c2e;
+  --pico-form-element-border-color: #d6ccda; --pico-muted-border-color: #e6dfea; --pico-card-background-color: #fff; }
 :root { --ink: #2a1c2e; --muted: #6f6275; --line: #e6dfea; --bg: #f5f3f7; --panel: #fff; --brand: #3b1f3f; --soft: #efe8f3; --ok: #1f7a43; --ok-bg: #dff3e3; --warn: #9a5b00; --warn-bg: #fdf0d5; --bad: #b3261e; --bad-bg: #fde3e3; --wait-line: #e3bd72; --ok-line: #8bc79a; --bad-line: #e09a9a; }
 * { box-sizing: border-box; }
 body { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 100vh; font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
@@ -174,3 +178,33 @@ th:first-child, td:first-child { text-align: left; }
 .tcard.bad { background: var(--bad-bg); border-color: var(--bad-line); }
 details.fold > summary { cursor: pointer; color: var(--muted); font-size: 13px; margin: 14px 0 8px; }
 @media (max-width: 1050px) { .todo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Trang Nghiên cứu: chủ đề, hạn đăng, kiểm nguồn */
+.tag.tp.luadao, .mix .tp.luadao { background: #faece7; color: #712b13; }
+.tag.tp.khoa, .mix .tp.khoa { background: #eeedfe; color: #3c3489; }
+.tag.tp.tam, .mix .tp.tam { background: #e1f5ee; color: #085041; }
+.tag.tp.van, .mix .tp.van { background: #fbeaf0; color: #72243e; }
+.tag.tp.su, .mix .tp.su { background: #fdf0d5; color: #9a5b00; }
+.tag.tp.doi, .mix .tp.doi { background: #eee; color: #555; }
+.tag.tp.none, .tag.none { background: #eee; color: #555; }
+.mix { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+.mix i.tp.luadao { background: #d85a30; } .mix i.tp.khoa { background: #534ab7; } .mix i.tp.tam { background: #1d9e75; }
+.mix i.tp.van { background: #d4537e; } .mix i.tp.su { background: #ba7517; } .mix i.tp.doi { background: #888780; }
+.tag.bad { background: var(--bad-bg); color: var(--bad); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.tag.done { background: #dff3e3; color: #1f7a43; }
+td input[type=date] { min-width: 130px; display: block; margin-bottom: 4px; }
+select.wide { min-width: 150px; max-width: 190px; }
+td select { min-width: 96px; margin-bottom: 4px; display: block; }
+select.tp.luadao { background: #faece7; } select.tp.khoa { background: #eeedfe; } select.tp.tam { background: #e1f5ee; }
+select.tp.van { background: #fbeaf0; } select.tp.su { background: #fdf0d5; } select.tp.doi { background: #eee; }
+select.tag.bad { background: var(--bad-bg); } select.tag.warn { background: var(--warn-bg); } select.tag.done { background: #dff3e3; }
+/* Pico.css gives every button the primary look; keep the app's own neutral buttons */
+button, [type=button], [type=submit], [role=button] { --pico-background-color: #fff; --pico-color: inherit; --pico-border-color: #d6ccda; --pico-box-shadow: none; width: auto; margin: 0; font-weight: inherit; }
+button:hover, button:active, button:focus, [type=button]:hover, [type=button]:active, [type=button]:focus { --pico-background-color: #f3eef6; --pico-color: inherit; --pico-border-color: #bba9c3; }
+button.primary, [type=button].primary { --pico-background-color: var(--brand); --pico-color: #fff; --pico-border-color: var(--brand); }
+button.primary:hover, [type=button].primary:hover { --pico-background-color: #52305a; --pico-color: #fff; }
+:focus-visible { outline: 2px solid #7a4a86; outline-offset: 2px; }
+/* vùng bấm dễ trúng hơn */
+button.chip, button.pill { min-height: 28px; }
+td select, td input:not([type=checkbox]) { min-height: 32px; }
+td > a { display: inline-block; padding: 6px 0; }
