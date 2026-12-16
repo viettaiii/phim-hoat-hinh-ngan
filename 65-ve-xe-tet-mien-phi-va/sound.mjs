@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
 
-const SR = 48000, FPS = 30, TOTAL = 4008, N = Math.round(TOTAL / FPS * SR);
+const SR = 48000, FPS = 30, TOTAL = 3958, N = Math.round(TOTAL / FPS * SR);
 const SILENT = !existsSync('voice.mp3'); // no narration: effects lead, music stays 6 dB under them
 const raw = SILENT ? Buffer.alloc(0) : execFileSync('ffmpeg', ['-v', 'error', '-i', 'voice.mp3', '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
 const voice = new Float32Array(N);
@@ -23,7 +23,7 @@ const lp = k => { let y = 0; return () => (y += (noise() - y) * k); };
 const sine = (f0, f1, dur) => { let ph = 0; return u => Math.sin(ph += TAU * (f0 + (f1 - f0) * u) / SR); };
 
 // ---------- music: a small march that stops at the twist ----------
-const BEAT = 60 / 112, STOP = 3978 / FPS;
+const BEAT = 60 / 112, STOP = 3930 / FPS;
 const KEY = 1.05;
 const BASS = [98, 146.8, 98, 146.8, 130.8, 196, 146.8, 110];
 const CHORDS = [[196, 246.9, 293.7], [196, 246.9, 293.7], [261.6, 329.6, 392], [220, 293.7, 370]];

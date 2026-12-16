@@ -1,7 +1,7 @@
 # "Con đây, chuyển gấp cho con": cuộc gọi video giả người thân
 
 - Dạng: Kiến thức
-- Nguồn: Thị trường 15/12/2026, mới đọc tóm tắt tìm kiếm: https://cafef.vn/cong-an-phat-thong-bao-toi-nguoi-dan-nhan-duoc-tin-nhan-cuoc-goi-video-tu-nguoi-than-ban-be-dong-nghiep-co-noi-dung-sau-188261213134213525.chn
+- Nguồn: Thị trường 15/12/2026, đã đọc đủ ngày 16/12/2026 (qua bản đăng lại CafeF, chưa thấy thông báo gốc): https://cafef.vn/cong-an-phat-thong-bao-toi-nguoi-dan-nhan-duoc-tin-nhan-cuoc-goi-video-tu-nguoi-than-ban-be-dong-nghiep-co-noi-dung-sau-188261213134213525.chn
 - Ghi chú: Lật: câu hỏi mật khẩu gia đình. Ưu tiên, hợp dịp cuối năm.
 
 Chưa có kịch bản. Viết theo skill phim-hoat-hinh-ngan (giai đoạn 3), 2-3 phút, khung dọc 9:16.
@@ -18,3 +18,4 @@ Chưa có kịch bản. Viết theo skill phim-hoat-hinh-ngan (giai đoạn 3), 
 ## Lưu ý
 - Chuyện Tí, Na và cuộc gọi là dựng ra để minh họa.
 - "Mật khẩu gia đình" lấy từ khuyến cáo của FBI. Trang Công an Tuyên Quang chỉ thấy tóm tắt trong kết quả tìm kiếm, chưa đọc.
+- Đối chiếu 16/12/2026: kịch bản khớp nguồn. Mật khẩu gia đình và "cúp máy" chỉ có ở FBI. Bài Cà Mau còn dặn liên hệ ngân hàng và giữ tin nhắn, giao dịch khi đã chuyển tiền (đã thêm vào mô tả, kịch bản chưa đổi).
