@@ -12,7 +12,6 @@ const STAGE = [
   ['voice', 'Chờ giọng đọc', v => stage(v) === 'Chờ giọng đọc'],
   ['build', 'Chờ dựng', v => stage(v) === 'Chờ dựng'],
   ['ready', 'Sẵn sàng đăng', v => built(v) && !handled(v)],
-  ['plan', 'Đã hẹn đăng', v => NAMES.some(n => planned(v, n))],
   ['posted', 'Đã đăng', posted],
 ];
 const PLATFORM = [['', 'Chưa đăng ở: mọi nền tảng', () => true], ...NAMES.map(n => [n, 'Chưa đăng ' + n, v => namesOf(v).includes(n) && !marked(v, n)])];
