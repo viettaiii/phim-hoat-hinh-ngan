@@ -1,6 +1,7 @@
 // The panel for one video: content, posting, numbers, files.
 import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow, namesOf, platformsOf } from './core.mjs';
-import { METRICS, KINDS, WIDE_KIND } from './config.mjs';
+import { METRICS, KINDS, WIDE_KIND, TOPICS } from './config.mjs';
+import { wideTools } from './wide.mjs';
 
 function field(video, key, rows, label = key, copyable = false) {
   const input = el(rows ? 'textarea' : 'input', { value: video[key] || '' });
@@ -16,6 +17,7 @@ function content(video) {
   return [
     field(video, 'Tiêu đề', 0, 'Tiêu đề', true), field(video, 'Mô tả', 3, 'Mô tả', true), field(video, 'Hashtag', 0, 'Hashtag', true),
     el('div', { className: 'field' }, 'Dạng video', select([['', '(chưa chọn)'], ...KINDS.map(k => [k, k])], kindOf(video), s => save(video, { 'Dạng video': s.value }))),
+    el('div', { className: 'field' }, 'Chủ đề', select([['', '(chưa chọn)'], ...Object.keys(TOPICS).map(t => [t, t])], video['Chủ đề'] || '', s => save(video, { 'Chủ đề': s.value }))),
     field(video, 'Ghi chú', 2)];
 }
 
@@ -108,11 +110,11 @@ function files(video) {
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); upload(video, e.dataTransfer.files[0]); };
   return [
     el('p', { className: 'muted small', textContent: `${stage(video)} · thư mục ${video['Thư mục']}` }),
-    script('Kịch bản gắn thẻ (dán vào ElevenLabs v3)', video._tagged), script('Kịch bản sạch', video._script),
+    script('Kịch bản', video._script),
     taken(video) ? null : drop];
 }
 
-const TABS = [['posting', 'Đăng bài', posting], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers], ['files', 'File', files]];
+const TABS = [['posting', 'Đăng bài', posting], ['wide', 'Video ngang', wideTools, v => kindOf(v) === WIDE_KIND], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers], ['files', 'File', files]];
 export function detail(video) {
   const box = el('section', { className: 'panel detail' }), editing = new Set();
   let playing = false, wide = false;
@@ -122,7 +124,7 @@ export function detail(video) {
     const current = state.tab || first;
     const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
     const preview = el(video._video ? 'button' : 'span', { className: 'preview' + (kindOf(video) === WIDE_KIND ? ' wide' : ''), title: video._video ? 'Xem video' : '' },
-      thumb ? el('img', { src: thumb, alt: '' }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
+      thumb ? el('img', { src: thumb, alt: '', onerror: e => e.target.remove() }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
     if (video._video) { preview.type = 'button'; preview.onclick = () => { playing = !playing; draw(); }; }
     const missing = namesOf(video).filter(p => !marked(video, p));
     box.replaceChildren(...[
@@ -130,8 +132,8 @@ export function detail(video) {
         el('div', { className: 'small muted', textContent: [kindOf(video), video._giay ? 'dọc ' + clock(video._giay) : '', video._giayNgang ? 'ngang ' + clock(video._giayNgang) : '', !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
       playing && video._videoNgang ? el('div', { className: 'choose' }, button('Bản dọc', () => { wide = false; draw(); }), button('Bản ngang', () => { wide = true; draw(); })) : null,
       playing ? el('video', { className: (wide && video._videoNgang) || kindOf(video) === WIDE_KIND ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
-      el('div', { className: 'tabs' }, ...TABS.map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; remember(); draw(); } }))),
-      ...TABS.find(t => t[0] === current)[2](video, draw, editing)].filter(Boolean));
+      el('div', { className: 'tabs' }, ...TABS.filter(t => !t[3] || t[3](video)).map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; remember(); draw(); } }))),
+      ...(TABS.find(t => t[0] === current && (!t[3] || t[3](video))) || TABS[0])[2](video, draw, editing)].filter(Boolean));
   };
   draw();
   return box;

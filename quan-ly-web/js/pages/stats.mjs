@@ -1,5 +1,5 @@
-import { state, addPage, el, save, live, posted, kindOf, num, show, total, due, table, shortDate, dateKey } from '../core.mjs';
-import { NAMES, KINDS, METRICS, DUE_DAYS } from '../config.mjs';
+import { state, addPage, el, save, live, posted, kindOf, num, show, total, table, shortDate, dateKey } from '../core.mjs';
+import { NAMES, KINDS, METRICS } from '../config.mjs';
 
 const average = values => { const v = values.filter(n => n !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 // One platform at a time, one line per post: type, Tab, type; Enter goes down. Each cell saves itself.
@@ -17,7 +17,7 @@ function entry() {
       check();
       return input;
     }));
-    return el('tr', { className: due(v).includes(p) ? 'due' : '' },
+    return el('tr', { },
       el('td', {}, el('a', { href: '#/videos/' + v.STT, textContent: `${v.STT}. ${v.Video}`, onclick: () => { state.selected = v.STT; state.tab = 'numbers'; state.status = ''; } })),
       el('td', { textContent: v['Ngày đăng ' + p] ? shortDate(v['Ngày đăng ' + p]) : '–' }),
       ...grid[y].map(input => el('td', {}, input)));
@@ -47,8 +47,7 @@ function render() {
   const pills = el('div', { className: 'pills' }), box = el('div'), below = el('div');
   const draw = () => {
     pills.replaceChildren(...NAMES.map(p => {
-      const waiting = state.videos.filter(v => due(v).includes(p)).length;
-      return el('button', { type: 'button', className: 'pill' + (p === state.platform ? ' on' : ''), textContent: waiting ? `${p} · ${waiting} đến hạn` : p, onclick: () => { state.platform = p; draw(); } });
+      return el('button', { type: 'button', className: 'pill' + (p === state.platform ? ' on' : ''), textContent: p, onclick: () => { state.platform = p; draw(); } });
     }));
     box.replaceChildren(entry());
   };
@@ -56,7 +55,7 @@ function render() {
   redrawSummary = () => below.replaceChildren(...summary());
   draw(); redrawSummary();
   return [el('h1', { textContent: 'Số liệu' }), pills,
-    el('p', { className: 'small muted', textContent: `Tab sang ô kế, Enter xuống dòng, tự lưu. Tên màu cam là bài đã đăng từ ${DUE_DAYS} ngày mà chưa có lượt xem. Nhập được 12.500, 1,2k hoặc 2tr.` }),
+    el('p', { className: 'small muted', textContent: `Tab sang ô kế, Enter xuống dòng, tự lưu. Nhập được 12.500, 1,2k hoặc 2tr.` }),
     box, below];
 }
 addPage({ id: 'stats', title: 'Số liệu', render, saved: () => redrawSummary() });

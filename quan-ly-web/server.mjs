@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DAYS, FOLDER, clean, load as loadFrom, parse, plan } from './don.mjs';
+import { FOLDER, load as loadFrom, parse } from './don.mjs';
 import { EDITABLE } from './js/config.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -65,7 +65,7 @@ function approve(ids) {
     mkdirSync(join(ROOT, folder));
     writeFileSync(join(ROOT, folder, 'y-tuong.md'), `# ${idea['Ý tưởng']}\n\n- Dạng: ${idea['Dạng']}\n- Nguồn: ${idea['Nguồn']}\n- Ghi chú: ${idea['Ghi chú']}\n\nChưa có kịch bản. Viết theo skill phim-hoat-hinh-ngan (giai đoạn 3), 2-3 phút, khung dọc 9:16.\n`);
     const row = Object.fromEntries(data.head.map(h => [h, '']));
-    Object.assign(row, { STT: String(stt), Video: idea['Ý tưởng'], 'Thư mục': folder, 'Ngày làm': new Date().toLocaleDateString('en-GB'), 'Ghi chú': 'Từ kho ý tưởng, chưa có kịch bản' });
+    Object.assign(row, { STT: String(stt), 'Chủ đề': idea['Chủ đề'] || '', Video: idea['Ý tưởng'], 'Thư mục': folder, 'Ngày làm': new Date().toLocaleDateString('en-GB'), 'Ghi chú': 'Từ kho ý tưởng, chưa có kịch bản' });
     for (const p of ['TikTok', 'Facebook', 'YouTube']) if (p in row) row[p] = 'Chưa';
     data.rows.push(row);
     Object.assign(idea, { 'Trạng thái': 'Đã duyệt', Video: String(stt) });
@@ -131,14 +131,6 @@ function receiveVoice(req, res, url) {
   });
 }
 
-// ElevenLabs allowance: the numbers come from account_get_usage, saved by hand in HAN-MUC-GIONG.json; the need is computed here.
-const BUDGET = join(ROOT, 'HAN-MUC-GIONG.json');
-function voiceBudget() {
-  const saved = existsSync(BUDGET) ? JSON.parse(readFileSync(BUDGET, 'utf8')) : { used: 0, limit: 0, reset: '' };
-  const waiting = readdirSync(ROOT).filter(n => FOLDER.test(n) && !voiceOf(n) && !videoOf(n) && existsSync(join(ROOT, n, 'script-the.txt')))
-    .map(n => ({ folder: n, credits: Math.round(readText(join(ROOT, n, 'script-the.txt')).length / 2) }));
-  return { ...saved, left: Math.max(0, (saved.limit || 0) - (saved.used || 0)), waiting, need: waiting.reduce((a, w) => a + w.credits, 0) };
-}
 // Everything needed to post one video, in one zip: video, thumbnails, subtitles and the post text.
 function packageOf(res, stt) {
   const row = load().rows.find(r => r.STT === stt);
@@ -172,19 +164,7 @@ createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, url.pathname)));
     }
-    if (req.method === 'GET' && url.pathname === '/api/voice-budget') return json(res, 200, voiceBudget());
     if (req.method === 'GET' && url.pathname === '/api/package') return packageOf(res, url.searchParams.get('stt'));
-    if (req.method === 'POST' && url.pathname === '/api/voice-budget') {
-      if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });
-      const chunks = [];
-      return req.on('data', d => chunks.push(d)).on('end', () => {
-        try {
-          const b = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          writeFileSync(BUDGET, JSON.stringify({ used: Number(b.used) || 0, limit: Number(b.limit) || 0, reset: String(b.reset || '').slice(0, 40) }, null, 1));
-          json(res, 200, voiceBudget());
-        } catch (e) { json(res, 500, { error: e.message }); }
-      });
-    }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
     if (req.method === 'GET' && url.pathname === '/api/research') return json(res, 200, { ideas: readSheet('ideas'), channels: readSheet('channels'), posts: readSheet('posts') });
     if (req.method === 'POST' && url.pathname === '/api/research') {
@@ -218,11 +198,6 @@ createServer((req, res) => {
           json(res, 200, { ok: true });
         } catch (e) { json(res, 500, { error: e.message }); }
       });
-    }
-    if (req.method === 'GET' && url.pathname === '/api/clean') return json(res, 200, { days: DAYS, items: plan(ROOT).map(({ files, ...v }) => ({ ...v, count: files.length })) });
-    if (req.method === 'POST' && url.pathname === '/api/clean') {
-      if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });
-      return json(res, 200, { items: clean(ROOT).map(({ files, ...v }) => v) });
     }
     if (req.method === 'POST' && url.pathname === '/api/voice') {
       if (req.headers.origin !== `http://${host}`) return json(res, 403, { error: 'forbidden' });

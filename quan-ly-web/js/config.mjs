@@ -11,9 +11,10 @@ export const KINDS = ['Đời thường', 'Chuyện thật', 'Lịch sử / dân
 export const WIDE_KIND = 'Video ngang';
 export const WIDE_PLATFORMS = ['Facebook', 'YouTube'];   // landscape videos are never posted to TikTok
 export const WIDE_GOAL = 8;       // default length goal in minutes: 8 min is where YouTube mid-roll ads start (unverified)   // independent 16:9 videos, never a re-cut of a short
-export const DUE_DAYS = 7;   // when numbers should be entered
+// Content topic of a video or idea (colour class used by the Research and Video pages).
+export const TOPICS = { 'Lừa đảo, pháp luật': 'luadao', 'Khoa học, thiên văn': 'khoa', 'Tâm lý, hành vi': 'tam', 'Văn hóa, Tết': 'van', 'Lịch sử, dân gian': 'su', 'Đời thường': 'doi' };
 export const EDITABLE = [
-  'Tiêu đề', 'Mô tả', 'Hashtag', 'Dạng video', 'Ghi chú', 'Lượt xem sau 7 ngày',
+  'Tiêu đề', 'Mô tả', 'Hashtag', 'Dạng video', 'Chủ đề', 'Ghi chú', 'Lượt xem sau 7 ngày',
   'Mục tiêu phút', 'Chương', 'Xem TB YouTube', 'Giữ chân YouTube',
   ...NAMES.flatMap(p => [p, `Ngày đăng ${p}`, `Link ${p}`, ...METRICS.map(m => `${m} ${p}`)]),
 ];

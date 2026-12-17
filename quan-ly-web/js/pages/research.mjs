@@ -1,9 +1,8 @@
-import { state, addPage, el, toast, table } from '../core.mjs';
-import { NAMES } from '../config.mjs';
+import { state, addPage, el, toast, table, built } from '../core.mjs';
+import { NAMES, TOPICS } from '../config.mjs';
 
 const STATUS = ['Mới', 'Đã duyệt', 'Đã làm', 'Bỏ'];
 const KINDS = ['Trò thử', 'Kiến thức', 'Lịch sử', 'Chuyện thật', 'Khác'];
-const TOPICS = { 'Lừa đảo, pháp luật': 'luadao', 'Khoa học, thiên văn': 'khoa', 'Tâm lý, hành vi': 'tam', 'Văn hóa, Tết': 'van', 'Lịch sử, dân gian': 'su', 'Đời thường': 'doi' };
 const TOPIC_NAMES = Object.keys(TOPICS), SCAM = TOPIC_NAMES[0];
 const SRC = ['', 'Chưa đọc', 'Cần kiểm', 'Đã đọc đủ'], SRC_CLASS = { 'Chưa đọc': 'bad', 'Cần kiểm': 'warn', 'Đã đọc đủ': 'done' };
 const TYPES = ['Video', 'Bài đăng'];
@@ -11,6 +10,9 @@ const data = { ideas: [], channels: [] };
 let filter = 'Mới', topicFilter = '', byDeadline = true, redraw = () => {};
 const DAY = 864e5, today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
 const dayLeft = r => r['Đăng đến'] ? Math.round((Date.parse(r['Đăng đến']) - today()) / DAY) : null;
+// An approved idea whose video is already built (or posted) counts as done, so "Đã duyệt" only lists work still to do.
+const videoOf = r => r.Video && state.videos.find(v => Number(v.STT) === Number(r.Video));
+const shown = r => r['Trạng thái'] === 'Đã duyệt' && videoOf(r) && built(videoOf(r)) ? 'Đã làm' : r['Trạng thái'];
 const needsSource = r => r['Chủ đề'] === SCAM && r['Kiểm nguồn'] !== 'Đã đọc đủ';
 const picked = new Set();
 
@@ -57,10 +59,10 @@ const dateInput = (row, key) => {
   return i;
 };
 function ideas() {
-  const counts = Object.fromEntries(STATUS.map(s => [s, data.ideas.filter(r => r['Trạng thái'] === s).length]));
-  const list = data.ideas.filter(r => (!filter || r['Trạng thái'] === filter) && (!topicFilter || r['Chủ đề'] === topicFilter));
+  const counts = Object.fromEntries(STATUS.map(s => [s, data.ideas.filter(r => shown(r) === s).length]));
+  const list = data.ideas.filter(r => (!filter || shown(r) === filter) && (!topicFilter || r['Chủ đề'] === topicFilter));
   if (byDeadline) list.sort((a, b) => (a['Đăng đến'] || '9999') < (b['Đăng đến'] || '9999') ? -1 : 1);
-  const soon = data.ideas.filter(r => r['Trạng thái'] !== 'Bỏ' && dayLeft(r) !== null && dayLeft(r) >= 0 && dayLeft(r) <= 7).length;
+  const soon = data.ideas.filter(r => shown(r) !== 'Bỏ' && shown(r) !== 'Đã làm' && dayLeft(r) !== null && dayLeft(r) >= 0 && dayLeft(r) <= 7).length;
   const unread = data.ideas.filter(r => r['Trạng thái'] === 'Mới' && r['Kiểm nguồn'] !== 'Đã đọc đủ').length;
   const topicBtns = el('div', { className: 'pills' }, ...['', ...TOPIC_NAMES].map(t => el('button', { type: 'button', className: 'pill' + (t === topicFilter ? ' on' : ''),
     textContent: (t || 'Mọi chủ đề') + (t ? ' · ' + data.ideas.filter(r => r['Chủ đề'] === t).length : ''), onclick: () => { topicFilter = t; redraw(); } })));
@@ -69,7 +71,7 @@ function ideas() {
     return n ? el('i', { className: 'tp ' + TOPICS[t], style: `flex:${n}`, title: `${t}: ${n}` }) : null;
   }));
   const stats = el('p', { className: 'small muted' },
-    `${soon} ý sắp hết hạn trong 7 ngày · ${unread} ý mới chưa đọc xong nguồn · chủ đề lừa đảo, pháp luật cần nguồn chính thống trước khi duyệt`);
+    'Đã làm gồm cả ý đã duyệt mà video đã dựng xong. ' + `${soon} ý sắp hết hạn trong 7 ngày · ${unread} ý mới chưa đọc xong nguồn · chủ đề lừa đảo, pháp luật cần nguồn chính thống trước khi duyệt`);
   const pills = el('div', { className: 'pills' }, ...['', ...STATUS].map(s => el('button', { type: 'button', className: 'pill' + (s === filter ? ' on' : ''),
     textContent: (s || 'Tất cả') + ' · ' + (s ? counts[s] : data.ideas.length), onclick: () => { filter = s; redraw(); } })));
   const canPick = r => r['Trạng thái'] === 'Mới' && !r.Video;
@@ -85,7 +87,7 @@ function ideas() {
     el('td', {}, select(KINDS, r['Dạng'] || 'Khác', v => { r['Dạng'] = v; send('ideas', 'set', r.ID, { 'Dạng': v }); }), select(TYPES, r['Loại'] || 'Video', v => { r['Loại'] = v; send('ideas', 'set', r.ID, { 'Loại': v }); })),
     el('td', {}, dateInput(r, 'Đăng từ'), dateInput(r, 'Đăng đến'), dayLeft(r) === null ? null : el('span', { className: 'tag ' + (dayLeft(r) < 0 ? 'none' : dayLeft(r) <= 7 ? 'bad' : dayLeft(r) <= 21 ? 'warn' : 'none'), textContent: dayLeft(r) < 0 ? 'đã quá hạn' : 'còn ' + dayLeft(r) + ' ngày' })),
     el('td', {}, tint(select(SRC, r['Kiểm nguồn'] || '', v => { r['Kiểm nguồn'] = v; send('ideas', 'set', r.ID, { 'Kiểm nguồn': v }).then(redraw); }), 'tag ' + (SRC_CLASS[r['Kiểm nguồn']] || 'none'))),
-    el('td', {}, select(STATUS, r['Trạng thái'], async v => { if (v === 'Đã duyệt' && !r.Video) { await approve([r.ID]); return; } r['Trạng thái'] = v; if (await send('ideas', 'set', r.ID, { 'Trạng thái': v })) redraw(); })),
+    el('td', {}, select(STATUS, shown(r), async v => { if (v === 'Đã duyệt' && !r.Video) { await approve([r.ID]); return; } r['Trạng thái'] = v; if (await send('ideas', 'set', r.ID, { 'Trạng thái': v })) redraw(); })),
     el('td', {}, field(r, 'ideas', 'Video', 'STT')), el('td', {}, field(r, 'ideas', 'Ghi chú', 'Ghi chú')),
     el('td', {}, el('button', { type: 'button', textContent: 'Xóa', onclick: async () => { if (confirm('Xóa ý tưởng "' + r['Ý tưởng'] + '"?') && await send('ideas', 'del', r.ID)) await reload(); } }))));
   const fresh = data.ideas.filter(r => r['Trạng thái'] === 'Mới');
@@ -99,10 +101,9 @@ function ideas() {
     if (confirm(`Duyệt ${chosen.length} ý tưởng?\n\nMỗi ý tưởng sẽ có một thư mục video và một dòng trong bảng Video (chờ kịch bản).\n\n${chosen.map(r => '- ' + r['Ý tưởng']).join('\n')}`)) { picked.clear(); await approve(chosen.map(r => r.ID)); }
   } });
   all.className = '';
-  return [el('h3', { textContent: 'Kho ý tưởng' }), el('div', { className: 'actions' }, some, all, el('label', { className: 'small' }, Object.assign(el('input', { type: 'checkbox', checked: byDeadline, onchange: e => { byDeadline = e.target.checked; redraw(); } }), {}), ' Xếp theo hạn đăng')), pills, topicBtns, mix, stats,
+  return [el('h3', { textContent: 'Kho ý tưởng' }), adder('ideas', [{ key: 'Ý tưởng', label: 'Ý tưởng mới' }, { key: 'Dạng', label: 'Dạng', options: KINDS }, { key: 'Chủ đề', label: 'Chủ đề', options: TOPIC_NAMES }, { key: 'Nguồn', label: 'Nguồn' }]), el('div', { className: 'actions' }, some, all, el('label', { className: 'small' }, Object.assign(el('input', { type: 'checkbox', checked: byDeadline, onchange: e => { byDeadline = e.target.checked; redraw(); } }), {}), ' Xếp theo hạn đăng')), pills, topicBtns, mix, stats,
     list.length ? el('div', { className: 'panel scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, head), ...['Ý tưởng', 'Chủ đề', 'Dạng · Loại', 'Hạn đăng (từ, đến)', 'Kiểm nguồn', 'Trạng thái', 'Video', 'Ghi chú', ''].map(h => el('th', { textContent: h })))), el('tbody', {}, ...rows)))
-      : el('div', { className: 'panel empty', textContent: 'Chưa có ý tưởng nào ở mục này.' }),
-    adder('ideas', [{ key: 'Ý tưởng', label: 'Ý tưởng mới' }, { key: 'Dạng', label: 'Dạng', options: KINDS }, { key: 'Chủ đề', label: 'Chủ đề', options: TOPIC_NAMES }, { key: 'Nguồn', label: 'Nguồn' }])];
+      : el('div', { className: 'panel empty', textContent: 'Chưa có ý tưởng nào ở mục này.' }),];
 }
 function channels() {
   const rows = data.channels.map(r => el('tr', {}, el('td', {}, field(r, 'channels', 'Tên', 'Tên')),

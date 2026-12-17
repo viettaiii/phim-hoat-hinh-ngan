@@ -1,9 +1,9 @@
 // Shared state, data access and small helpers. Pages register themselves with addPage().
-import { NAMES, PLATFORMS, DUE_DAYS, KINDS, WIDE_KIND, WIDE_PLATFORMS } from './config.mjs';
+import { NAMES, PLATFORMS, KINDS, WIDE_KIND, WIDE_PLATFORMS } from './config.mjs';
 
-export const state = { videos: [], cleanable: [], page: 'videos', selected: '', search: '', kind: '', status: 'todo', orient: '', nop: '', tab: '', platform: 'TikTok' };
+export const state = { videos: [], topic: '', view: 'list', page: 'videos', selected: '', search: '', kind: '', status: 'todo', orient: '', nop: '', tab: '', platform: 'TikTok' };
 // Remember where the user was (page, open video, tab, filters) so a reload comes back to the same place.
-const KEEP = ['page', 'selected', 'search', 'kind', 'status', 'orient', 'nop', 'tab', 'platform'], STORE = 'quan-ly-vi-tri';
+const KEEP = ['view', 'page', 'selected', 'search', 'kind', 'status', 'orient', 'nop', 'tab', 'platform'], STORE = 'quan-ly-vi-tri';
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ignore a broken saved state */ }
 export const remember = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, state[k]])))); } catch { /* storage may be blocked */ } };
 // 179 -> "2:59"
@@ -58,8 +58,6 @@ export function total(video, metric) {
   const values = namesOf(video).map(p => num(video[`${metric} ${p}`])).filter(n => n !== null);
   return values.length ? values.reduce((a, b) => a + b, 0) : null;
 }
-// Platforms posted long enough ago that still have no view count.
-export const due = v => namesOf(v).filter(p => live(v, p) && daysSince(v['Ngày đăng ' + p]) >= DUE_DAYS && num(v['Xem ' + p]) === null);
 // A later part of a series whose earlier part is already out.
 export const nextPart = v => !taken(v) && /phần\s*[2-9]/i.test(v.Video) && state.videos.some(o => Number(o.STT) === Number(v.STT) - 1 && posted(o));
 export const table = (head, rows) => el('div', { className: 'panel scroll' }, el('table', {},
@@ -75,6 +73,7 @@ export function save(video, changes) {
     const r = await fetch('/api/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stt: video.STT, changes }) });
     if (!r.ok) throw new Error((await r.json()).error);
     toast('Đã lưu');
+    const s = document.getElementById('saved'); if (s) s.textContent = 'Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
   }).catch(e => toast('Không lưu được: ' + e.message));
   onSaved();
 }
@@ -82,12 +81,12 @@ let snapshot = '';
 // Returns true when something changed on disk.
 export async function load() {
   await saving;
-  const [r, c] = await Promise.all([fetch('/api/videos'), fetch('/api/clean')]);
-  const videos = await r.json(), cleanup = await c.json();
+  const r = await fetch('/api/videos');
+  const videos = await r.json();
   if (!r.ok) { toast('Không đọc được dữ liệu: ' + videos.error); return false; }
-  const next = JSON.stringify([videos, cleanup]);
+  const next = JSON.stringify(videos);
   if (next === snapshot) return false;
-  snapshot = next; state.videos = videos; state.cleanable = cleanup.items || []; state.cleanDays = cleanup.days;
+  snapshot = next; state.videos = videos;
   return true;
 }
 export const go = (page, selected = '') => { location.hash = `#/${page}${selected ? '/' + selected : ''}`; };

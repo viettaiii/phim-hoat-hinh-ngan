@@ -1,49 +1,74 @@
-import { state, addPage, el, go, handled, taken, built, due, nextPart, planned } from '../core.mjs';
-import { NAMES } from '../config.mjs';
-import { row } from '../rows.mjs';
+// "Việc hôm nay": one queue. Each video shows once, at its next step, with one button.
+import { state, addPage, el, go, mark, today, handled, taken, built, nextPart, planned, marked, isWide, namesOf, stage, dateKey } from '../core.mjs';
+import { NAMES, TOPICS } from '../config.mjs';
 
-const section = (title, list, empty, note) => [el('h3', { textContent: `${title}${list.length ? ` (${list.length})` : ''}` }),
-  el('div', { className: 'panel' }, ...(list.length ? list.map(v => row(v, { note: note?.(v), onclick: () => go('videos', v.STT) })) : [el('div', { className: 'empty', textContent: empty })]))];
-
-// ElevenLabs allowance panel: numbers are typed in from account_get_usage; the need is computed from scripts without a voice yet.
-function budget() {
-  const box = el('div', { className: 'panel', style: 'padding:14px' }, el('span', { className: 'muted', textContent: 'Đang đọc hạn mức giọng…' }));
-  const draw = b => {
-    const enough = b.left >= b.need * 1.1;
-    const num = (key, label) => { const i = el('input', { type: 'number', value: b[key] || 0, style: 'width:100px' }); i.onchange = async () => { const r = await fetch('/api/voice-budget', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, [key]: i.value }) }); draw(await r.json()); }; return el('label', { className: 'small', textContent: label + ' ' }, i); };
-    box.replaceChildren(
-      el('div', { className: 'actions' }, num('used', 'Đã dùng'), num('limit', 'Hạn mức'), el('span', { className: 'small muted', textContent: b.reset ? 'reset ' + b.reset : '' })),
-      el('div', { textContent: `Còn ${b.left.toLocaleString('vi')} credit. ${b.waiting.length} video chờ giọng cần khoảng ${b.need.toLocaleString('vi')}` + (b.waiting.length ? (enough ? ': đủ.' : ': KHÔNG ĐỦ.') : '.'), className: enough || !b.waiting.length ? '' : 'bad-text' }),
-      el('div', { className: 'small muted', textContent: 'Số liệu lấy từ account_get_usage (nhờ Claude cập nhật); ước tính = ký tự bản gắn thẻ / 2 (đang khuyến mãi 50%).' }));
-  };
-  fetch('/api/voice-budget').then(r => r.json()).then(draw);
-  return box;
+const GROUPS = [
+  { id: 'post', title: 'Sẵn sàng đăng', hint: 'đã có video, còn nền tảng chưa đăng' },
+  { id: 'make', title: 'Chờ giọng / dựng', hint: 'chưa có file video' },
+  { id: 'plan', title: 'Đã hẹn đăng', hint: 'tự thành đã đăng khi đến ngày' },
+];
+const STEPS = [['', 'Tất cả'], ...GROUPS.map(g => [g.id, g.title])];
+// The next step of a video, or '' when nothing is left to do.
+function stepOf(v) {
+  if (!built(v)) return 'make';
+  if (!handled(v)) return 'post';
+  return namesOf(v).some(p => planned(v, p)) ? 'plan' : '';
 }
-let pickedCard = '';
+let f = { step: '', topic: '', orient: '' }, open = '';
+// Posting deadline of each video, taken from its idea ("Đăng đến", yyyy-mm-dd). Videos without an idea have none.
+let deadlines = {};
+const daysLeft = v => { const d = deadlines[Number(v.STT)]; if (!d) return null; const t = new Date().setHours(0, 0, 0, 0); return Math.round((Date.parse(d) - t) / 864e5); };
+async function loadDeadlines(then) {
+  try { const r = await (await fetch('/api/research')).json(); deadlines = {}; for (const i of r.ideas || []) if (i.Video && i['Đăng đến'] && !/^(Đã làm|Bỏ)$/.test(i['Trạng thái'] || '')) deadlines[Number(i.Video)] = i['Đăng đến']; then(); } catch { /* no deadlines: the queue still works */ }
+}
 function render() {
-  const bySTT = (a, b) => Number(a.STT) - Number(b.STT);
-  const all = state.videos;
-  const ready = all.filter(v => built(v) && !handled(v)).sort((a, b) => nextPart(b) - nextPart(a) || taken(b) - taken(a) || bySTT(b, a));
-  const making = all.filter(v => !built(v)).sort(bySTT);
-  const numbers = all.filter(v => due(v).length).sort(bySTT);
-  const hen = all.filter(v => NAMES.some(n => planned(v, n))).sort(bySTT);
-  // [id, label, hint, kind of colour, videos, note per video, empty text]
-  const CARDS = [
-    ['ready', 'Cần đăng', 'có video, còn nền tảng chưa đăng', ready.length ? 'wait' : '', ready, v => nextPart(v) ? '' : taken(v) ? 'Đăng chưa đủ nền tảng' : '', 'Không còn video nào chờ đăng.'],
-    ['making', 'Đang làm dở', 'chờ giọng đọc hoặc chờ dựng', '', making, null, 'Không có video nào đang dở.'],
-    ['numbers', 'Cần nhập số', 'đã đăng đủ 7 ngày, chưa có lượt xem', numbers.length ? 'bad' : '', numbers, v => 'Thiếu số: ' + due(v).join(', '), 'Chưa có bài nào đến hạn.'],
-    ['planned', 'Đã hẹn đăng', 'sẽ tự thành đã đăng khi đến ngày', '', hen, v => NAMES.filter(n => planned(v, n)).map(n => `${n} ${v['Ngày đăng ' + n]}`).join(', '), 'Chưa hẹn bài nào.'],
-  ];
-  if (!CARDS.some(c => c[0] === pickedCard)) pickedCard = (CARDS.find(c => c[4].length) || CARDS[0])[0];
-  const box = el('div'), cards = el('div', { className: 'todo' });
-  const draw = () => {
-    cards.replaceChildren(...CARDS.map(([id, label, hint, kind, list]) => el('button', { type: 'button', className: `tcard ${kind}${id === pickedCard ? ' on' : ''}`, onclick: () => { pickedCard = id; draw(); } },
-      el('span', { className: 'small muted', textContent: label }), el('b', { textContent: String(list.length) }), el('span', { className: 'small muted', textContent: hint }))));
-    const [, label, , , list, note, empty] = CARDS.find(c => c[0] === pickedCard);
-    box.replaceChildren(...section(label, list.slice(0, pickedCard === 'ready' ? 8 : 30), empty, note));
-  };
-  draw();
-  return [el('h1', { textContent: 'Việc hôm nay' }), cards, box,
-    el('details', { className: 'fold' }, el('summary', { textContent: 'Hạn mức giọng ElevenLabs (không cần nếu dùng tts-voice)' }), budget())];
+  const list = el('div'), chips = el('div', { className: 'pills' }), summary = el('div', { className: 'todo' });
+  const topicBox = el('select', { className: 'wide', 'aria-label': 'Lọc theo chủ đề', onchange: () => { f.topic = topicBox.value; draw(); } },
+    el('option', { value: '', textContent: 'Mọi chủ đề' }), ...Object.keys(TOPICS).map(t => el('option', { value: t, textContent: t })));
+  const orientBox = el('select', { className: 'wide', 'aria-label': 'Lọc video dọc hoặc ngang', onchange: () => { f.orient = orientBox.value; draw(); } },
+    el('option', { value: '', textContent: 'Dọc và ngang' }), el('option', { value: 'd', textContent: 'Dọc 9:16' }), el('option', { value: 'n', textContent: 'Ngang 16:9' }));
+  topicBox.value = f.topic; orientBox.value = f.orient;
+  const by = (a, b) => Number(a.STT) - Number(b.STT);
+  function draw() {
+    const items = state.videos.map(v => ({ v, step: stepOf(v) })).filter(x => x.step);
+    const pass = (x, skipStep) => (skipStep || !f.step || x.step === f.step) && (!f.topic || x.v['Chủ đề'] === f.topic) && (!f.orient || (f.orient === 'n') === isWide(x.v));
+    const count = id => items.filter(x => pass(x, true) && (!id || x.step === id)).length;
+    const doneToday = state.videos.filter(v => NAMES.some(n => marked(v, n) && v['Ngày đăng ' + n] === today())).length;
+    summary.replaceChildren(
+      card('Sẵn sàng đăng', count('post'), count('post') ? 'wait' : ''), card('Chờ giọng / dựng', count('make'), ''),
+      card('Đã hẹn đăng', count('plan'), ''), card('Đã đăng hôm nay', doneToday, doneToday ? 'done' : ''));
+    chips.replaceChildren(...STEPS.map(([id, label]) => el('button', { type: 'button', className: 'pill' + (f.step === id ? ' on' : ''), onclick: () => { f.step = id; draw(); } },
+      label, el('small', { textContent: String(count(id)) }))));
+    const shown = items.filter(x => pass(x));
+    const out = GROUPS.map(g => {
+      const rows = shown.filter(x => x.step === g.id).map(x => x.v);
+      // soonest posting deadline first; posts waiting on an earlier part next
+      const left = v => daysLeft(v) ?? 1e6;
+      rows.sort(g.id === 'plan' ? (a, b) => dateKey(soonest(a)).localeCompare(dateKey(soonest(b)))
+        : (a, b) => left(a) - left(b) || (g.id === 'make' ? by(a, b) : nextPart(b) - nextPart(a) || taken(b) - taken(a) || by(b, a)));
+      return rows.length ? [el('h3', { textContent: `${g.title} (${rows.length})` }, el('span', { className: 'small muted', textContent: ' ' + g.hint })),
+        el('div', { className: 'panel' }, ...rows.slice(0, 40).map(v => line(g.id, v)))] : null;
+    }).filter(Boolean).flat();
+    list.replaceChildren(...(out.length ? out : [el('div', { className: 'empty', textContent: 'Không có việc nào khớp bộ lọc.' })]));
+  }
+  const soonest = v => namesOf(v).filter(p => planned(v, p)).map(p => v['Ngày đăng ' + p]).sort((a, b) => dateKey(a).localeCompare(dateKey(b)))[0] || '';
+  function line(step, v) {
+    const topic = v['Chủ đề'], cls = TOPICS[topic] || 'none';
+    const hint = step === 'plan' ? namesOf(v).filter(p => planned(v, p)).map(p => `${p} ${v['Ngày đăng ' + p]}`).join(', ')
+      : step === 'post' ? (nextPart(v) ? 'Phần trước đã đăng, nên đăng sớm' : taken(v) ? 'Đăng chưa đủ nền tảng' : '') : stage(v);
+    const todo = namesOf(v).filter(p => !marked(v, p));
+    const act = step === 'post' ? el('button', { type: 'button', className: 'primary', title: `Đánh dấu đã đăng hôm nay: ${todo.join(', ')}`, onclick: () => { todo.forEach(p => mark(v, p, today())); draw(); } }, todo.length > 1 ? 'Đã đăng cả ' + todo.length : 'Đã đăng ' + todo[0])
+      : el('button', { type: 'button', onclick: () => go('videos', v.STT) }, 'Mở');
+    const more = open === v.STT ? el('div', { className: 'more small muted' }, `${topic || 'Chưa có chủ đề'} · ${stage(v)} · `, el('a', { href: '#/videos/' + v.STT, textContent: 'Mở chi tiết' })) : null;
+    return el('div', { className: 'qline' }, el('div', { className: 'qmain' },
+      el('button', { type: 'button', className: 'open', 'aria-expanded': String(open === v.STT), onclick: () => { open = open === v.STT ? '' : v.STT; draw(); } },
+        el('span', {}, el('span', { className: 'title' }, el('span', { className: 'ob ' + (isWide(v) ? 'h' : 'v'), textContent: isWide(v) ? '16:9' : '9:16' }), ` ${v.STT}. ${v.Video}`),
+          hint ? el('span', { className: 'hint small warn', textContent: hint }) : null)),
+      daysLeft(v) === null ? null : el('span', { className: 'tag ' + (daysLeft(v) < 0 ? 'bad' : daysLeft(v) <= 7 ? 'bad' : daysLeft(v) <= 21 ? 'warn' : 'none'), textContent: daysLeft(v) < 0 ? 'quá hạn' : `còn ${daysLeft(v)} ngày` }),
+      topic ? el('span', { className: 'tag tp ' + cls, textContent: topic.split(',')[0] }) : null, act), more);
+  }
+  const card = (label, n, kind) => el('div', { className: 'tcard ' + kind }, el('span', { className: 'small muted', textContent: label }), el('b', { textContent: String(n) }));
+  draw(); loadDeadlines(draw);
+  return [el('h1', { textContent: 'Việc hôm nay' }), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list];
 }
-addPage({ id: 'overview', title: 'Tổng quan', render });
+addPage({ id: 'overview', title: 'Việc hôm nay', render, saved: () => document.dispatchEvent(new Event('reload')) });

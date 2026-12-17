@@ -1,6 +1,6 @@
 // Posting dashboard: today's counts, month calendar with posts per day, a day list and the queue.
 // Sources: video marks in QUAN-LY.csv (per platform + date) and Facebook posts in BAI-DANG-FB.csv.
-import { state, addPage, el, go, dateKey, today, marked, planned, built, handled, taken, due, toast, isWide, platformsOf } from '../core.mjs';
+import { state, el, go, dateKey, today, marked, planned, built, handled, taken, toast, isWide, platformsOf } from '../core.mjs';
 
 const GOAL = 'quan-ly-muc-tieu-ngay', GOAL_F = 'quan-ly-muc-tieu-fb-ngay', GOAL_W = 'quan-ly-muc-tieu-ngang-ngay', WEEK_F = 'quan-ly-muc-tieu-fb-tuan', WEEK_W = 'quan-ly-muc-tieu-ngang-tuan';
 let goal = Number(localStorage.getItem(GOAL)) || 3, goalF = Number(localStorage.getItem(GOAL_F)) || 1, goalW = Number(localStorage.getItem(GOAL_W)) || 1, weekF = Number(localStorage.getItem(WEEK_F)) || 3, weekW = Number(localStorage.getItem(WEEK_W)) || 2, posts = [], shownMonth = null, selected = '', redraw = () => {};
@@ -16,7 +16,7 @@ function collect() {
   for (const v of state.videos) {
     const all = platformsOf(v), wide = isWide(v), marks = all.filter(p => marked(v, p.name));
     if (!marks.length) continue;
-    const title = `${v.STT}. ${v.Video}`, open = () => go('videos', v.STT), missing = all.filter(p => !marked(v, p.name)).map(p => p.short);
+    const title = `${v.STT}. ${v.Video}`, open = () => openVideo(v.STT), missing = all.filter(p => !marked(v, p.name)).map(p => p.short);
     const dated = marks.map(p => ({ p, k: dateKey(v['Ngày đăng ' + p.name]) }));
     for (const d of dated.filter(d => !d.k)) undated.push({ title, plat: d.p.short });
     const ok = dated.filter(d => d.k);
@@ -105,28 +105,29 @@ function view() {
     ...group('Video', vs), ...group('Bài Facebook', bs),
     ...(dayList.length ? [] : [el('div', { className: 'muted small', style: 'padding:10px 0', textContent: 'Chưa có gì trong ngày này.' })]),
     el('div', { className: 'actions', style: 'margin-top:10px' }, el('button', { type: 'button', className: 'primary', textContent: 'Thêm bài Facebook cho ngày này', onclick: () => addPost(selected) }),
-      el('button', { type: 'button', textContent: 'Mở các video', onclick: () => go('videos') })));
+      el('button', { type: 'button', textContent: 'Mở các video', onclick: () => openVideo('') })));
 
   // queue
   const drafts = [...posts.filter(r => (r['Trạng thái'] || 'Nháp') === 'Nháp' && !dateKey(r['Ngày đăng'])).map(r => ({ title: `Bài #${r.ID} ${r['Tiêu đề']}`, open: () => go('baidang') })),
-    ...state.videos.filter(v => built(v) && !taken(v)).map(v => ({ title: `Video ${v.STT} ${v.Video}`, open: () => go('videos', v.STT) }))];
+    ...state.videos.filter(v => built(v) && !taken(v)).map(v => ({ title: `Video ${v.STT} ${v.Video}`, open: () => openVideo(v.STT) }))];
   const planned_ = list.filter(e => e.status === 'plan').sort((a, b) => a.key.localeCompare(b.key));
-  const needNums = state.videos.filter(v => due(v).length).map(v => ({ title: `Video ${v.STT} ${v.Video}`, open: () => go('videos', v.STT) }));
   const col = (title, items, render) => el('div', {}, el('div', { className: 'small muted', textContent: `${title} · ${items.length}` }),
     ...items.slice(0, 6).map(render), items.length > 6 ? el('div', { className: 'small muted', textContent: `… và ${items.length - 6} mục nữa` }) : null);
   const simple = i => el('button', { type: 'button', className: 'ev', onclick: i.open }, el('span', { className: 'title', textContent: i.title }));
   const queue = el('div', { className: 'panel pad' }, el('strong', { textContent: 'Hàng đợi' }),
-    el('div', { className: 'queue' }, col('Chưa đăng', drafts, simple), col('Đã hẹn', planned_, e => simple({ title: `${textOf(e.key).slice(0, 5)} · ${e.title} · ${e.plat}`, open: e.open })), col('Cần nhập số liệu', needNums, simple)),
+    el('div', { className: 'queue' }, col('Chưa đăng', drafts, simple), col('Đã hẹn', planned_, e => simple({ title: `${textOf(e.key).slice(0, 5)} · ${e.title} · ${e.plat}`, open: e.open }))),
     undated.length ? el('div', { className: 'small muted', style: 'margin-top:8px', textContent: `${undated.length} lượt đăng đã đánh dấu nhưng chưa ghi ngày, nên chưa hiện trên lịch.` }) : null);
 
   const banner = partial.length ? el('div', { className: 'alertbar' }, '! Video đăng dở: ', ...partial.slice(0, 5).flatMap((e, i) => [i ? ', ' : '', el('a', { href: '#', textContent: `${e.title.split('.')[0]} (thiếu ${e.missing.join(', ')})`, onclick: ev => { ev.preventDefault(); selected = e.key; shownMonth = new Date(+e.key.slice(0, 4), +e.key.slice(4, 6) - 1, 1); redraw(); } })]), partial.length > 5 ? ` và ${partial.length - 5} video nữa` : '') : null;
   return [banner, kpis, el('div', { className: 'split2' }, calendar, dayBox), queue].filter(Boolean);
 }
-function render() {
+// Leave the calendar view and show the list, with this video open.
+function openVideo(stt) { state.view = 'list'; if (stt) { state.selected = stt; state.tab = ''; state.status = ''; } go('videos', stt); document.dispatchEvent(new Event('reload')); }
+export function calendarView() {
   const box = el('div');
   redraw = () => box.replaceChildren(...view());
   loadPosts();
   redraw();
-  return [el('h1', { textContent: 'Lịch đăng' }), box];
+  return [box];
 }
-addPage({ id: 'calendar', title: 'Lịch đăng', render, saved: () => redraw() });
+export const calendarRedraw = () => redraw();
