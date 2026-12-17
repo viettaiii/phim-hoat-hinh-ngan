@@ -1,18 +1,21 @@
 // Standalone Facebook posts about the channel (not made from a video). Data: BAI-DANG-FB.csv.
-import { state, addPage, el, toast, copy, media, dateKey, today } from '../core.mjs';
+// Shown inside the "Việc cần làm" page (overview.mjs); this module has no page of its own.
+import { el, toast, copy, media, dateKey, today } from '../core.mjs';
 import { findBait } from '../bait.mjs';
 
 const TYPES = ['Giới thiệu kênh', 'Hỏi ý kiến', 'Đố vui', 'Hậu trường', 'Tổng kết', 'Khác'];
 const STATUS = ['Nháp', 'Đã hẹn', 'Đã đăng'];
 const PLATFORMS = ['Facebook', 'TikTok', 'YouTube', 'Instagram'];
-let posts = [], filter = 'Nháp', redraw = () => {};
+let posts = [], redraw = () => {};
+export const bindRedraw = f => { redraw = f; };
+export const fbPosts = () => posts;
 
 async function send(op, id, changes) {
   const r = await fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sheet: 'posts', op, id, changes }) });
   if (!r.ok) { toast('Không lưu được: ' + (await r.json()).error); return false; }
   toast('Đã lưu'); return true;
 }
-async function reload() { const r = await fetch('/api/research'); posts = (await r.json()).posts || []; redraw(); }
+export async function reload() { const r = await fetch('/api/research'); posts = (await r.json()).posts || []; redraw(); }
 const select = (options, value, onchange) => {
   const s = el('select', {}, ...options.map(o => el('option', { value: o, textContent: o, selected: o === value })));
   s.onchange = () => onchange(s.value); return s;
@@ -23,8 +26,8 @@ const input = (row, key, placeholder, width) => {
   return i;
 };
 // A scheduled date that has passed counts as posted once the day comes, like the video pages.
-const shown = r => r['Trạng thái'] === 'Đã hẹn' && dateKey(r['Ngày đăng']) && dateKey(r['Ngày đăng']) <= dateKey(today()) ? 'Đã đăng' : r['Trạng thái'];
-function card(r) {
+export const shown = r => r['Trạng thái'] === 'Đã hẹn' && dateKey(r['Ngày đăng']) && dateKey(r['Ngày đăng']) <= dateKey(today()) ? 'Đã đăng' : r['Trạng thái'];
+export function card(r) {
   const body = el('textarea', { value: r['Nội dung'] || '', rows: 9, 'aria-label': 'Nội dung bài đăng', style: 'width:100%;font:inherit;line-height:1.5' });
   body.onchange = () => { r['Nội dung'] = body.value; send('set', r.ID, { 'Nội dung': body.value }); };
   const warn = el('p', { className: 'small warn', style: 'margin:6px 0 0' });
@@ -55,19 +58,4 @@ function card(r) {
       input(r, 'Ghi chú', 'Ghi chú', '260px'),
       el('button', { type: 'button', textContent: 'Xóa', onclick: async () => { if (confirm('Xóa bài #' + r.ID + '?') && await send('del', r.ID)) await reload(); } })));
 }
-function view() {
-  const count = s => posts.filter(r => (r['Trạng thái'] || 'Nháp') === s).length;
-  const pills = el('div', { className: 'pills' }, ...['', ...STATUS].map(s => el('button', { type: 'button', className: 'pill' + (s === filter ? ' on' : ''),
-    textContent: (s || 'Tất cả') + ' · ' + (s ? count(s) : posts.length), onclick: () => { filter = s; redraw(); } })));
-  const list = posts.filter(r => !filter || (r['Trạng thái'] || 'Nháp') === filter);
-  const add = el('button', { type: 'button', className: 'primary', textContent: 'Thêm bài mới', onclick: async () => { if (await send('add', '', { 'Loại': 'Khác', 'Tiêu đề': 'Bài mới', 'Trạng thái': 'Nháp' })) await reload(); } });
-  return [el('div', { className: 'actions' }, add), pills, ...(list.length ? list.map(card) : [el('div', { className: 'panel empty', textContent: 'Chưa có bài nào ở mục này.' })])];
-}
-function render() {
-  const box = el('div');
-  redraw = () => box.replaceChildren(...view());
-  reload();
-  return [el('h1', { textContent: 'Bài đăng Facebook' }),
-    el('p', { className: 'small muted', textContent: 'Bài đăng riêng về kênh, không làm từ video. Nên đăng 2–3 bài mỗi tuần, xen giữa các ngày có video, và trả lời bình luận trong vài giờ đầu. Dữ liệu ở BAI-DANG-FB.csv.' }), box];
-}
-addPage({ id: 'baidang', title: 'Bài đăng Facebook', render, count: () => posts.filter(r => (r['Trạng thái'] || 'Nháp') === 'Nháp').length });
+export const pending = () => posts.filter(r => shown(r) !== 'Đã đăng');

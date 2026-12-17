@@ -1,12 +1,14 @@
-// "Việc hôm nay": one queue. Each video shows once, at its next step, with one button.
+// "Việc cần làm": one queue. Each video shows once, at its next step, with one button.
 import { state, addPage, el, go, mark, today, handled, taken, built, nextPart, marked, isWide, namesOf, stage } from '../core.mjs';
 import { NAMES, TOPICS } from '../config.mjs';
+import { card as postCard, reload as reloadPosts, bindRedraw, pending } from './baidang.mjs';
 
 const GROUPS = [
   { id: 'post', title: 'Sẵn sàng đăng', hint: 'đã có video, còn nền tảng chưa đăng' },
   { id: 'make', title: 'Chờ giọng / dựng', hint: 'chưa có file video' },
 ];
-const STEPS = [['', 'Tất cả'], ...GROUPS.map(g => [g.id, g.title])];
+const FB = { id: 'fb', title: 'Bài Facebook chờ đăng', hint: 'ảnh và nội dung đã soạn' };
+const STEPS = [['', 'Tất cả'], ...GROUPS.map(g => [g.id, g.title]), [FB.id, FB.title]];
 // The next step of a video, or '' when nothing is left to do.
 function stepOf(v) {
   if (!built(v)) return 'make';
@@ -46,14 +48,15 @@ function render() {
   function draw() {
     const items = state.videos.map(v => ({ v, step: stepOf(v) })).filter(x => x.step);
     const pass = (x, skipStep) => (skipStep || !f.step || x.step === f.step) && (!f.topic || x.v['Chủ đề'] === f.topic) && (!f.orient || (f.orient === 'n') === isWide(x.v));
-    const count = id => items.filter(x => pass(x, true) && (!id || x.step === id)).length;
+    const fbOn = !f.topic && !f.orient, fbRows = fbOn ? pending() : [];
+    const count = id => id === 'fb' ? fbRows.length : items.filter(x => pass(x, true) && (!id || x.step === id)).length + (!id ? fbRows.length : 0);
     const doneToday = state.videos.filter(v => NAMES.some(n => marked(v, n) && v['Ngày đăng ' + n] === today())).length;
     summary.replaceChildren(
-      card('Sẵn sàng đăng', count('post'), count('post') ? 'wait' : ''), card('Chờ giọng / dựng', count('make'), ''),
+      card('Sẵn sàng đăng', count('post'), count('post') ? 'wait' : ''), card('Chờ giọng / dựng', count('make'), ''), card('Bài Facebook chờ đăng', count('fb'), count('fb') ? 'wait' : ''),
       card('Đã đăng hôm nay', doneToday, doneToday ? 'done' : ''));
     chips.replaceChildren(...STEPS.map(([id, label]) => el('button', { type: 'button', className: 'pill' + (f.step === id ? ' on' : ''), onclick: () => { f.step = id; draw(); } },
       label, el('small', { textContent: String(count(id)) }))));
-    const shown = items.filter(x => pass(x));
+    const shown = f.step === 'fb' ? [] : items.filter(x => pass(x));
     const out = GROUPS.map(g => {
       const rows = shown.filter(x => x.step === g.id).map(x => x.v);
       // soonest posting deadline first; posts waiting on an earlier part next
@@ -62,7 +65,18 @@ function render() {
       return rows.length ? [el('h3', { textContent: `${g.title} (${rows.length})` }, el('span', { className: 'small muted', textContent: ' ' + g.hint })),
         el('div', { className: 'panel' }, ...rows.slice(0, 40).map(v => line(g.id, v)))] : null;
     }).filter(Boolean).flat();
+    if (fbRows.length && (!f.step || f.step === 'fb')) out.push(el('h3', { textContent: `${FB.title} (${fbRows.length})` }, el('span', { className: 'small muted', textContent: ' ' + FB.hint })),
+      el('div', { className: 'panel' }, ...fbRows.map(fbLine)));
     list.replaceChildren(...(out.length ? out : [el('div', { className: 'empty', textContent: 'Không có việc nào khớp bộ lọc.' })]));
+  }
+  function fbLine(r) {
+    const key = 'fb' + r.ID, isOpen = open === key;
+    return el('div', {}, el('div', { className: 'qline' }, el('div', { className: 'qmain' },
+      el('button', { type: 'button', className: 'open', 'aria-expanded': String(isOpen), onclick: () => { open = isOpen ? '' : key; draw(); } },
+        el('span', { className: 'title', textContent: `#${r.ID} ${r['Tiêu đề'] || 'Bài mới'}` }))),
+      el('span', { className: 'tag none', textContent: r['Loại'] || 'Khác' }),
+      el('button', { type: 'button', onclick: () => { open = isOpen ? '' : key; draw(); } }, isOpen ? 'Thu gọn' : 'Xem bài')),
+      isOpen ? el('div', { className: 'more' }, postCard(r)) : null);
   }
   function line(step, v) {
     const topic = v['Chủ đề'], cls = TOPICS[topic] || 'none';
@@ -79,7 +93,8 @@ function render() {
       topic ? el('span', { className: 'tag tp ' + cls, textContent: topic.split(',')[0] }) : null, act), more);
   }
   const card = (label, n, kind) => el('div', { className: 'tcard ' + kind }, el('span', { className: 'small muted', textContent: label }), el('b', { textContent: String(n) }));
+  bindRedraw(draw); reloadPosts();
   draw(); loadDeadlines(() => { draw(); ideas.redraw(); });
-  return [el('h1', { textContent: 'Việc hôm nay' }), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list, ideas];
+  return [el('h1', { textContent: 'Việc cần làm' }), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list, ideas];
 }
-addPage({ id: 'overview', title: 'Việc hôm nay', render, saved: () => document.dispatchEvent(new Event('reload')) });
+addPage({ id: 'overview', title: 'Việc cần làm', render, saved: () => document.dispatchEvent(new Event('reload')) });
