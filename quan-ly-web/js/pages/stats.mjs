@@ -1,5 +1,5 @@
 import { state, addPage, el, save, live, posted, kindOf, num, show, total, table, shortDate, dateKey } from '../core.mjs';
-import { NAMES, KINDS, METRICS } from '../config.mjs';
+import { NAMES, TOPICS, METRICS } from '../config.mjs';
 
 const average = values => { const v = values.filter(n => n !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 // One platform at a time, one line per post: type, Tab, type; Enter goes down. Each cell saves itself.
@@ -28,18 +28,18 @@ function entry() {
 }
 function summary() {
   const out = state.videos.filter(posted);
-  const byKind = [...KINDS, ''].filter(k => out.some(v => kindOf(v) === k)).map(k => {
-    const list = out.filter(v => kindOf(v) === k);
+  const byKind = [...Object.keys(TOPICS), ''].filter(k => out.some(v => (v['Chủ đề'] || '') === k)).map(k => {
+    const list = out.filter(v => (v['Chủ đề'] || '') === k);
     return [k || '(chưa chọn)', String(list.length), String(list.filter(v => total(v, 'Xem') !== null).length),
       ...NAMES.map(p => show(average(list.map(v => num(v['Xem ' + p]))))),
       show(average(list.map(v => total(v, 'Thích')))), show(average(list.map(v => total(v, 'Bình luận'))))];
   });
   const ranked = out.filter(v => total(v, 'Xem') !== null).sort((a, b) => total(b, 'Xem') - total(a, 'Xem'));
-  return [el('h3', { textContent: 'So sánh theo dạng video (trung bình mỗi video)' }),
-    table(['Dạng', 'Đã đăng', 'Có số liệu', ...NAMES.map(p => 'Xem ' + p), 'Thích', 'Bình luận'], byKind),
-    el('p', { className: 'small muted', textContent: 'Chỉ tính video đã nhập số. Dạng có dưới 3 video có số liệu thì chưa nên kết luận.' }),
+  return [el('h3', { textContent: 'So sánh theo chủ đề (trung bình mỗi video)' }),
+    table(['Chủ đề', 'Đã đăng', 'Có số liệu', ...NAMES.map(p => 'Xem ' + p), 'Thích', 'Bình luận'], byKind),
+    el('p', { className: 'small muted', textContent: 'Chỉ tính video đã nhập số. Chủ đề có dưới 3 video có số liệu thì chưa nên kết luận.' }),
     el('h3', { textContent: 'Xếp hạng theo tổng lượt xem' }),
-    ranked.length ? table(['Video', 'Dạng', 'Xem', 'Thích', 'Bình luận'], ranked.map(v => [`${v.STT}. ${v.Video}`, kindOf(v) || '–', show(total(v, 'Xem')), show(total(v, 'Thích')), show(total(v, 'Bình luận'))]))
+    ranked.length ? table(['Video', 'Chủ đề', 'Xem', 'Thích', 'Bình luận'], ranked.map(v => [`${v.STT}. ${v.Video}`, v['Chủ đề'] || '–', show(total(v, 'Xem')), show(total(v, 'Thích')), show(total(v, 'Bình luận'))]))
       : el('div', { className: 'panel empty', textContent: 'Chưa có số liệu nào.' })];
 }
 let redrawSummary = () => {};

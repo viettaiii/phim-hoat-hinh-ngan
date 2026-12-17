@@ -168,7 +168,7 @@ th:first-child, td:first-child { text-align: left; }
 .flabel { width: 74px; font-size: 12px; color: var(--muted); }
 .fgroup .pill { padding: 3px 12px; font-size: 13px; }
 .pill small { opacity: .75; margin-left: 4px; }
-.toolbar2 { display: grid; grid-template-columns: minmax(0, 1fr) 170px 170px 200px; gap: 8px; margin: 10px 0; }
+.toolbar2 { display: grid; grid-template-columns: minmax(0, 1fr) 190px 200px; gap: 8px; margin: 10px 0; }
 .todo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
 .tcard { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
 .tcard b { font-size: 28px; line-height: 1.1; font-weight: 600; }

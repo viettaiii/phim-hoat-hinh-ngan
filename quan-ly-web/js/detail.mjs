@@ -16,7 +16,7 @@ const select = (options, value, onchange) => { const s = el('select', {}, ...opt
 function content(video) {
   return [
     field(video, 'Tiêu đề', 0, 'Tiêu đề', true), field(video, 'Mô tả', 3, 'Mô tả', true), field(video, 'Hashtag', 0, 'Hashtag', true),
-    el('div', { className: 'field' }, 'Dạng video', select([['', '(chưa chọn)'], ...KINDS.map(k => [k, k])], kindOf(video), s => save(video, { 'Dạng video': s.value }))),
+    el('div', { className: 'field' }, 'Khung hình', select([['d', 'Dọc 9:16'], ['n', 'Ngang 16:9']], kindOf(video) === WIDE_KIND ? 'n' : 'd', s => save(video, { 'Dạng video': s.value === 'n' ? WIDE_KIND : (kindOf(video) === WIDE_KIND ? '' : video['Dạng video']) }))),
     el('div', { className: 'field' }, 'Chủ đề', select([['', '(chưa chọn)'], ...Object.keys(TOPICS).map(t => [t, t])], video['Chủ đề'] || '', s => save(video, { 'Chủ đề': s.value }))),
     field(video, 'Ghi chú', 2)];
 }
