@@ -16,12 +16,28 @@ function stepOf(v) {
 }
 let f = { step: '', topic: '', orient: '' }, open = '';
 // Posting deadline of each video, taken from its idea ("Đăng đến", yyyy-mm-dd). Videos without an idea have none.
-let deadlines = {};
+let deadlines = {}, upcoming = [];
 const daysLeft = v => { const d = deadlines[Number(v.STT)]; if (!d) return null; const t = new Date().setHours(0, 0, 0, 0); return Math.round((Date.parse(d) - t) / 864e5); };
 async function loadDeadlines(then) {
-  try { const r = await (await fetch('/api/research')).json(); deadlines = {}; for (const i of r.ideas || []) if (i.Video && i['Đăng đến'] && !/^(Đã làm|Bỏ)$/.test(i['Trạng thái'] || '')) deadlines[Number(i.Video)] = i['Đăng đến']; then(); } catch { /* no deadlines: the queue still works */ }
+  try { const r = await (await fetch('/api/research')).json(); deadlines = {}; upcoming = (r.ideas || []).filter(i => !i.Video && !/^(Đã làm|Bỏ)$/.test(i['Trạng thái'] || ''));
+    for (const i of r.ideas || []) if (i.Video && i['Đăng đến'] && !/^(Đã làm|Bỏ)$/.test(i['Trạng thái'] || '')) deadlines[Number(i.Video)] = i['Đăng đến']; then(); } catch { /* no deadlines: the queue still works */ }
+}
+const ideaDays = i => i['Đăng đến'] ? Math.round((Date.parse(i['Đăng đến']) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
+function ideasBox() {
+  const box = el('details', { className: 'panel ideas' });
+  const draw = () => {
+    const sorted = [...upcoming].sort((a, b) => (ideaDays(a) ?? 1e6) - (ideaDays(b) ?? 1e6)), dated = sorted.filter(i => ideaDays(i) !== null);
+    box.replaceChildren(el('summary', { textContent: `Ý tưởng sắp tới (${upcoming.length} chưa làm, ${dated.length} có hạn)` }),
+      ...(sorted.length ? sorted.slice(0, 12).map(i => { const d = ideaDays(i); return el('div', { className: 'qline' }, el('div', { className: 'qmain' }, el('span', { className: 'title', textContent: i['Ý tưởng'] })),
+        d === null ? null : el('span', { className: 'tag ' + (d <= 7 ? 'bad' : d <= 21 ? 'warn' : 'none'), textContent: d < 0 ? 'quá hạn' : `còn ${d} ngày` }),
+        i['Chủ đề'] ? el('span', { className: 'tag tp', textContent: i['Chủ đề'].split(',')[0] }) : null); })
+        : [el('p', { className: 'small muted', textContent: 'Chưa có ý tưởng nào. Nhờ Claude đề xuất ý mới.' })]),
+      el('p', { className: 'small muted', textContent: 'Chỉ xem. Thêm, duyệt hoặc sửa ý tưởng ở chat với Claude.' }));
+  };
+  draw(); box.redraw = draw; return box;
 }
 function render() {
+  const ideas = ideasBox();
   const list = el('div'), chips = el('div', { className: 'pills' }), summary = el('div', { className: 'todo' });
   const topicBox = el('select', { className: 'wide', 'aria-label': 'Lọc theo chủ đề', onchange: () => { f.topic = topicBox.value; draw(); } },
     el('option', { value: '', textContent: 'Mọi chủ đề' }), ...Object.keys(TOPICS).map(t => el('option', { value: t, textContent: t })));
@@ -68,7 +84,7 @@ function render() {
       topic ? el('span', { className: 'tag tp ' + cls, textContent: topic.split(',')[0] }) : null, act), more);
   }
   const card = (label, n, kind) => el('div', { className: 'tcard ' + kind }, el('span', { className: 'small muted', textContent: label }), el('b', { textContent: String(n) }));
-  draw(); loadDeadlines(draw);
-  return [el('h1', { textContent: 'Việc hôm nay' }), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list];
+  draw(); loadDeadlines(() => { draw(); ideas.redraw(); });
+  return [el('h1', { textContent: 'Việc hôm nay' }), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list, ideas];
 }
 addPage({ id: 'overview', title: 'Việc hôm nay', render, saved: () => document.dispatchEvent(new Event('reload')) });

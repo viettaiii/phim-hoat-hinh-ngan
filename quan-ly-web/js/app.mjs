@@ -4,7 +4,6 @@ import { NAMES } from './config.mjs';
 import './pages/overview.mjs';
 import './pages/videos.mjs';
 import './pages/stats.mjs';
-import './pages/research.mjs';
 import './pages/baidang.mjs';
 
 function chrome() {

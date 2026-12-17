@@ -215,3 +215,4 @@ td > a { display: inline-block; padding: 6px 0; }
 .qmain { display: flex; align-items: center; gap: 10px; padding-right: 10px; }
 .qline .more { padding: 6px 12px 10px; }
 .toolbar2 .pills { align-content: center; }
+.ideas { margin-top: 14px; padding: 8px 14px; } .ideas summary { cursor: pointer; font-weight: 600; }
