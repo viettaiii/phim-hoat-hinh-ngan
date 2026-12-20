@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quản lý video</title>
+<script>
+// Set before the styles load so the page never flashes the wrong theme. No saved choice = follow the system.
+document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
 <link rel="stylesheet" href="/vendor/pico.min.css">
 <link rel="stylesheet" href="/app.css">
 </head>
@@ -11,11 +15,18 @@
 <aside>
   <div class="brand">Quản lý video</div>
   <nav id="menu"></nav>
+  <button id="theme" type="button"></button>
   <div id="saved" class="muted small"></div>
   <div id="stats" class="muted"></div>
 </aside>
 <main id="page"></main>
 <div id="toast"></div>
+<script>
+const themeButton = document.getElementById('theme'), root = document.documentElement;
+const label = () => themeButton.textContent = root.dataset.theme === 'dark' ? '☀ Giao diện sáng' : '🌙 Giao diện tối';
+themeButton.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); label(); };
+label();
+</script>
 <script type="module" src="/js/app.mjs"></script>
 </body>
 </html>
