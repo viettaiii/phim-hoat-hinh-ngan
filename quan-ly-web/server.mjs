@@ -20,7 +20,7 @@ const VOICE_EXT = ['mp3', 'wav', 'm4a'];
 // Research sheets: small CSV files next to QUAN-LY.csv, same format (UTF-8 BOM, CRLF).
 const SHEETS = {
   ideas: { file: 'NGHIEN-CUU-Y-TUONG.csv', cols: ['ID', 'Ý tưởng', 'Dạng', 'Nguồn', 'Trạng thái', 'Video', 'Ghi chú', 'Chủ đề', 'Loại', 'Đăng từ', 'Đăng đến', 'Kiểm nguồn'] },
-  posts: { file: 'BAI-DANG-FB.csv', cols: ['ID', 'Loại', 'Tiêu đề', 'Nội dung', 'Ảnh', 'Ngày đăng', 'Trạng thái', 'Ghi chú', 'Nền tảng'] },
+  posts: { file: 'BAI-DANG-FB.csv', cols: ['ID', 'Loại', 'Tiêu đề', 'Nội dung', 'Ảnh', 'Ngày đăng', 'Trạng thái', 'Ghi chú', 'Nền tảng', 'Xem 7 ngày', 'Chia sẻ 7 ngày', 'Lưu 7 ngày', 'Bình luận 7 ngày'] },
   channels: { file: 'NGHIEN-CUU-KENH.csv', cols: ['ID', 'Tên', 'Nền tảng', 'Link', 'Vì sao hút'] },
 };
 function readSheet(name) {

@@ -234,3 +234,12 @@ td > a { display: inline-block; padding: 6px 0; }
 [data-theme="dark"] :is(button, [type=button]).primary:hover { --pico-background-color: #9d66aa; }
 [data-theme="dark"] :focus-visible { outline-color: #c99ad3; }
 #theme { font-size: 13px; }
+
+/* Nên đăng hôm nay */
+.nenDang { margin-bottom: 18px; }
+.nenDang .ndhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 0 2px 8px; }
+.nenDang .ndhead h2 { margin: 0; font-size: 17px; }
+.nenDang .ndset { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.nenDang .ndset select { width: auto; display: inline-block; min-width: 56px; }
+.nenDang .panel { border-color: var(--wait-line); }
+.nenDang .ndnote { margin: 8px 2px 0; }

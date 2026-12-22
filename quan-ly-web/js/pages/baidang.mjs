@@ -3,7 +3,8 @@
 import { el, toast, copy, media, dateKey, today } from '../core.mjs';
 import { findBait } from '../bait.mjs';
 
-const TYPES = ['Giới thiệu kênh', 'Hỏi ý kiến', 'Đố vui', 'Hậu trường', 'Tổng kết', 'Khác'];
+const TYPES = ['Giới thiệu kênh', 'Hỏi ý kiến', 'Đố vui', 'Kiến thức', 'Truyện tranh', 'Danh sách', 'Hậu trường', 'Tổng kết', 'Khác'];
+const METRICS = ['Xem 7 ngày', 'Chia sẻ 7 ngày', 'Lưu 7 ngày', 'Bình luận 7 ngày'];
 const STATUS = ['Nháp', 'Đã hẹn', 'Đã đăng'];
 const PLATFORMS = ['Facebook', 'TikTok', 'YouTube', 'Instagram'];
 let posts = [], redraw = () => {};
@@ -56,6 +57,7 @@ export function card(r) {
         : el('button', { type: 'button', className: 'primary', textContent: 'Đánh dấu đã đăng hôm nay', onclick: async () => { Object.assign(r, { 'Trạng thái': 'Đã đăng', 'Ngày đăng': today() }); if (await send('set', r.ID, { 'Trạng thái': 'Đã đăng', 'Ngày đăng': today() })) redraw(); } }),
       input(r, 'Ảnh', 'Ảnh kèm (đường dẫn trong thư mục dự án)', '300px'),
       input(r, 'Ghi chú', 'Ghi chú', '260px'),
+      shown(r) === 'Đã đăng' ? el('span', { className: 'actions' }, ...METRICS.map(k => input(r, k, k, '120px'))) : null,
       el('button', { type: 'button', textContent: 'Xóa', onclick: async () => { if (confirm('Xóa bài #' + r.ID + '?') && await send('del', r.ID)) await reload(); } })));
 }
 export const pending = () => posts.filter(r => shown(r) !== 'Đã đăng');
