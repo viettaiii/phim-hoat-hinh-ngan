@@ -21,7 +21,7 @@ const NUM = (n, f, s, y, a, b) => { if (!AF(f, s)) return; const k = K(f, s); at
 const SC = [];
 const V = (anchor, bg, fn) => SC.push({ a: anchor === null ? 0 : T(anchor) - 3, bg, fn });
 
-V(null, RD, f => { BUS(540, 900, 1.15, f); HD(f, -4, ['VÉ TẾT', 'MIỄN PHÍ!'], 110); confetti(f, 0); TI(540, 1420, .8, { expr: 'happy', arms: 'flail', f }); });
+V(null, RD, f => { BUS(540, 900, 1.15, f); HD(f, -4, ['VÉ TẾT', 'MIỄN PHÍ?'], 110); G(f, 'miễn phí', 540, 580, 'CÓ THẬT KHÔNG?', '#fff6e6', 64); confetti(f, 0); TI(540, 1420, .8, { expr: 'happy', arms: 'flail', f }); });
 V('Tí đọc được', NV, f => { ROOM(f); TI(540, 1400, 1.2, { expr: 'shock', arms: 'hold', f }); phone(540, 1140, .55, ['VÉ 0 ĐỒNG', 'BẤM NGAY']); G(f, 'nửa đêm', 540, 270, 'NỬA ĐÊM, PHÒNG TRỌ', '#ffe9b0', 56); });
 V('Mắt Tí sáng', NV, f => { ROOM(f); TI(540, 1700, 2.0, { expr: 'happy', arms: 'hold', f }); for (const d of [-1, 1]) { const x = 540 + d * 75; ell(x + 0, 700 + Math.sin(f * .3) * 8, 24, 24, '#fff1a6', 6); } G(f, 'Mắt Tí sáng', 540, 300, 'MẮT SÁNG HƠN MÀN HÌNH', '#fff6e6', 56); });
 V('Chỉ cần bấm', BL, f => { phone(540, 830, 1.5, ['NHẬN VÉ', 'MIỄN PHÍ']); G(f, 'bấm vào', 540, 270, '1. BẤM ĐƯỜNG DẪN', '#fff6e6', 56); G(f, 'điền tên', 540, 1350, '2. ĐIỀN TÊN... CÓ VÉ?', '#ffe9b0', 54); });

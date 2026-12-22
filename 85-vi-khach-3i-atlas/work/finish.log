@@ -1,0 +1,13 @@
+mix loudness -19.3 LUFS, applying 5.30 dB
+--- file
+stream|codec_name=h264|width=1080|height=1920|r_frame_rate=30/1|nb_frames=3544
+stream|codec_name=aac|r_frame_rate=0/0|nb_frames=5539
+format|duration=118.133333|size=39729326
+--- loudness
+    I:         -15.5 LUFS
+    Peak:       -2.4 dBFS
+--- freeze / black (nothing below = none found)
+[Parsed_freezedetect_0 @ 0x136904250] lavfi.freezedetect.freeze_start: 62.533333
+[Parsed_freezedetect_0 @ 0x136904250] lavfi.freezedetect.freeze_duration: 0.666667
+[Parsed_freezedetect_0 @ 0x136904250] lavfi.freezedetect.freeze_end: 63.2
+--- khoảng lặng >= 2s trong giọng (so với số giây đếm trên hình)

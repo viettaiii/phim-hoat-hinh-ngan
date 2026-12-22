@@ -1,0 +1,12 @@
+{
+ "karaoke": true,
+ "stop": 4060,
+ "key": 1.18,
+ "slug": "sao-hang-ben-canh",
+ "numbers": {
+  "một phần ba": "1/3",
+  "hai phần ba": "2/3",
+  "bảy mươi phần trăm": "70%",
+  "bảy giây": "7 giây"
+ }
+}
