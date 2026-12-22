@@ -1,0 +1,28 @@
+{
+ "stop": 3949,
+ "key": 1.0,
+ "slug": "luong-bang-bao-nhieu-bat-pho",
+ "karaoke": true,
+ "numbers": {
+  "năm mươi nghìn đồng": "50.000 đồng",
+  "năm mươi nghìn": "50.000",
+  "năm triệu ba trăm mười nghìn đồng": "5,31 triệu đồng",
+  "tám triệu bốn trăm nghìn đồng": "8,4 triệu đồng",
+  "Mười triệu một trăm nghìn đồng": "10,1 triệu đồng",
+  "mười triệu một trăm nghìn đồng": "10,1 triệu đồng",
+  "bảy triệu ba trăm nghìn": "7,3 triệu",
+  "hai mươi mốt triệu đồng": "21 triệu đồng",
+  "hai mươi triệu hai trăm nghìn": "20,2 triệu",
+  "năm đến mười triệu đồng": "5 đến 10 triệu đồng",
+  "hai nghìn không trăm hai mươi sáu": "2026",
+  "hai nghìn không trăm hai mươi lăm": "2025",
+  "một trăm bát": "100 bát",
+  "hai trăm bát": "200 bát",
+  "Hai trăm bát": "200 bát",
+  "ngày một tháng một năm": "ngày 1 tháng 1 năm",
+  "vùng một": "vùng 1",
+  "Viết năm khoản": "Viết 5 khoản",
+  "hai người lớn": "2 người lớn",
+  "hai con": "2 con"
+ }
+}
