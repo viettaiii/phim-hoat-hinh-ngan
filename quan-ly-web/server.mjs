@@ -7,8 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FOLDER, load as loadFrom, parse } from './don.mjs';
-import { EDITABLE } from './js/config.mjs';
+import { FOLDER, load as loadFrom, parse, plan as cleanPlan, clean, DAYS } from './don.mjs';
+import { EDITABLE, KINDS } from './js/config.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(process.env.DATA_DIR || join(HERE, '..'));
@@ -65,7 +65,7 @@ function approve(ids) {
     mkdirSync(join(ROOT, folder));
     writeFileSync(join(ROOT, folder, 'y-tuong.md'), `# ${idea['Ý tưởng']}\n\n- Dạng: ${idea['Dạng']}\n- Nguồn: ${idea['Nguồn']}\n- Ghi chú: ${idea['Ghi chú']}\n\nChưa có kịch bản. Viết theo skill phim-hoat-hinh-ngan (giai đoạn 3), 2-3 phút, khung dọc 9:16.\n`);
     const row = Object.fromEntries(data.head.map(h => [h, '']));
-    Object.assign(row, { STT: String(stt), 'Chủ đề': idea['Chủ đề'] || '', Video: idea['Ý tưởng'], 'Thư mục': folder, 'Ngày làm': new Date().toLocaleDateString('en-GB'), 'Ghi chú': 'Từ kho ý tưởng, chưa có kịch bản' });
+    Object.assign(row, { STT: String(stt), 'Chủ đề': idea['Chủ đề'] || '', 'Dạng video': KINDS.includes(idea['Dạng']) ? idea['Dạng'] : '', Video: idea['Ý tưởng'], 'Thư mục': folder, 'Ngày làm': new Date().toLocaleDateString('en-GB'), 'Ghi chú': 'Từ kho ý tưởng, chưa có kịch bản' });
     for (const p of ['TikTok', 'Facebook', 'YouTube']) if (p in row) row[p] = 'Chưa';
     data.rows.push(row);
     Object.assign(idea, { 'Trạng thái': 'Đã duyệt', Video: String(stt) });
@@ -166,6 +166,19 @@ createServer((req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/api/package') return packageOf(res, url.searchParams.get('stt'));
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
+    // Disk clean-up (don.mjs): GET lists what would go, POST deletes it. mp4=0 keeps the finished videos.
+    if (req.method === 'GET' && url.pathname === '/api/don') return json(res, 200, { days: DAYS, items: cleanPlan(ROOT, url.searchParams.get('mp4') !== '0').map(({ stt, video, folder, files, bytes }) => ({ stt, video, folder, count: files.length, bytes })) });
+    if (req.method === 'POST' && url.pathname === '/api/don') {
+      if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });
+      const chunks = [];
+      req.on('data', d => { if (chunks.length < 50) chunks.push(d); });
+      return req.on('end', () => {
+        try {
+          const { mp4 } = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'), items = clean(ROOT, mp4 === true);
+          json(res, 200, { ok: true, videos: items.length, files: items.reduce((s, v) => s + v.files.length, 0), bytes: items.reduce((s, v) => s + v.bytes, 0) });
+        } catch (e) { json(res, 500, { error: e.message }); }
+      });
+    }
     if (req.method === 'GET' && url.pathname === '/api/research') return json(res, 200, { ideas: readSheet('ideas'), channels: readSheet('channels'), posts: readSheet('posts') });
     if (req.method === 'POST' && url.pathname === '/api/research') {
       if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });

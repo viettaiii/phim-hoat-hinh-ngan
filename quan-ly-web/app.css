@@ -70,7 +70,7 @@ button.chip:hover { border-color: var(--brand); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .player.wide { max-width: 100%; aspect-ratio: 16 / 9; }
 .player { display: block; width: 100%; max-width: 260px; margin: 10px auto 0; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: var(--ph); }
-.metrics { display: grid; grid-template-columns: 80px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; margin-top: 8px; }
+.metrics { display: grid; grid-template-columns: 80px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; margin-top: 8px; }
 input.bad { border-color: #d9484c; background: var(--bad-bg); }
 pre { white-space: pre-wrap; font: inherit; background: var(--bg); border-radius: 8px; padding: 10px; margin: 6px 0 0; max-height: 220px; overflow: auto; }
 .drop { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 14px; border: 2px dashed #c3b3ca; border-radius: 10px; }
@@ -243,3 +243,12 @@ td > a { display: inline-block; padding: 6px 0; }
 .nenDang .ndset select { width: auto; display: inline-block; min-width: 56px; }
 .nenDang .panel { border-color: var(--wait-line); }
 .nenDang .ndnote { margin: 8px 2px 0; }
+
+/* Nhập số liệu, dữ liệu thiếu, dọn file */
+.maint { margin: 18px 0; }
+.maint h3 { margin: 0 0 8px; }
+.numrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 12px; }
+.numrow .qmain { flex: 1 1 260px; min-width: 0; }
+.numin { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.numin input.mini { width: 84px; padding: 4px 8px; }
+.numin select { width: auto; min-width: 150px; }

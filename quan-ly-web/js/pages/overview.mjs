@@ -1,6 +1,7 @@
 // "Việc cần làm": one queue. Each video shows once, at its next step, with one button.
 import { state, addPage, el, go, mark, today, handled, taken, built, nextPart, marked, isWide, namesOf, stage, copy } from '../core.mjs';
 import { pickVideos, pickPosts } from '../suggest.mjs';
+import { numbersBox, missingBox, cleanBox } from '../maintain.mjs';
 import { NAMES, TOPICS } from '../config.mjs';
 import { card as postCard, reload as reloadPosts, bindRedraw, pending } from './baidang.mjs';
 
@@ -120,6 +121,6 @@ function render() {
   const card = (label, n, kind) => el('div', { className: 'tcard ' + kind }, el('span', { className: 'small muted', textContent: label }), el('b', { textContent: String(n) }));
   bindRedraw(draw); reloadPosts();
   draw(); loadDeadlines(draw);
-  return [el('h1', { textContent: 'Việc cần làm' }), nd, summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list];
+  return [el('h1', { textContent: 'Việc cần làm' }), nd, numbersBox(), summary, el('div', { className: 'toolbar2' }, chips, topicBox, orientBox), list, missingBox(), cleanBox()].filter(Boolean);
 }
 addPage({ id: 'overview', title: 'Việc cần làm', render, saved: () => document.dispatchEvent(new Event('reload')) });
