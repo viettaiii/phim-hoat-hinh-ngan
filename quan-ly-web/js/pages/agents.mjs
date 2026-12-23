@@ -5,7 +5,7 @@ import { addPage, el, state } from '../core.mjs';
 const KIND = { you: 'you', ql: 'ql', agent: 'agent', outside: 'agent' };
 const NS = 'http://www.w3.org/2000/svg';
 const X0 = 104, CW = 98, LH = 92, BW = 90, BH = 60;
-let data = null, failed = '', status = {}, timer = null;
+let data = null, failed = '', status = {}, timer = null, tab = 'flow';
 const STATE = { working: ['Đang làm', 'ok'], waiting: ['Chờ bạn', 'warn'], blocked: ['Bị chặn', 'bad'], idle: ['Rảnh', ''], error: ['Lỗi file', 'bad'] };
 const STALE_MIN = 180;
 const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return isNaN(m) ? 'chưa rõ' : m < 1 ? 'vừa xong' : m < 60 ? m + ' phút trước' : m < 1440 ? Math.floor(m / 60) + ' giờ trước' : Math.floor(m / 1440) + ' ngày trước'; };
@@ -76,6 +76,22 @@ function board(agents) {
   }));
 }
 
+function authority({ agents, authority: au = {} }) {
+  const by = l => agents.filter(a => a.layer === l);
+  const card = a => el('div', { className: 'authCard ' + a.layer },
+    el('span', { className: 'authIcon', 'aria-hidden': 'true', textContent: a.icon || '•' }),
+    el('b', { textContent: a.name }),
+    el('p', { className: 'small muted', textContent: a.tagline || '' }),
+    el('div', { className: 'authBadges' }, ...(a.badges || []).map(b => el('span', { className: 'chip', textContent: b }))));
+  const link = text => el('div', { className: 'authLink small muted' }, el('span', { 'aria-hidden': 'true', textContent: '↓' }), text ? ' ' + text : '');
+  const layer = l => el('div', { className: 'authRow' }, ...by(l).map(card));
+  return el('div', { className: 'panel authWrap' },
+    layer('ceo'), link(au.ceo_to_manager), layer('manager'), link(au.manager_to_workers),
+    el('div', { className: 'authGate' }, el('div', { className: 'small warn', textContent: au.gates || '' }), layer('worker')),
+    el('div', { className: 'authLink small muted' }, el('span', { 'aria-hidden': 'true', textContent: '⇅' })),
+    el('div', { className: 'authOutside' }, layer('outside'), el('p', { className: 'small muted', textContent: au.outside || '' })));
+}
+
 function render() {
   const box = el('div', {});
   if (failed) box.append(el('p', { className: 'warn', textContent: failed }));
@@ -84,12 +100,15 @@ function render() {
     const laid = layout(data);
     box.append(
       el('h3', { textContent: 'Trạng thái các agent' }), board(data.agents),
-      el('h3', { textContent: 'Sơ đồ luồng' }),
+      el('div', { className: 'pills', role: 'group', 'aria-label': 'Kiểu sơ đồ', style: 'margin:6px 0 10px' },
+        el('button', { type: 'button', className: 'pill' + (tab === 'flow' ? ' on' : ''), textContent: 'Quy trình', onclick: () => { tab = 'flow'; document.getElementById('page').replaceChildren(...render()); } }),
+        el('button', { type: 'button', className: 'pill' + (tab === 'auth' ? ' on' : ''), textContent: 'Quyền hạn', onclick: () => { tab = 'auth'; document.getElementById('page').replaceChildren(...render()); } })),
+      ...(tab === 'auth' ? [authority(data)] : [
       el('div', { className: 'panel', style: 'padding:10px;margin-bottom:14px' }, diagram(data),
         el('div', { className: 'flowLegend small muted', style: 'padding:6px 8px 0' },
           el('span', { className: 'dot you' }), 'Bạn  ', el('span', { className: 'dot gate' }), 'Cổng duyệt  ', el('span', { className: 'dot agent' }), 'Agent làm việc  ', el('span', { className: 'dot ql' }), 'Agent QL')),
       el('h3', { textContent: 'Mô tả từng bước' }),
-      el('div', { className: 'panel', style: 'padding:14px 18px;margin-bottom:14px' }, el('ol', { className: 'flow' }, ...laid.map(s => node(s, data.agents)))),
+      el('div', { className: 'panel', style: 'padding:14px 18px;margin-bottom:14px' }, el('ol', { className: 'flow' }, ...laid.map(s => node(s, data.agents))))]),
       el('h3', { textContent: 'Vai trò từng agent' }),
       el('div', { className: 'panel', style: 'padding:6px 18px' }, ...data.agents.map(a => el('p', { style: 'margin:10px 0' }, el('b', { textContent: a.name + ': ' }), a.role))));
   } catch (e) { box.append(el('p', { className: 'warn', textContent: 'agents.json sai: ' + e.message })); }

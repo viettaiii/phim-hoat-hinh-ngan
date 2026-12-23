@@ -387,3 +387,16 @@ button.btnchip:hover { background: var(--ok-bg); border-color: var(--ok-line); c
 .track .win.bad { background: var(--bad); }
 .track .now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
 .goalset { margin-left: auto; position: relative; }
+
+/* Sơ đồ quyền hạn */
+.authWrap { padding: 14px; margin-bottom: 14px; display: grid; gap: 4px; }
+.authRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.authCard { border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; background: var(--panel); display: grid; gap: 4px; justify-items: center; }
+.authIcon { font-size: 26px; line-height: 1.2; }
+.authCard p { margin: 0; }
+.authCard.ceo { background: var(--warn-bg); border-color: var(--wait-line); }
+.authCard.outside { border-style: dashed; background: var(--soft); }
+.authBadges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+.authLink { text-align: center; padding: 2px 0; }
+.authGate { border: 1px dashed var(--wait-line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+.authOutside p { text-align: center; margin: 8px 0 0; }
