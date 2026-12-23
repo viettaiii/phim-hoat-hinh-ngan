@@ -159,9 +159,9 @@ createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, 'index.html')));
     }
-    // the page's own files only: app.css, vendor/pico.min.css and js/**.mjs
-    if (req.method === 'GET' && /^\/(app\.css|vendor\/pico\.min\.css|js\/(pages\/)?[a-z-]+\.mjs)$/.test(url.pathname) && existsSync(join(HERE, url.pathname))) {
-      res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+    // the page's own files only: app.css, agents.json, vendor/pico.min.css and js/**.mjs
+    if (req.method === 'GET' && /^\/(app\.css|agents\.json|vendor\/pico\.min\.css|js\/(pages\/)?[a-z-]+\.mjs)$/.test(url.pathname) && existsSync(join(HERE, url.pathname))) {
+      res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css; charset=utf-8' : url.pathname.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(readFileSync(join(HERE, url.pathname)));
     }
     if (req.method === 'GET' && url.pathname === '/api/package') return packageOf(res, url.searchParams.get('stt'));
