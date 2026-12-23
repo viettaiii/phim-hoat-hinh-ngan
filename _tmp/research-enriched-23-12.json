@@ -1,0 +1,210 @@
+{
+ "request": "Đợt tìm đề tài thật đầu tiên bằng bộ thu thập dữ liệu (23/12/2026)",
+ "improvements": [
+  "Chưa có số đo TikTok/Facebook nên 'tương tác' và 'cảm xúc' chỉ là suy luận",
+  "Chưa mở được Reuters (host chặn); cần thêm cách đọc trang Apple chính thức",
+  "Wikipedia lẫn nhiều bài người thật và chính trị: cân nhắc thêm bộ lọc 'người thật còn sống'",
+  "VnExpress RSS chỉ cho tin, không cho độ hot: nên thêm nguồn đo lượt đọc nếu có",
+  "Nên thêm nguồn thông cáo chính thức (Bộ Công an, NHNN) để đọc văn bản gốc nhanh hơn"
+ ],
+ "topics": [
+  {
+   "name": "Website giả Cổng Dịch vụ công Quốc gia: chỉ một thứ ở cuối tên miền để phân biệt",
+   "summary": "Cục An ninh mạng cảnh báo trang giả mạo Cổng Dịch vụ công Quốc gia, cổng thật là dichvucong.gov.vn. Video dạy cách nhìn tên miền trước khi nhập gì.",
+   "pillar": "Lừa đảo, pháp luật",
+   "audience": "Người 25-44 tuổi ở TP.HCM, Hà Nội (số liệu Facebook của kênh)",
+   "audienceInsight": "Người đi làm hay phải làm thủ tục online (tra phạt nguội, thuế, giấy tờ) và gõ Google rồi bấm kết quả đầu.",
+   "reason": "Cảnh báo cơ quan chức năng + tiền bạc là hướng kênh thấy kéo chia sẻ (đánh giá reels 16/12). Chưa trùng video nào đã làm (khác video 64 chiếm SIM).",
+   "hook": "Bạn gõ 'dịch vụ công' lên Google. Trang đầu tiên hiện ra có thể là trang giả.",
+   "angle": "Hai ô tên miền cạnh nhau, một thật một giả; vật gánh trò là cái khóa. Chốt bằng một câu: đuôi gov.vn, và không nhập OTP hay quét QR lạ.",
+   "format": "Short dọc 60-90 giây",
+   "platforms": [
+    "Facebook",
+    "TikTok"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Cục An ninh mạng cảnh báo đến hàng triệu người dân (nguoiquansat.vn) - CHỈ thấy trong kết quả tìm kiếm, chưa mở bài",
+     "url": "https://nguoiquansat.vn/cuc-an-ninh-mang-canh-bao-den-hang-trieu-nguoi-dan-334862.html",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    },
+    {
+     "title": "Cảnh báo website giả mạo Cổng Dịch vụ công Quốc gia để lừa đảo (VTV, bản tháng 6/2026) - chưa mở bài",
+     "url": "https://vtv.vn/canh-bao-website-gia-mao-cong-dich-vu-cong-quoc-gia-de-lua-dao-100260619183353516.htm",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Cảnh báo kiểu 'bạn có thể dính' thường được chia sẻ cho người thân; suy luận từ đánh giá reels 16/12, không có số đo cho riêng chủ đề này."
+    },
+    "emotion": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Lo mất tiền, nhưng không có nạn nhân cụ thể nên cảm xúc vừa phải."
+    },
+    "fit": {
+     "score": 85,
+     "basis": "inference",
+     "reason": "Đúng trụ cột lừa đảo/pháp luật và đúng nhóm 25-44 hay làm thủ tục online."
+    },
+    "production": {
+     "score": 85,
+     "basis": "inference",
+     "reason": "Chỉ cần hai ô tên miền và một chiếc khóa, không cần mặt người thật."
+    }
+   }
+  },
+  {
+   "name": "Từ 3/2027 chuyển trên 400 triệu có thể phải chờ 24 giờ nếu bạn chưa cài hạn mức",
+   "summary": "Tại họp báo 23/12/2026, đại diện Vụ Thanh toán NHNN nói giao dịch trên 400 triệu đồng chưa đăng ký hạn mức sẽ chậm tối thiểu 24 giờ, bắt đầu từ tháng 3/2027. Số liệu SIMO: hơn 8,9 triệu lượt cảnh báo, khoảng 3,6 triệu khách dừng hoặc hủy giao dịch, hơn 11,9 nghìn tỷ đồng.",
+   "pillar": "Đời thường",
+   "audience": "Người 25-44 tuổi ở TP.HCM, Hà Nội (số liệu Facebook của kênh)",
+   "audienceInsight": "Người sắp mua nhà, xe, chuyển tiền lớn; lo tiền bị giữ đúng lúc cần gấp, và lo bị lừa.",
+   "reason": "Tiền bạc + cơ quan chức năng là hướng kéo chia sẻ nhất của kênh; có đúng một mốc thời gian (3/2027) cho người xem chuẩn bị.",
+   "hook": "Bạn chuyển 500 triệu đặt cọc nhà, mà tiền chưa tới ngay. Có thể từ tháng 3/2027 là chuyện bình thường.",
+   "angle": "Vật gánh trò là cái đồng hồ cát 24 giờ chặn giữa hai tài khoản; kể vì sao chặn (cho kịp thời gian dừng lệnh khi bị lừa) và cách đăng ký hạn mức để chủ động.",
+   "format": "Short dọc 90 giây hoặc video ngang nếu có văn bản gốc",
+   "platforms": [
+    "Facebook",
+    "TikTok",
+    "YouTube"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Đảm bảo định danh đầy đủ khi giao dịch trên môi trường điện tử (VTV, 23/12/2026) - đã mở bài; bài không nêu số văn bản",
+     "url": "https://vtv.vn/nguoi-nhieu-tai-khoan-ngan-hang-co-the-phai-doi-chieu-thong-tin-xac-minh-dong-tien-100261223161841935.htm",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 80,
+     "basis": "inference",
+     "reason": "Tiền + cơ quan chức năng là hai yếu tố kênh ghi nhận kéo chia sẻ (đánh giá 16/12); chưa có số đo riêng."
+    },
+    "emotion": {
+     "score": 65,
+     "basis": "inference",
+     "reason": "Lo bị giữ tiền và lo bị lừa cùng lúc."
+    },
+    "fit": {
+     "score": 75,
+     "basis": "inference",
+     "reason": "Gần trụ cột Đời thường và pháp luật; người dùng trực tiếp là nhóm 25-44."
+    },
+    "production": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Dựng được bằng hình khối, nhưng phải nói đúng 'dự kiến', 'theo họp báo', nên cần kịch bản cẩn thận."
+    }
+   }
+  },
+  {
+   "name": "Cảnh báo 'cập nhật iPhone khẩn cấp' hiện trên Facebook: thật hay giả, kiểm ở đâu",
+   "summary": "VnExpress 23/12/2026: nhiều người dùng ở Việt Nam thấy thông báo yêu cầu cập nhật iPhone khi mở Facebook/Instagram. Theo bài, Apple phát hành iOS 27.3.1 ngày 21/12 vá ba lỗ hổng, áp dụng từ iPhone 11 trở lên; cách kiểm là vào Cài đặt > Cài đặt chung > Cập nhật phần mềm.",
+   "pillar": "Khoa học, thiên văn",
+   "audience": "Người 25-44 tuổi ở TP.HCM, Hà Nội (số liệu Facebook của kênh)",
+   "audienceInsight": "Người dùng iPhone thấy thông báo lạ nên phân vân bấm hay không, vì chính họ cũng đang được dặn đừng bấm link lạ.",
+   "reason": "Tin nóng 23/12 có số liệu cụ thể, người xem làm được ngay trong 30 giây. Có tín hiệu Google Trends 'ios 26' (~200+ lượt tìm, thấp).",
+   "hook": "Bạn đang lướt Facebook thì bật lên: 'Cập nhật iPhone ngay'. Bấm vào đâu mới an toàn?",
+   "angle": "Phân biệt thông báo trong ứng dụng với việc tự vào phần Cập nhật phần mềm của máy. Đoạn 'đừng bấm đường dẫn lạ' là lời khuyên chung, bài VnExpress không nêu.",
+   "format": "Short dọc 60-90 giây",
+   "platforms": [
+    "Facebook",
+    "TikTok"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [
+    "C13",
+    "C34"
+   ],
+   "sources": [
+    {
+     "title": "Nhiều người dùng Facebook nhận cảnh báo cập nhật iPhone khẩn cấp (VnExpress, 23/12/2026) - đã mở bài, bài trích lại The Nightly và Hacker News",
+     "url": "https://vnexpress.net/nhieu-nguoi-dung-facebook-nhan-canh-bao-cap-nhat-iphone-khan-cap-5159306.html",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Tin có tính 'làm ngay', nhưng chỉ người dùng iPhone; không có số đo."
+    },
+    "emotion": {
+     "score": 55,
+     "basis": "inference",
+     "reason": "Lo bị hack, nhẹ hơn chuyện mất tiền."
+    },
+    "fit": {
+     "score": 55,
+     "basis": "inference",
+     "reason": "Là tin công nghệ, lệch khỏi mảng chuyện lạ/tâm lý của kênh, gần cảnh báo an toàn."
+    },
+    "production": {
+     "score": 75,
+     "basis": "inference",
+     "reason": "Màn hình điện thoại hình khối và nút Cập nhật là đủ."
+    }
+   }
+  },
+  {
+   "name": "Bóng cười (khí N2O): vì sao hít vào bật cười, và vì sao bị cấm kinh doanh từ 2027",
+   "summary": "Theo các báo, Luật sửa đổi Luật Đầu tư cấm kinh doanh khí N2O để hít, áp dụng từ 1/1/2027; nghị định hướng dẫn còn là dự thảo. Chưa mở bài nào, chưa đọc văn bản luật.",
+   "pillar": "Khoa học, thiên văn",
+   "audience": "Người 25-44 tuổi ở TP.HCM, Hà Nội (số liệu Facebook của kênh)",
+   "audienceInsight": "Phụ huynh và người trẻ nghe 'bóng cười' mà chưa rõ nó là gì, hại ra sao.",
+   "reason": "Có mốc ngày cụ thể (1/1/2027) và hợp mảng pháp luật + sức khỏe. Nhưng nội dung sức khỏe cần nguồn y tế chính thống chưa có.",
+   "hook": "Một quả bóng bay giá vài chục nghìn, và từ 2027 bán nó để hít là phạm luật.",
+   "angle": "Giải thích khí N2O vừa dùng trong y tế vừa bị lạm dụng, rồi vì sao luật chọn cấm kinh doanh chứ không cấm cả khí.",
+   "format": "Short dọc 90 giây",
+   "platforms": [
+    "Facebook",
+    "TikTok"
+   ],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Cấm kinh doanh 'khí cười' ngoài mục đích y tế (VTV) - CHỈ thấy trong kết quả tìm kiếm, chưa mở bài",
+     "url": "https://vtv.vn/cam-kinh-doanh-khi-cuoi-ngoai-muc-dich-y-te-cat-giam-62-nganh-nghe-kinh-doanh-co-dieu-kien-100260910115050864.htm",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    },
+    {
+     "title": "Đề xuất bổ sung nhiều mức xử phạt vi phạm kinh doanh bóng cười (Dân trí, 07/12/2026) - chưa mở bài",
+     "url": "https://dantri.com.vn/thoi-su/de-xuat-bo-sung-nhieu-muc-xu-phat-vi-pham-kinh-doanh-bong-cuoi-20261207153852163.htm",
+     "collectedAt": "2026-12-23T14:30:00.000Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 55,
+     "basis": "inference",
+     "reason": "Chủ đề lạ nhưng dễ bị coi là nhạy cảm; không có số đo."
+    },
+    "emotion": {
+     "score": 50,
+     "basis": "inference",
+     "reason": "Tò mò vừa phải, ít cảm xúc mạnh."
+    },
+    "fit": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Nằm giữa pháp luật và khoa học, hợp nhưng cần nguồn y tế."
+    },
+    "production": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Hình bóng bay và chai khí đơn giản; phần sức khỏe phải viết cẩn thận."
+    }
+   }
+  }
+ ]
+}

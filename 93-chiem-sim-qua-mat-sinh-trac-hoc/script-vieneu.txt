@@ -1,0 +1,37 @@
+Bạn đã bật quét khuôn mặt cho ứng dụng ngân hàng.
+Bạn nghĩ vậy là đủ an toàn.
+Nhưng kẻ gian không cần phá khóa khuôn mặt của bạn.
+Chúng chỉ cần đi đường vòng.
+Ngày tám tháng mười hai năm hai nghìn không trăm hai mươi sáu, Cục An ninh mạng và phòng chống tội phạm công nghệ cao của Bộ Công an đưa ra một cảnh báo.
+Khi xác thực sinh trắc học được siết chặt cho giao dịch ngân hàng, tội phạm mạng cũng đổi cách tấn công.
+Chúng không đánh thẳng vào lớp bảo vệ đó.
+Chúng đi từ chiếc điện thoại của bạn.
+Bước một thường bắt đầu bằng một đường link lạ.
+Hoặc một tệp cài đặt, giả làm ứng dụng ngân hàng, hay của cơ quan nhà nước.
+Bạn bấm vào, cài đặt, rồi thấy mọi thứ vẫn bình thường.
+Nhưng lúc này điện thoại có thể đã bị cài mã độc.
+Theo cảnh báo, mã độc có thể theo dõi thao tác trên màn hình.
+Nó có thể đọc trộm tin nhắn mã xác nhận.
+Và đánh cắp thông tin đăng nhập của bạn.
+Bước hai là chiếm quyền điều khiển SIM.
+Rồi chúng kết hợp với ảnh chân dung, hoặc video khuôn mặt thu thập từ mạng xã hội và các cuộc gọi lừa đảo.
+Nắm cả SIM lẫn dữ liệu khuôn mặt, chúng tìm cách qua mặt bước kiểm tra sinh trắc học để rút tiền.
+Cảnh báo còn nhấn mạnh một chi tiết nhỏ: quyền Trợ năng.
+Chỉ cần vài thao tác bấm link lạ và cấp quyền Trợ năng cho một ứng dụng không rõ nguồn gốc.
+Thiết bị của bạn có thể bị điều khiển từ xa hoàn toàn.
+Vì sao lại là lúc này?
+Các cơ quan chức năng nhận định tháng mười hai, gần Tết Dương lịch và Tết Nguyên đán, là lúc tội phạm công nghệ cao hoạt động ráo riết nhất.
+Người dân dễ mất cảnh giác trước những thông báo giả về quyết toán thuế, bảo hiểm xã hội, nhận quà cuối năm hay giao hàng giá trị lớn.
+Vậy bạn nên làm gì?
+Bộ Công an khuyến cáo: không cài ứng dụng ngoài kho ứng dụng chính thức.
+Không bấm đường link lạ gửi qua tin nhắn hay mạng xã hội.
+Không cấp quyền Trợ năng cho phần mềm không rõ nguồn gốc.
+Giữ bí mật mã PIN của SIM và mã xác nhận.
+Không quay video khuôn mặt theo yêu cầu của người tự xưng là công an, thuế hay nhân viên ngân hàng.
+Và nếu điện thoại bỗng đơ màn hình, mất sóng SIM bất thường, hay có giao dịch lạ?
+Hãy ngắt kết nối mạng ngay.
+Gọi tổng đài ngân hàng để khóa tài khoản.
+Rồi trình báo công an gần nhất.
+Một lưu ý. Bài này dựa trên cảnh báo của cơ quan chức năng, không phải hướng dẫn kỹ thuật chi tiết cho từng loại điện thoại.
+Điều khiến bạn an toàn không chỉ là khuôn mặt của bạn.
+Mà là những quyền bạn đã cho chiếc điện thoại, trước khi ai đó dùng đến khuôn mặt.

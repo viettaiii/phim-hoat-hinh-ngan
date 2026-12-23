@@ -3,33 +3,33 @@
   "agents": [
     {
       "id": "ban",
-      "name": "Bạn",
+      "name": "Bạn (CEO)",
       "type": "you",
-      "role": "Ra lệnh, chọn đề tài, duyệt ở ba cổng."
+      "role": "CEO, có mọi quyền: ra lệnh, chọn đề tài, duyệt ở ba cổng, quyết mọi thay đổi về luồng, quy tắc và công cụ."
     },
     {
       "id": "research",
-      "name": "Agent research đề tài",
+      "name": "Topic Research Agent",
       "type": "agent",
       "role": "Chỉ tìm, kiểm nguồn và đề xuất đề tài. Không viết, không dựng."
     },
     {
       "id": "ql",
-      "name": "Agent QL",
+      "name": "Manager Agent",
       "type": "ql",
-      "role": "Quản lý: chuyển lệnh khi bạn bảo và báo trạng thái các agent. Không ghi file CSV theo dõi."
+      "role": "Điều phối và báo cáo. Tự làm: báo trạng thái, nhắc hạn, phát hiện trùng. Làm rồi báo CEO: chuyển lệnh đúng nội dung CEO đã duyệt. Phải hỏi CEO: mọi quyết định, mọi việc không quay lại được. Không ghi CSV."
     },
     {
       "id": "video",
-      "name": "Agent tạo video",
+      "name": "Video Production Agent",
       "type": "agent",
-      "role": "Viết kịch bản và gói bài đăng song song; tạo giọng và dựng MP4 lần lượt. Giữ số video và là agent duy nhất ghi 3 file CSV theo dõi."
+      "role": "Viết kịch bản và gói bài đăng song song; tạo giọng và dựng MP4 lần lượt. Giữ số video và là agent duy nhất ghi 3 file CSV theo dõi. Gói bài đăng bản cuối phải kiểm lại khớp kịch bản đã duyệt."
     },
     {
       "id": "tool",
-      "name": "Agent Research cải thiện tool",
+      "name": "Tooling Agent",
       "type": "outside",
-      "role": "Đứng ngoài luồng: chỉ nâng cấp công cụ cho các agent kia."
+      "role": "Đứng ngoài luồng: chỉ nâng cấp công cụ cho các agent kia. Không sửa công cụ đang dùng giữa phiên sản xuất; thay đổi lớn phải được CEO duyệt trước khi triển khai."
     }
   ],
   "steps": [
@@ -41,7 +41,7 @@
         "Ra lệnh",
         "\"tìm đề tài\""
       ],
-      "text": "Nhắn ở phiên Agent QL hoặc thẳng ở phiên Agent research đề tài."
+      "text": "Nhắn ở phiên Manager Agent hoặc thẳng ở phiên Topic Research Agent."
     },
     {
       "id": "tim",
@@ -126,7 +126,7 @@
         "Ghi bảng",
         "theo dõi"
       ],
-      "text": "Agent tạo video ghi NGHIEN-CUU-Y-TUONG.csv, QUAN-LY.csv và BAI-DANG-FB.csv. Việc đăng bài hiện ở trang \"Việc cần làm\"."
+      "text": "Video Production Agent ghi NGHIEN-CUU-Y-TUONG.csv, QUAN-LY.csv và BAI-DANG-FB.csv. Việc đăng bài hiện ở trang \"Việc cần làm\"."
     }
   ]
 }
