@@ -265,3 +265,20 @@ td > a { display: inline-block; padding: 6px 0; }
 .flowStep.ql, .dot.ql { border-left-color: var(--brand); }
 .flowLegend { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); border-left-width: 4px; }
+
+/* Sơ đồ luồng agent */
+.flowScroll { overflow-x: auto; }
+.flowSvg { width: 100%; min-width: 760px; height: auto; display: block; }
+.flowSvg .lane { fill: var(--panel); stroke: var(--line); }
+.flowSvg .lane.alt { fill: var(--hover); }
+.flowSvg .lane.off { fill: none; stroke-dasharray: 4 4; }
+.flowSvg .laneName { font-size: 11px; font-weight: 600; fill: var(--muted); }
+.flowSvg .arrow { fill: none; stroke: var(--border-strong); stroke-width: 1.6; }
+.flowSvg .arrowHead { fill: var(--border-strong); }
+.flowSvg .node rect { fill: var(--panel); stroke-width: 1.6; stroke: var(--border-strong); }
+.flowSvg .node.gate rect { fill: var(--warn-bg); stroke: var(--wait-line); }
+.flowSvg .node.agent rect { fill: var(--ok-bg); stroke: var(--ok-line); }
+.flowSvg .node.ql rect { fill: var(--soft); stroke: var(--brand); }
+.flowSvg .nodeText { font-size: 10.5px; fill: var(--ink); text-anchor: middle; }
+.flowSvg .gateNo { font-size: 10px; font-weight: 700; fill: var(--warn); }
+.flowSvg .offNote { font-size: 12px; fill: var(--muted); font-style: italic; dominant-baseline: middle; }
