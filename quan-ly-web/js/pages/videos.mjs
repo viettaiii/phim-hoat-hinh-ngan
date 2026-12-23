@@ -1,24 +1,20 @@
-import { state, addPage, remember, el, today, mark, marked, taken, posted, handled, planned, stage, kindOf, namesOf, isWide, built } from '../core.mjs';
-import { NAMES, KINDS, WIDE_KIND, TOPICS } from '../config.mjs';
+import { state, addPage, remember, el, today, mark, marked, namesOf, isWide } from '../core.mjs';
+import { NAMES, TOPICS } from '../config.mjs';
 import { row } from '../rows.mjs';
 import { detail } from '../detail.mjs';
 import { calendarView, calendarRedraw } from './calendar.mjs';
+import { stageOf, STAGES } from '../logic.mjs';
+import { loadIdeas } from '../ideas.mjs';
 
-// Three filter groups: shape (9:16 / 16:9), stage, platform. Each button shows how many videos it would give with the other groups applied.
-const ORIENT = [['', 'Tất cả', () => true], ['v', 'Dọc 9:16', v => !isWide(v)], ['h', 'Ngang 16:9', isWide]];
-const STAGE = [
-  ['todo', 'Chưa đăng đủ', v => !handled(v)],
-  ['', 'Tất cả', () => true],
-  ['voice', 'Chờ giọng đọc', v => stage(v) === 'Chờ giọng đọc'],
-  ['build', 'Chờ dựng', v => stage(v) === 'Chờ dựng'],
-  ['ready', 'Sẵn sàng đăng', v => built(v) && !handled(v)],
-  ['posted', 'Đã đăng', posted],
-];
+// One stage bar (counts follow the search and the filters, so every number adds up) + a "Bộ lọc" box for shape, topic and platform.
+const STAGE_BAR = [['', 'Tất cả'], ...STAGES];
+const ORIENT = [['', 'Dọc và ngang', () => true], ['v', 'Dọc 9:16', v => !isWide(v)], ['h', 'Ngang 16:9', isWide]];
 const PLATFORM = [['', 'Chưa đăng ở: mọi nền tảng', () => true], ...NAMES.map(n => [n, 'Chưa đăng ' + n, v => namesOf(v).includes(n) && !marked(v, n)])];
 const pick = (list, id) => (list.find(x => x[0] === id) || list[0])[2];
-const rest = (v, skip) => (skip === 'o' || pick(ORIENT, state.orient)(v)) && (skip === 's' || pick(STAGE, state.status)(v)) && (skip === 'p' || pick(PLATFORM, state.nop)(v));
-const matches = v => rest(v) && (!state.topic || v['Chủ đề'] === state.topic)
+if (!STAGE_BAR.some(s => s[0] === state.status)) state.status = '';   // an old saved filter ("Chưa đăng đủ", "Chờ giọng đọc") no longer exists
+const rest = v => pick(ORIENT, state.orient)(v) && pick(PLATFORM, state.nop)(v) && (!state.topic || v['Chủ đề'] === state.topic)
   && `${v.STT} ${v.Video} ${v['Tiêu đề']} ${v.Hashtag}`.toLowerCase().includes(state.search.trim().toLowerCase());
+const activeFilters = () => [state.orient, state.topic, state.nop].filter(Boolean).length;
 
 let drawList = () => {};
 function views() {
@@ -29,11 +25,14 @@ function views() {
 }
 function render() {
   if (state.view === 'calendar') return [views(), ...calendarView()];
-  const groups = el('div', { className: 'fgroups' }), list = el('div', { className: 'panel' }), side = el('div');
-  const topicBox = el('select', { 'aria-label': 'Lọc theo chủ đề', onchange: () => { state.topic = topicBox.value; drawList(); } }, el('option', { value: '', textContent: 'Mọi chủ đề' }), ...Object.keys(TOPICS).map(t => el('option', { value: t, textContent: t })));
-  topicBox.value = state.topic;
-  const platBox = el('select', { className: 'wide', 'aria-label': 'Lọc theo nền tảng chưa đăng', onchange: () => { state.nop = platBox.value; drawList(); } }, ...PLATFORM.map(([id, text]) => el('option', { value: id, textContent: text })));
-  platBox.value = state.nop;
+  const bar = el('div', { className: 'stagebar' }), list = el('div', { className: 'panel' }), side = el('div');
+  const select = (label, options, key) => { const s = el('select', { 'aria-label': label, onchange: () => { state[key] = s.value; drawList(); } }, ...options.map(([id, text]) => el('option', { value: id, textContent: text }))); s.value = state[key]; return s; };
+  const filterBadge = el('span', { className: 'badge' });
+  const filters = el('details', { className: 'filterbox' }, el('summary', { className: 'btn' }, 'Bộ lọc ', filterBadge),
+    el('div', { className: 'filterpop panel pad' }, el('label', { className: 'small muted' }, 'Định dạng', select('Lọc theo định dạng', ORIENT, 'orient')),
+      el('label', { className: 'small muted' }, 'Chủ đề', select('Lọc theo chủ đề', [['', 'Mọi chủ đề'], ...Object.keys(TOPICS).map(t => [t, t])], 'topic')),
+      el('label', { className: 'small muted' }, 'Nền tảng', select('Lọc theo nền tảng chưa đăng', PLATFORM, 'nop')),
+      el('button', { type: 'button', textContent: 'Bỏ hết bộ lọc', onclick: () => { state.orient = ''; state.topic = ''; state.nop = ''; filters.querySelectorAll('select').forEach(s => { s.value = ''; }); drawList(); } })));
   const search = el('input', { type: 'search', placeholder: 'Tìm theo tên, tiêu đề, hashtag', value: state.search, oninput: () => { state.search = search.value; drawList(); } });
   let shownId = null;
   const chip = (v, name) => {
@@ -45,23 +44,24 @@ function render() {
     drawList();
   };
   drawList = () => {
-    const shown = state.videos.filter(matches).sort((a, b) => Number(b.STT) - Number(a.STT));
+    const base = state.videos.filter(rest), shown = base.filter(v => !state.status || stageOf(v) === state.status).sort((a, b) => Number(b.STT) - Number(a.STT));
     // keep the open video even if an edit moves it out of the filter, so typing is not lost
     const current = state.videos.find(v => v.STT === state.selected) || shown[0];
     state.selected = current?.STT || '';
-    const group = (label, items, key, skip) => el('div', { className: 'fgroup' }, el('span', { className: 'flabel', textContent: label }),
-      ...items.map(([id, text, test]) => el('button', { type: 'button', className: 'pill' + (state[key] === id ? ' on' : ''), onclick: () => { state[key] = id; drawList(); } },
-        text, el('small', { textContent: String(state.videos.filter(v => rest(v, skip) && test(v)).length) }))));
-    groups.replaceChildren(group('Định dạng', ORIENT, 'orient', 'o'), group('Giai đoạn', STAGE, 'status', 's'));
+    bar.replaceChildren(...STAGE_BAR.map(([id, text]) => el('button', { type: 'button', className: 'pill' + (state.status === id ? ' on' : ''), onclick: () => { state.status = id; drawList(); } },
+      text, el('small', { textContent: String(id ? base.filter(v => stageOf(v) === id).length : base.length) }))),
+      el('span', { className: 'small muted stagecount', textContent: `Hiện ${shown.length} / ${state.videos.length} video` }));
+    const n = activeFilters(); filterBadge.textContent = n ? String(n) : ''; filterBadge.hidden = !n;
     list.replaceChildren(...(shown.length ? shown.map(v => row(v, { selected: v.STT === state.selected, onchip: chip, onclick: () => {
       state.selected = v.STT; state.tab = ''; drawList();
       history.replaceState(null, '', '#/videos/' + v.STT);   // so a reload keeps this video, not an older link
       if (innerWidth <= 1050) side.scrollIntoView({ behavior: 'smooth' });
     } })) : [el('div', { className: 'empty', textContent: 'Không có video nào khớp bộ lọc.' })]));
     remember();
+    list.querySelector('.row.on')?.scrollIntoView({ block: 'nearest' });
     if ((current?.STT || '') !== shownId) { shownId = current?.STT || ''; side.replaceChildren(...(current ? [detail(current)] : [])); }
   };
-  drawList();
-  return [views(), groups, el('div', { className: 'toolbar2' }, search, topicBox, platBox), el('div', { className: 'split' }, list, side)];
+  drawList(); loadIdeas().then(drawList);
+  return [views(), bar, el('div', { className: 'toolbar3' }, search, filters), el('div', { className: 'split' }, list, side)];
 }
 addPage({ id: 'videos', title: 'Video', render, saved: () => state.view === 'calendar' ? calendarRedraw() : drawList() });

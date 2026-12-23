@@ -39,7 +39,8 @@ export const posted = v => namesOf(v).some(p => live(v, p));          // at leas
 export const taken = v => namesOf(v).some(p => marked(v, p));         // out or scheduled
 export const handled = v => namesOf(v).every(p => marked(v, p));      // nothing left to post
 export const built = v => !!v._video || taken(v);
-export const stage = v => v._video ? 'Đã có video' : taken(v) ? 'Đã dọn file video' : v._voice || v._silent ? 'Chờ dựng' : 'Chờ giọng đọc';
+// A script with no voice yet is waiting for approval; "Chờ giọng" (approved, voice not made) has no marker on disk, so it is not guessed here.
+export const stage = v => v._video ? 'Đã có video' : taken(v) ? 'Đã dọn file video' : v._voice || v._silent ? 'Chờ dựng' : v._script ? 'Kịch bản chờ duyệt' : 'Chưa có kịch bản';
 export const shortDate = d => d.split('/').slice(0, 2).map(Number).join('/');
 export function dayFromNow(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toLocaleDateString('en-GB'); }
 // Mark a platform posted (or scheduled) on a date; an empty date removes the mark.

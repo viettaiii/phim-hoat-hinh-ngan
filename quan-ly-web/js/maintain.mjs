@@ -4,6 +4,8 @@ import { state, el, save, live, daysSince, num, namesOf, toast } from './core.mj
 import { METRICS, METRIC_DAYS, KINDS, TOPICS, KIND_OF_TOPIC } from './config.mjs';
 
 const section = (title, hint, ...kids) => el('div', { className: 'maint' }, el('h3', { textContent: title }, el('span', { className: 'small muted', textContent: ' ' + hint })), ...kids);
+// Folded by default: long lists should not push the main work off the screen.
+const fold = (title, hint, ...kids) => el('details', { className: 'maint foldbox' }, el('summary', {}, el('b', { textContent: title }), el('span', { className: 'small muted', textContent: ' ' + hint })), ...kids);
 const gb = bytes => bytes >= 1 << 30 ? (bytes / (1 << 30)).toFixed(1) + ' GB' : Math.max(1, Math.round(bytes / (1 << 20))) + ' MB';
 
 // ---------- 1. numbers to enter (2 to 14 days after posting) ----------
@@ -39,7 +41,7 @@ export function numbersBox() {
       /^https?:\/\//.test(link) ? el('a', { className: 'btn', textContent: 'Mở bài', href: link, target: '_blank', rel: 'noreferrer' }) : null,
       el('div', { className: 'numin' }, ...inputs, el('button', { type: 'button', className: 'primary', textContent: 'Lưu', onclick: commit })));
   };
-  return section(`Cần nhập số liệu (${due.length})`, `đăng ${METRIC_DAYS[0]}-${METRIC_DAYS[1]} ngày trước, chưa có số Xem. Dán "xem thích bình luận chia sẻ" cách nhau bằng khoảng trắng vào ô đầu.`,
+  return fold(`Cần nhập số liệu (${due.length} mục)`, `đăng ${METRIC_DAYS[0]}-${METRIC_DAYS[1]} ngày trước, chưa có số Xem. Dán "xem thích bình luận chia sẻ" cách nhau bằng khoảng trắng vào ô đầu.`,
     el('div', { className: 'panel' }, ...due.slice(0, 8).map(row), due.length > 8 ? el('div', { className: 'small muted', style: 'padding:8px 12px', textContent: `Còn ${due.length - 8} mục nữa, nhập xong sẽ hiện tiếp.` }) : null),
     old.length ? el('p', { className: 'small muted', textContent: `${old.length} mục đăng quá ${METRIC_DAYS[1]} ngày chưa có số liệu, không nhắc (nhập ở tab Số liệu của từng video nếu muốn).` }) : null);
 }
@@ -54,7 +56,7 @@ export function missingBox() {
   const row = v => el('div', { className: 'qline numrow' }, el('div', { className: 'qmain' },
     el('span', {}, el('span', { className: 'title', textContent: `${v.STT}. ${v.Video}` }), v.Thumbnail ? null : el('span', { className: 'hint small warn', textContent: 'thiếu thumbnail' }))),
     el('div', { className: 'numin' }, pick(KINDS, v['Dạng video'], x => save(v, { 'Dạng video': x })), pick(Object.keys(TOPICS), v['Chủ đề'], x => save(v, { 'Chủ đề': x }))));
-  return section(`Dữ liệu còn thiếu (${gaps.length})`, 'Dạng video và Chủ đề dùng để so sánh số liệu; thiếu thumbnail thì làm lại ảnh bìa.',
+  return fold(`Dữ liệu còn thiếu (${gaps.length} video)`, 'Dạng video và Chủ đề dùng để so sánh số liệu; thiếu thumbnail thì làm lại ảnh bìa.',
     fillable.length ? el('div', { className: 'actions', style: 'margin-bottom:8px' }, el('button', { type: 'button', className: 'primary',
       title: 'Lịch sử → Lịch sử / dân gian; Tâm lý, Khoa học, Lừa đảo, Tết → Kiến thức; Đời thường → Đời thường',
       textContent: `Điền Dạng video theo chủ đề (${fillable.length})`,

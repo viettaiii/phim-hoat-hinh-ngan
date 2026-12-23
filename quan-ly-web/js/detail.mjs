@@ -1,5 +1,7 @@
 // The panel for one video: content, posting, numbers, files.
-import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow, namesOf, platformsOf } from './core.mjs';
+import { state, remember, clock, el, media, today, toast, copy, save, mark, marked, planned, live, taken, built, stage, kindOf, num, dayFromNow, namesOf, platformsOf, posted, handled } from './core.mjs';
+import { progressOf, sourceState, SOURCE_TEXT } from './logic.mjs';
+import { ideaOf } from './ideas.mjs';
 import { METRICS, KINDS, WIDE_KIND, TOPICS } from './config.mjs';
 import { wideTools } from './wide.mjs';
 
@@ -114,14 +116,17 @@ function files(video) {
     taken(video) ? null : drop];
 }
 
-const TABS = [['posting', 'Đăng bài', posting], ['wide', 'Video ngang', wideTools, v => kindOf(v) === WIDE_KIND], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers], ['files', 'File', files]];
+// First tab is the script; "Số liệu" only appears once something is actually out.
+const TABS = [['script', 'Kịch bản', files], ['posting', 'Đăng bài', posting], ['wide', 'Video ngang', wideTools, v => kindOf(v) === WIDE_KIND], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers, posted]];
+const progressBar = video => el('ol', { className: 'progress', 'aria-label': 'Tiến trình của video' }, ...progressOf(video).map(s => el('li', { className: 'p-' + s.state }, el('span', { className: 'pdot', textContent: s.state === 'done' ? '✓' : '' }), s.label)));
 export function detail(video) {
   const box = el('section', { className: 'panel detail' }), editing = new Set();
   let playing = false, wide = false;
   // posted everywhere: numbers are next; not built yet: the script and the voice upload matter
-  const first = !built(video) ? 'files' : namesOf(video).every(p => live(video, p)) ? 'numbers' : 'posting';
+  const first = !built(video) ? 'script' : namesOf(video).every(p => live(video, p)) ? 'numbers' : 'posting';
+  const usable = id => TABS.some(t => t[0] === id && (!t[3] || t[3](video)));
   const draw = () => {
-    const current = state.tab || first;
+    const current = usable(state.tab) ? state.tab : first;   // an old saved tab (File) or one this video does not have falls back
     const thumb = video.Thumbnail ? media(video.Thumbnail) : '';
     const preview = el(video._video ? 'button' : 'span', { className: 'preview' + (kindOf(video) === WIDE_KIND ? ' wide' : ''), title: video._video ? 'Xem video' : '' },
       thumb ? el('img', { src: thumb, alt: '', onerror: e => e.target.remove() }) : null, video._video ? el('span', { className: 'play', textContent: playing ? '✕' : '▶' }) : null);
@@ -130,10 +135,12 @@ export function detail(video) {
     box.replaceChildren(...[
       el('div', { className: 'head' }, preview, el('div', {}, el('h2', { textContent: `${video.STT}. ${video.Video}` }),
         el('div', { className: 'small muted', textContent: [kindOf(video), video._giay ? 'dọc ' + clock(video._giay) : '', video._giayNgang ? 'ngang ' + clock(video._giayNgang) : '', !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
+      progressBar(video),
+      (s => s === 'needs' && !handled(video) ? el('div', { className: 'alertbar' }, el('b', { textContent: 'Chưa nên đăng: ' }), 'nguồn của đề tài này còn ở trạng thái "chưa đọc" trong kho ý tưởng. Đọc nguồn gốc rồi mới đăng.') : null)(sourceState(ideaOf(video.STT))),
       playing && video._videoNgang ? el('div', { className: 'choose' }, button('Bản dọc', () => { wide = false; draw(); }), button('Bản ngang', () => { wide = true; draw(); })) : null,
       playing ? el('video', { className: (wide && video._videoNgang) || kindOf(video) === WIDE_KIND ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
       el('div', { className: 'tabs' }, ...TABS.filter(t => !t[3] || t[3](video)).map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; remember(); draw(); } }))),
-      ...(TABS.find(t => t[0] === current && (!t[3] || t[3](video))) || TABS[0])[2](video, draw, editing)].filter(Boolean));
+      ...TABS.find(t => t[0] === current)[2](video, draw, editing)].filter(Boolean));
   };
   draw();
   return box;
