@@ -61,6 +61,8 @@ test('stageOf: worked out from files; script only is NOT "Chờ giọng"', () =>
 test('sourceState: only what the sheet says; no data gives no label', () => {
   assert.equal(sourceState({ 'Kiểm nguồn': 'Đã đọc' }), 'checked');
   assert.equal(sourceState({ 'Kiểm nguồn': 'Chưa đọc' }), 'needs');
+  assert.equal(sourceState({ 'Kiểm nguồn': 'Đã đọc đủ' }), 'checked');
+  assert.equal(sourceState({ 'Kiểm nguồn': 'Cần kiểm' }), 'needs');
   assert.equal(sourceState({ 'Kiểm nguồn': '' }), ''); assert.equal(sourceState(undefined), '');
 });
 

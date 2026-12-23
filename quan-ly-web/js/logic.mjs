@@ -82,7 +82,8 @@ export function ideaByVideo(ideas) {
 // 'checked' | 'needs' | '' (no data, so no label)
 export function sourceState(idea) {
   const t = (idea?.['Kiểm nguồn'] || '').trim();
-  return t === 'Đã đọc' ? 'checked' : t === 'Chưa đọc' ? 'needs' : '';
+  // The sheet has four real values: Đã đọc, Đã đọc đủ (checked) and Chưa đọc, Cần kiểm (still to check).
+  return t === 'Đã đọc' || t === 'Đã đọc đủ' ? 'checked' : t === 'Chưa đọc' || t === 'Cần kiểm' ? 'needs' : '';
 }
 export const SOURCE_TEXT = { checked: 'Nguồn: đã đọc', needs: 'Nguồn: cần kiểm' };
 // Posting window of an idea: { from, to, hard } as yyyy-mm-dd. "Hạn cứng" is optional and never guessed.

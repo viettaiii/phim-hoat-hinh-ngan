@@ -136,7 +136,7 @@ export function detail(video) {
       el('div', { className: 'head' }, preview, el('div', {}, el('h2', { textContent: `${video.STT}. ${video.Video}` }),
         el('div', { className: 'small muted', textContent: [kindOf(video), video._giay ? 'dọc ' + clock(video._giay) : '', video._giayNgang ? 'ngang ' + clock(video._giayNgang) : '', !built(video) ? stage(video) : missing.length ? 'còn thiếu ' + missing.join(', ') : 'đã đủ nền tảng'].filter(Boolean).join(' · ') }))),
       progressBar(video),
-      (s => s === 'needs' && !handled(video) ? el('div', { className: 'alertbar' }, el('b', { textContent: 'Chưa nên đăng: ' }), 'nguồn của đề tài này còn ở trạng thái "chưa đọc" trong kho ý tưởng. Đọc nguồn gốc rồi mới đăng.') : null)(sourceState(ideaOf(video.STT))),
+      (s => s === 'needs' && !handled(video) ? el('div', { className: 'alertbar' }, el('b', { textContent: 'Chưa nên đăng: ' }), 'nguồn của đề tài này còn ở trạng thái cần kiểm trong kho ý tưởng. Đọc nguồn gốc rồi mới đăng.') : null)(sourceState(ideaOf(video.STT))),
       playing && video._videoNgang ? el('div', { className: 'choose' }, button('Bản dọc', () => { wide = false; draw(); }), button('Bản ngang', () => { wide = true; draw(); })) : null,
       playing ? el('video', { className: (wide && video._videoNgang) || kindOf(video) === WIDE_KIND ? 'player wide' : 'player', src: media(wide && video._videoNgang ? video._videoNgang : video._video), poster: wide ? '' : thumb, controls: true, autoplay: true }) : null,
       el('div', { className: 'tabs' }, ...TABS.filter(t => !t[3] || t[3](video)).map(([id, title]) => el('button', { type: 'button', textContent: title, className: id === current ? 'on' : '', onclick: () => { state.tab = id; remember(); draw(); } }))),
