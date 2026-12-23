@@ -1,0 +1,29 @@
+{
+  "_note": "Mẫu để minh họa cấu trúc, KHÔNG phải kết quả nghiên cứu. Thay toàn bộ nội dung bằng chủ đề thật.",
+  "request": "ví dụ: tìm đề tài tuần này",
+  "improvements": ["ví dụ: chưa có số liệu TikTok"],
+  "topics": [
+    {
+      "name": "Tên chủ đề",
+      "summary": "Mô tả ngắn",
+      "pillar": "Khoa học, thiên văn",
+      "audience": "Người 25-44 tuổi ở TP.HCM, Hà Nội",
+      "audienceInsight": "Điều họ đang vướng hoặc tò mò",
+      "reason": "Vì sao đề xuất, dựa trên dữ liệu nào",
+      "hook": "Câu mở đầu ngôi \"bạn\"",
+      "angle": "Góc kể riêng, chi tiết ít người để ý",
+      "format": "Video dọc 2-3 phút",
+      "platforms": ["TikTok", "Facebook"],
+      "complexity": "thấp",
+      "candidateIds": ["C01"],
+      "newAngle": "chỉ điền khi chủ đề gần giống video đã làm",
+      "sources": [{ "title": "Tên bài", "url": "https://...", "collectedAt": "2026-12-23T00:00:00Z" }],
+      "criteria": {
+        "engagement": { "score": 60, "basis": "inference", "reason": "..." },
+        "emotion": { "score": 55, "basis": "inference", "reason": "..." },
+        "fit": { "score": 70, "basis": "inference", "reason": "..." },
+        "production": { "score": 80, "basis": "inference", "reason": "..." }
+      }
+    }
+  ]
+}

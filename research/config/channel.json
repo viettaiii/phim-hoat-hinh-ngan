@@ -1,0 +1,11 @@
+{
+  "_note": "Thông tin kênh dùng chung cho Research Agent. Đổi file này khi dùng cho kênh khác; code không có tên kênh nào. Nguồn: mo-ta-kenh.md, skill tim-de-tai-video, số liệu Facebook 22/12/2026.",
+  "name": "ỦA, HAY!",
+  "direction": "Giải trí, kiến thức, storytelling: chuyện lạ có thật, khoa học, tâm lý, lịch sử, đời thường, cảnh báo lừa đảo",
+  "audience": "Khoảng 75% người theo dõi Facebook từ 25 đến 44 tuổi, khoảng 76% ở TP.HCM và Hà Nội",
+  "tone": "Kể theo ngôi \"bạn\", hài hước nhẹ, có cú lật",
+  "videoStyle": "Hoạt hình hình khối đơn giản, dọc, không dùng mặt người thật, không logo thương hiệu",
+  "platforms": ["TikTok", "Facebook", "YouTube"],
+  "exclude": ["tang lễ, người mới mất, tai nạn có nạn nhân", "vụ án đang điều tra", "thị phi cá nhân", "chính trị", "thương hiệu hoặc người thật còn sống làm nhân vật"],
+  "files": { "produced": "QUAN-LY.csv", "ideas": "NGHIEN-CUU-Y-TUONG.csv", "description": "mo-ta-kenh.md", "competitors": "NGHIEN-CUU-KENH.csv" }
+}

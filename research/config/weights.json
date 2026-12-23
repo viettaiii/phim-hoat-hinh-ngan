@@ -1,0 +1,9 @@
+{
+  "_note": "Trọng số chấm điểm (tổng 100). Đổi được; code tự chuẩn hóa nếu tổng khác 100.",
+  "interest": 25,
+  "engagement": 20,
+  "emotion": 15,
+  "novelty": 15,
+  "fit": 15,
+  "production": 10
+}

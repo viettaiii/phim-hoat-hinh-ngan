@@ -1,0 +1,8 @@
+{
+  "_note": "Bật/tắt từng nguồn ở đây. Nguồn cần khóa API hoặc danh sách kênh mà chưa có thì tự bỏ qua, không bịa dữ liệu.",
+  "google-trends": { "enabled": true, "geo": "VN" },
+  "vnexpress-rss": { "enabled": true, "url": "https://vnexpress.net/rss/tin-moi-nhat.rss" },
+  "wikipedia-pageviews": { "enabled": true, "project": "vi.wikipedia", "limit": 40 },
+  "youtube-rss": { "enabled": true, "channels": [] },
+  "user-data": { "enabled": true, "dir": "research/input" }
+}
