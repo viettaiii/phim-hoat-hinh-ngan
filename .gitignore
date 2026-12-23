@@ -12,3 +12,6 @@ voice/
 
 # Bản sao lưu tự động của web quản lý
 .sao-luu/
+
+# Trạng thái agent: mỗi agent tự ghi, đổi liên tục
+quan-ly-web/trang-thai/*.json

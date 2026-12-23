@@ -1,11 +1,16 @@
 // Page "Luồng agent": swimlane diagram drawn from /agents.json. To add an agent or a step, edit that file only.
 // Layout: one lane per agent, one column per step depth (a step sits one column after the latest step it follows).
-import { addPage, el } from '../core.mjs';
+import { addPage, el, state } from '../core.mjs';
 
 const KIND = { you: 'you', ql: 'ql', agent: 'agent', outside: 'agent' };
 const NS = 'http://www.w3.org/2000/svg';
 const X0 = 104, CW = 98, LH = 92, BW = 90, BH = 60;
-let data = null, failed = '';
+let data = null, failed = '', status = {}, timer = null;
+const STATE = { working: ['Đang làm', 'ok'], waiting: ['Chờ bạn', 'warn'], blocked: ['Bị chặn', 'bad'], idle: ['Rảnh', ''], error: ['Lỗi file', 'bad'] };
+const STALE_MIN = 180;
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return isNaN(m) ? 'chưa rõ' : m < 1 ? 'vừa xong' : m < 60 ? m + ' phút trước' : m < 1440 ? Math.floor(m / 60) + ' giờ trước' : Math.floor(m / 1440) + ' ngày trước'; };
+const age = iso => (Date.now() - new Date(iso)) / 60000;
+async function loadStatus() { try { status = await (await fetch('/api/trang-thai', { cache: 'no-store' })).json(); } catch { status = {}; } }
 
 const sv = (tag, attrs = {}, ...kids) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); n.append(...kids); return n; };
 const wrap = (text, max) => text.split(' ').reduce((rows, w) => { const last = rows[rows.length - 1]; (last && (last + ' ' + w).length <= max) ? rows[rows.length - 1] = last + ' ' + w : rows.push(w); return rows; }, []);
@@ -59,6 +64,18 @@ const node = (s, agents) => el('li', { className: 'flowStep ' + (s.gate ? 'gate'
   el('span', { className: 'flowNum', textContent: String(s.n) }),
   el('div', {}, el('div', { className: 'small muted', textContent: agents[s.lane].name }), el('b', { textContent: s.title }), el('p', { className: 'small', textContent: s.text || '' })));
 
+function board(agents) {
+  const shown = agents.filter(a => a.type !== 'you');
+  return el('div', { className: 'statusGrid' }, ...shown.map(a => {
+    const st = status[a.id], [label, tone] = STATE[st?.state] || ['Chưa báo', ''], stale = st?.updated && age(st.updated) > STALE_MIN;
+    return el('div', { className: 'panel statusCard' + (stale ? ' stale' : '') },
+      el('div', { className: 'statusHead' }, el('b', { textContent: a.name }), el('span', { className: 'chip ' + tone, textContent: label })),
+      el('p', { className: 'small', textContent: st?.task || 'Agent này chưa ghi trạng thái.' }),
+      st?.waiting ? el('p', { className: 'small warn', textContent: 'Đang chờ: ' + st.waiting }) : null,
+      el('p', { className: 'small muted', textContent: st?.updated ? 'Cập nhật ' + ago(st.updated) + (stale ? ' (đã lâu, có thể cũ)' : '') : '' }));
+  }));
+}
+
 function render() {
   const box = el('div', {});
   if (failed) box.append(el('p', { className: 'warn', textContent: failed }));
@@ -66,6 +83,8 @@ function render() {
   else try {
     const laid = layout(data);
     box.append(
+      el('h3', { textContent: 'Trạng thái các agent' }), board(data.agents),
+      el('h3', { textContent: 'Sơ đồ luồng' }),
       el('div', { className: 'panel', style: 'padding:10px;margin-bottom:14px' }, diagram(data),
         el('div', { className: 'flowLegend small muted', style: 'padding:6px 8px 0' },
           el('span', { className: 'dot you' }), 'Bạn  ', el('span', { className: 'dot gate' }), 'Cổng duyệt  ', el('span', { className: 'dot agent' }), 'Agent làm việc  ', el('span', { className: 'dot ql' }), 'Agent QL')),
@@ -74,9 +93,11 @@ function render() {
       el('h3', { textContent: 'Vai trò từng agent' }),
       el('div', { className: 'panel', style: 'padding:6px 18px' }, ...data.agents.map(a => el('p', { style: 'margin:10px 0' }, el('b', { textContent: a.name + ': ' }), a.role))));
   } catch (e) { box.append(el('p', { className: 'warn', textContent: 'agents.json sai: ' + e.message })); }
-  if (!data && !failed) fetch('/agents.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+  clearInterval(timer);
+  timer = setInterval(async () => { if (state.page !== 'agents') return clearInterval(timer); await loadStatus(); document.getElementById('page').replaceChildren(...render()); }, 20000);
+  if (!data && !failed) Promise.all([fetch('/agents.json', { cache: 'no-store' }), loadStatus()]).then(([r]) => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(d => { data = d; document.getElementById('page').replaceChildren(...render()); }, e => { failed = 'Không đọc được agents.json: ' + e.message + '. Nếu là 404, tắt rồi mở lại Mo-quan-ly.command để server nhận file mới.'; document.getElementById('page').replaceChildren(...render()); });
   return [el('h2', { textContent: 'Luồng agent' }),
-    el('p', { className: 'muted', textContent: 'Vẽ từ file agents.json. Muốn thêm agent hoặc bước thì sửa file đó, không cần sửa code.' }), box];
+    el('p', { className: 'muted', textContent: 'Sơ đồ vẽ từ agents.json; bảng trạng thái đọc từ thư mục trang-thai/ (mỗi agent tự ghi file của mình), tự làm mới 20 giây một lần.' }), box];
 }
 addPage({ id: 'agents', title: 'Luồng agent', render });

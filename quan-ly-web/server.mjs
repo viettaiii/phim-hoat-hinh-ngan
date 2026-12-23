@@ -165,6 +165,12 @@ createServer((req, res) => {
       return res.end(readFileSync(join(HERE, url.pathname)));
     }
     if (req.method === 'GET' && url.pathname === '/api/package') return packageOf(res, url.searchParams.get('stt'));
+    // Agent status board: one small file per agent in trang-thai/ (each agent writes only its own file).
+    if (req.method === 'GET' && url.pathname === '/api/trang-thai') {
+      const dir = join(HERE, 'trang-thai'), out = {};
+      if (existsSync(dir)) for (const f of readdirSync(dir)) if (/^[a-z0-9-]+\.json$/.test(f)) { try { out[f.slice(0, -5)] = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { out[f.slice(0, -5)] = { state: 'error', task: 'File trạng thái sai định dạng JSON' }; } }
+      return json(res, 200, out);
+    }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
     // Disk clean-up (don.mjs): GET lists what would go, POST deletes it. mp4=0 keeps the finished videos.
     if (req.method === 'GET' && url.pathname === '/api/don') return json(res, 200, { days: DAYS, items: cleanPlan(ROOT, url.searchParams.get('mp4') !== '0').map(({ stt, video, folder, files, bytes }) => ({ stt, video, folder, count: files.length, bytes })) });
