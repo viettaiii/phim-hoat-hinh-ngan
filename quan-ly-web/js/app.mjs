@@ -3,6 +3,7 @@ import { state, pages, el, load, afterSave, posted, live, today, remember } from
 import { NAMES } from './config.mjs';
 import './pages/overview.mjs';
 import './pages/videos.mjs';
+import './pages/agents.mjs';
 
 function chrome() {
   document.getElementById('menu').replaceChildren(...pages.map(p => {
