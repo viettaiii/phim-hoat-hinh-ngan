@@ -1,7 +1,7 @@
 // Run: node --test quan-ly-web/tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectPosts, dayStats, weekCount, weekKeys, goalStrip, stageOf, sourceState, ideaByVideo, windowOf, openIdeas, isoKey, daysBetween, planBars, makingStats, keyOf, textOf, isOut } from '../js/logic.mjs';
+import { collectPosts, dayStats, weekCount, weekKeys, goalStrip, stageOf, sourceState, ideaByVideo, windowOf, openIdeas, isoKey, daysBetween, planBars, makingStats, dailyLog, madeMatch, createdOn, keyOf, textOf, isOut } from '../js/logic.mjs';
 import { stage } from '../js/core.mjs';
 
 const vid = (stt, extra = {}) => ({ STT: String(stt), Video: 'v' + stt, 'Dạng video': '', TikTok: '', Facebook: '', YouTube: '', 'Ngày đăng TikTok': '', 'Ngày đăng Facebook': '', 'Ngày đăng YouTube': '', ...extra });
@@ -113,4 +113,29 @@ test('makingStats: month start, empty stock, zero goal, thresholds', () => {
   assert.equal(makingStats(ready(14), 3, '20261223').level, 'yellow');  // 4 days
   assert.equal(makingStats(ready(15), 3, '20261223').level, '');        // 5 days
   assert.equal(makingStats([posted(1, '20/12/2026'), ...ready(2)], 1, '20261223').stock, 2);   // posted videos are not stock
+});
+
+test('dailyLog: days newest first with empty days, flags first-ever topics, across the year boundary', () => {
+  const m = (stt, d, topic) => vid(stt, { 'Ngày làm': d, 'Chủ đề': topic, _video: 'a.mp4' });
+  const vids = [m(1, '24/12/2026', 'Đời thường'), m(2, '25/12/2026', 'Lịch sử'), m(3, '25/12/2026', 'Đời thường'), m(4, '25/12/2026', 'Lịch sử'), m(5, '22/12/2026', ''), vid(6, { 'Ngày làm': '' })];
+  const log = dailyLog(vids, '20261225', 4);
+  assert.deepEqual(log.map(d => d.key), ['20261225', '20261224', '20261223', '20261222']);
+  assert.deepEqual(log.map(d => d.videos.length), [3, 1, 0, 1]);
+  assert.deepEqual(log[0].videos.map(x => [x.v.STT, x.newTopic]), [['2', true], ['3', false], ['4', false]]);   // 'Lịch sử' new on 25/12, repeated later the same day is not
+  assert.equal(log[1].videos[0].newTopic, true);       // first 'Đời thường'
+  assert.equal(log[3].videos[0].newTopic, false);      // no topic is never "new"
+  assert.deepEqual(dailyLog([], '20270102', 3).map(d => d.key), ['20270102', '20270101', '20261231']);
+});
+
+test('Ngày tạo: counted only for finished videos; madeMatch filters by preset or one day', () => {
+  const done = (stt, d) => vid(stt, { 'Ngày làm': d, _video: 'a.mp4' });
+  const draft = vid(9, { 'Ngày làm': '25/12/2026' });               // a date typed but no mp4 yet
+  assert.equal(createdOn(draft), ''); assert.equal(createdOn(done(1, '25/12/2026')), '20261225');
+  const T = '20261225', a = done(1, '25/12/2026'), b = done(2, '24/12/2026'), c = done(3, '19/12/2026');
+  const ids = (mode, day) => [a, b, c, draft].filter(v => madeMatch(v, mode, day, T)).map(v => v.STT);
+  assert.deepEqual(ids(''), ['1', '2', '3', '9']);
+  assert.deepEqual(ids('today'), ['1']); assert.deepEqual(ids('yesterday'), ['2']);
+  assert.deepEqual(ids('week'), ['1', '2', '3']);                        // 19/12 is 6 days back: inside; 18/12 would be out
+  assert.deepEqual(ids('none'), ['9']); assert.deepEqual(ids('day', '20261219'), ['3']);
+  assert.equal(madeMatch(done(4, '18/12/2026'), 'week', '', T), false);
 });

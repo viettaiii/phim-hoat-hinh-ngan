@@ -117,7 +117,20 @@ export function weekTotal(list, mondayDate) { return weekCount(list, mondayDate)
 // ---------- video-making performance ----------
 // "Tạo được" = the video is built and has a "Ngày làm" in QUAN-LY.csv. Script and voice have no date, so they are not measured.
 // madeOn(v): date key of "Ngày làm", '' when missing.
-const madeOn = v => dateKey(v['Ngày làm']);
+// "Ngày tạo" counts only once the video is finished (has its mp4 or was taken): an unfinished video has no creation date even if a date was typed.
+const madeOn = v => built(v) ? dateKey(v['Ngày làm']) : '';
+export const createdOn = madeOn;
+// madeMatch(v, mode, day, todayKey): the "Ngày tạo" filter. mode '' all, 'today', 'yesterday', 'week' (last 7 days incl. today), 'none' (no date), 'day' (one yyyymmdd).
+export function madeMatch(v, mode, day, todayKey) {
+  const k = madeOn(v); if (!mode) return true;
+  if (mode === 'none') return !k;
+  if (!k) return false;
+  if (mode === 'today') return k === todayKey;
+  if (mode === 'yesterday') return daysBetween(k, todayKey) === 1;
+  if (mode === 'week') { const a = daysBetween(k, todayKey); return a >= 0 && a <= 6; }
+  if (mode === 'day') return k === day;
+  return true;
+}
 // today = made today; avg7 = made in the last 7 calendar days (today included) / 7, one decimal; stock = videos in "Sẵn sàng đăng";
 // stockDays = whole days the stock lasts at `perDay` videos per day (null when perDay is 0); level = 'red' < 2 days, 'yellow' < 5 days, '' otherwise.
 export function makingStats(videos, perDay, todayKey) {
@@ -129,4 +142,21 @@ export function makingStats(videos, perDay, todayKey) {
   const stockDays = perDay > 0 ? Math.floor(stock / perDay) : null;
   const level = stockDays === null ? '' : stockDays < 2 ? 'red' : stockDays < 5 ? 'yellow' : '';
   return { today, avg7: Math.round(last7 / 7 * 10) / 10, last7, stock, stockDays, level };
+}
+
+// ---------- daily log: which videos were made on each of the last `days` days ----------
+// Newest day first, empty days included so a gap is visible. Each entry: { key, videos: [{ v, newTopic }] }.
+// newTopic = the video's "Chủ đề" had not appeared in any video made on an earlier day (or on the same day, earlier in the list),
+// so it answers "did that day add something new". Videos without a "Ngày làm" are not in the log; a video without a topic is never "new".
+const keyPlus = (k, n) => { const d = new Date(Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8) + n)); return d.toISOString().slice(0, 10).replaceAll('-', ''); };
+export function dailyLog(videos, todayKey, days = 7) {
+  const dated = videos.map(v => ({ v, key: madeOn(v) })).filter(x => x.key).sort((a, b) => a.key.localeCompare(b.key) || Number(a.v.STT) - Number(b.v.STT));
+  const seen = new Set(), flagged = new Map();
+  for (const { v } of dated) { const t = (v['Chủ đề'] || '').trim(); flagged.set(v, !!t && !seen.has(t)); if (t) seen.add(t); }
+  const out = [];
+  for (let i = 0; i < days; i++) {
+    const key = keyPlus(todayKey, -i);
+    out.push({ key, videos: dated.filter(x => x.key === key).map(x => ({ v: x.v, newTopic: flagged.get(x.v) })) });
+  }
+  return out;
 }

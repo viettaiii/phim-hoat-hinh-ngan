@@ -5,7 +5,7 @@ import { numbersBox, missingBox, cleanBox } from '../maintain.mjs';
 import { TOPICS } from '../config.mjs';
 import { card as postCard, reload as reloadPosts, bindRedraw, pending, fbPosts } from './baidang.mjs';
 import { getGoals, setGoal } from '../goals.mjs';
-import { collectPosts, goalStrip, makingStats, openIdeas, windowOf } from '../logic.mjs';
+import { collectPosts, dailyLog, goalStrip, makingStats, STAGE_NAME, stageOf, openIdeas, windowOf } from '../logic.mjs';
 
 const TILES = [
   { id: 'post', title: 'Sẵn sàng đăng', hint: 'đã có video, còn nền tảng chưa đăng', main: true },
@@ -33,7 +33,7 @@ const AGENT_STATE = { working: ['Đang làm', 'ok'], waiting: ['Chờ bạn', 'w
 const STALE_MIN = 180;
 
 function render() {
-  const tiles = el('div', { className: 'tiles' }), strip = el('div', { className: 'goalstrip' }), perf = el('div', { className: 'perfstrip' }), nd = el('div', { className: 'nenDang' }), panel = el('div'), agents = el('div', { className: 'agentstrip small' });
+  const tiles = el('div', { className: 'tiles' }), strip = el('div', { className: 'goalstrip' }), perf = el('div', { className: 'perfstrip' }), dlog = el('details', { className: 'dlog', open: true }), nd = el('div', { className: 'nenDang' }), panel = el('div'), agents = el('div', { className: 'agentstrip small' });
   const topicBox = el('select', { className: 'wide', 'aria-label': 'Lọc theo chủ đề', onchange: () => { f.topic = topicBox.value; draw(); } },
     el('option', { value: '', textContent: 'Mọi chủ đề' }), ...Object.keys(TOPICS).map(t => el('option', { value: t, textContent: t })));
   const orientBox = el('select', { className: 'wide', 'aria-label': 'Lọc video dọc hoặc ngang', onchange: () => { f.orient = orientBox.value; draw(); } },
@@ -48,6 +48,7 @@ function render() {
     drawTiles(ready.length, making.map(x => x.v), fbRows.length, upcoming.length);
     drawStrip(goalItems, goals);
     drawPerf(goals);
+    drawLog();
     drawNext(goalItems, goals);
     drawPanel(items, fbRows);
   }
@@ -75,6 +76,21 @@ function render() {
       el('span', { className: 'goal' }, 'Làm xong hôm nay ', el('b', { textContent: String(s.today) })),
       el('span', { className: 'goal' }, 'Trung bình 7 ngày ', el('b', { textContent: `${s.avg7.toLocaleString('vi-VN')}/ngày` })),
       el('span', { className: 'goal stock ' + s.level }, 'Kho đủ đăng ', el('b', { textContent: s.stockDays === null ? 'chưa đặt mục tiêu' : `${s.stockDays} ngày` }), el('span', { className: 'small muted', textContent: ` (${s.stock} video)` })));
+  }
+  // "Nhật ký làm video": per day, the videos made, with topic, format, stage and a mark when the topic is new. Read-only, from QUAN-LY.csv.
+  function drawLog() {
+    const days = dailyLog(state.videos, dateKey(today()), 7), fmtDay = k => `${k.slice(6)}/${k.slice(4, 6)}`;
+    const line = ({ v, newTopic }) => el('div', { className: 'dlrow' },
+      el('span', { className: 'ob ' + (isWide(v) ? 'h' : 'v'), textContent: isWide(v) ? '16:9' : '9:16' }),
+      el('button', { type: 'button', className: 'linklike', textContent: `${v.STT}. ${v.Video}`, title: (v['Mô tả'] || '').slice(0, 220), onclick: () => go('videos', v.STT) }),
+      el('span', { className: 'chip', textContent: v['Chủ đề'] || 'chưa có chủ đề' }),
+      newTopic ? el('span', { className: 'chip new', title: 'Chủ đề này chưa có ở video nào làm trước đó', textContent: 'chủ đề mới' }) : null,
+      el('span', { className: 'small muted', textContent: STAGE_NAME[stageOf(v)] }));
+    const day = (d, i) => el('div', { className: 'dlday' + (d.videos.length ? '' : ' empty') },
+      el('b', { textContent: i === 0 ? 'Hôm nay' : fmtDay(d.key) }), el('span', { className: 'small muted', textContent: d.videos.length ? `${d.videos.length} video` : 'chưa làm video nào' }),
+      el('div', { className: 'dllist' }, ...d.videos.map(line)));
+    const total = days.reduce((a, d) => a + d.videos.length, 0);
+    dlog.replaceChildren(el('summary', {}, `Nhật ký làm video 7 ngày gần nhất (${total} video)`), ...days.map(day));
   }
   // "Nên đăng tiếp": 2-3 videos by posting window then topic variety, with the post button on the line; see suggest.mjs for the rules.
   function drawNext(goalItems, goals) {
@@ -151,6 +167,6 @@ function render() {
   bindRedraw(draw); reloadPosts();
   draw(); loadDeadlines(draw); drawAgents();
   const heading = el('div', { className: 'pagehead' }, el('h1', { textContent: 'Việc cần làm' }), el('span', { className: 'muted', textContent: new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }) }));
-  return [heading, tiles, strip, perf, nd, panel, numbersBox(), missingBox(), cleanBox(), agents].filter(Boolean);
+  return [heading, tiles, strip, perf, dlog, nd, panel, numbersBox(), missingBox(), cleanBox(), agents].filter(Boolean);
 }
 addPage({ id: 'overview', title: 'Việc cần làm', render, saved: () => document.dispatchEvent(new Event('reload')) });

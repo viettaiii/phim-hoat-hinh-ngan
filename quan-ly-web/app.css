@@ -407,3 +407,11 @@ button.btnchip:hover { background: var(--ok-bg); border-color: var(--ok-line); c
 .perfstrip .goal.stock.yellow b { background: var(--warn-bg); border: 1px solid var(--wait-line); border-radius: 6px; padding: 0 6px; }
 .perfstrip .goal.stock.red { color: var(--bad); }
 .perfstrip .goal.stock.red b { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: 6px; padding: 0 6px; }
+.dlog { margin: -4px 0 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 13px; }
+.dlog > summary { cursor: pointer; font-weight: 600; margin-bottom: 4px; }
+.dlday { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+.dlday.empty b { color: var(--muted); font-weight: 500; }
+.dllist { flex-basis: 100%; display: grid; gap: 3px; margin-left: 4px; }
+.dlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.dlrow .linklike { all: unset; cursor: pointer; color: var(--brand); text-decoration: underline; }
+.dlrow .chip.new { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }

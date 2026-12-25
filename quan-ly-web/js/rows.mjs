@@ -1,6 +1,6 @@
 // One compact line for a video, used by every list. With onchip, the platform chips are buttons.
 import { el, isWide, clock, media, stage, kindOf, nextPart, built, marked, planned, shortDate, platformsOf } from './core.mjs';
-import { stageOf, sourceState, SOURCE_TEXT } from './logic.mjs';
+import { stageOf, sourceState, SOURCE_TEXT, createdOn } from './logic.mjs';
 import { ideaOf } from './ideas.mjs';
 
 const ICON = { script: '📝', build: '🎬', none: '…' };   // stand-in for the thumbnail of a video that does not exist yet
@@ -24,5 +24,6 @@ export function row(v, { selected = false, onclick, onchip, note, plain = false 
       el('span', {}, el('span', { className: 'title' }, el('span', { className: 'ob ' + (isWide(v) ? 'h' : 'v'), textContent: isWide(v) ? '16:9' : '9:16' }), ` ${v.STT}. ${v.Video} `, (s => s ? el('span', { className: 'src ' + s, textContent: SOURCE_TEXT[s] }) : null)(sourceState(ideaOf(v.STT)))),
         hint ? el('span', { className: 'hint small ' + (plain ? 'muted' : 'warn'), textContent: hint }) : null)),
     v._giay ? (() => { const bad = !isWide(v) && v._giay > 180; return el('span', { title: bad ? 'Dài hơn 3 phút: không vào Shorts' : isWide(v) && v._giay < 510 ? 'Video ngang nên dài hơn 8:30' : 'Độ dài video', className: 'len' + (bad || (isWide(v) && v._giay < 510) ? ' bad-text' : ''), textContent: clock(v._giay) + (bad ? ' ⚠' : '') }); })() : null,
+    createdOn(v) ? el('span', { className: 'small muted madeon', title: 'Ngày tạo: video dựng xong ngày ' + v['Ngày làm'], textContent: 'Tạo ' + shortDate(v['Ngày làm']) }) : null,
     el('span', { className: 'chips' }, ...platformsOf(v).map(p => chip(v, p, onchip))));
 }
