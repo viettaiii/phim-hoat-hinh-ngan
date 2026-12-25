@@ -5,11 +5,20 @@ description: Research và tìm đề tài làm video hoạt hình ngắn cho kê
 
 # Tìm đề tài video (research và đề xuất, chờ người dùng chọn)
 
-Phiên bản skill: 2.0 (23/12/2026). Bản gốc 1.0 lưu ở `research/skill/tim-de-tai-video.v1-goc.md` để so sánh hoặc quay lại. Mỗi phiên chạy ghi phiên bản và mã băm skill vào `research/history/`.
+Phiên bản skill: 2.1 (25/12/2026, thêm Bước 0 chọn kiểu mix). Bản gốc 1.0 lưu ở `research/skill/tim-de-tai-video.v1-goc.md`, bản 2.0 ở `research/skill/tim-de-tai-video.v2.0.md` để so sánh hoặc quay lại. Mỗi phiên chạy ghi phiên bản và mã băm skill vào `research/history/`.
 
 Kết quả của skill này là **một danh sách để người dùng quyết định**. Không tự viết kịch bản, không tạo thư mục video, không ghi `QUAN-LY.csv` hay `NGHIEN-CUU-Y-TUONG.csv` khi chưa được chọn. Sau khi họ chọn, đọc nguồn gốc rồi đề xuất góc kể, và chỉ viết kịch bản khi họ duyệt góc đó (theo skill `phim-hoat-hinh-ngan`).
 
 Luôn trả lời bằng tiếng Việt, ngôi "bạn" cho nội dung mới.
+
+## Bước 0: chọn kiểu mix (làm trước Bước 1, trước khi tìm bất cứ thứ gì)
+Danh sách kiểu mix nằm ở `research/config/mix.json` (CEO thêm kiểu mới ở đó, không cần sửa file này). Mặc định đề xuất: kiểu có `"deXuat": true`.
+1. **Yêu cầu đã ghi rõ kiểu mix** (ví dụ "tìm đề tài hài + cảnh báo lừa đảo"): bỏ qua bước hỏi, nói một dòng "Mình hiểu kiểu mix là: <tên kiểu>" rồi làm tiếp.
+2. **Chưa ghi rõ, chạy tương tác:** dùng `AskUserQuestion`, cho chọn một hoặc nhiều kiểu (`multiSelect: true`), kiểu đề xuất đứng đầu và ghi "(Recommended)". Mỗi lựa chọn kèm một câu giải thích lấy từ `mota`. Công cụ tự có ô "Other" để CEO nhập kiểu riêng; kiểu 7 "Tự chọn" xử lý bằng ô đó. Hỏi tối đa 4 lựa chọn một lần: nếu file có nhiều hơn 4 kiểu, đưa kiểu đề xuất và 3 kiểu gần nhất với nội dung yêu cầu, và nói còn kiểu nào chưa hiện.
+3. **Không chạy tương tác** (không hỏi được): dùng kiểu đề xuất và nói rõ đã mặc định.
+4. Lựa chọn quyết định ba việc, không đổi các quy tắc khác: (a) **nhóm đề tài ưu tiên** ở Bước 2 (lấy từ `nhomUuTien` của kiểu đã chọn, nhóm còn lại vẫn quét nhưng xếp sau); (b) **giọng điệu** ghi trên từng đề xuất (`giong`); (c) cột **Kiểu mix** trong bảng ở Bước 4 (mỗi đề tài ghi kiểu nào hợp nhất). Kiểu có `nguonChinhThong` thì mọi đề tài phải mở nguồn chính thống như Bước 3.
+5. Ghi kiểu đã chọn vào `improvements`/ghi chú phiên (`research/history`) để sau này so kết quả theo kiểu.
+6. Luật chung của `mix.json` luôn giữ: nguồn phải đọc gốc, khán giả 18+, không đùa trên giới tính, xu hướng tính dục, nạn nhân; không tự viết kịch bản.
 
 ## Bước 1: đọc cái đã có (tránh trùng)
 - Đọc cột `Tiêu đề`, `Chủ đề` trong `/Users/reo/Desktop/workspace/phim-hoat-hinh-ngan/QUAN-LY.csv` và cột `Ý tưởng`, `Trạng thái` trong `NGHIEN-CUU-Y-TUONG.csv`.
@@ -65,7 +74,7 @@ Công cụ: `WebSearch` (dùng "extended" cho tin trong ngày vì kết quả "s
 **Nội dung pháp luật, an toàn, sức khỏe, lừa đảo:** bắt buộc mở và đọc nguồn gốc (công an, bộ ngành, văn bản, báo chính thống, CDC, NHS, PubMed…), không dựa vào tóm tắt của công cụ tìm kiếm. Phân biệt rõ cái đã có hiệu lực với cái mới chỉ dự thảo hoặc chỉ là công văn định hướng; ghi ngày và số hiệu. Đã từng nhầm một nghị định chỉ vì đọc tóm tắt; đừng lặp lại.
 
 ## Bước 4: trình bày để người dùng chọn
-Đưa **tối đa 7 chủ đề**, một bảng gồm: số, chủ đề, chuyện gì (1-2 câu có ngày), **mức kiểm chứng** (đã mở bài nào / chỉ thấy tiêu đề / các nguồn lệch nhau chỗ nào). Dưới bảng:
+Đưa **tối đa 7 chủ đề**, một bảng gồm: số, chủ đề, **kiểu mix** (kiểu hợp nhất trong số CEO đã chọn, kèm giọng điệu ngắn), chuyện gì (1-2 câu có ngày), **mức kiểm chứng** (đã mở bài nào / chỉ thấy tiêu đề / các nguồn lệch nhau chỗ nào). Dưới bảng:
 - Đã bỏ qua những tin nào và vì sao (một dòng mỗi tin).
 - Mình nghiêng về 2-3 mục nào, kèm lý do ngắn.
 - Giới hạn của lần tìm này.

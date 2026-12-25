@@ -246,5 +246,17 @@ test('project files: real config parses and weights sum to 100; project skill ex
   const w = JSON.parse(await readFile(path.join(realRoot, 'research/config/weights.json'), 'utf8'));
   assert.equal(['interest', 'engagement', 'emotion', 'novelty', 'fit', 'production'].reduce((a, k) => a + w[k], 0), 100);
   const sk = await readFile(path.join(realRoot, '.claude/skills/tim-de-tai-video/SKILL.md'), 'utf8');
-  assert.match(sk, /Phiên bản skill: 2\.0/); assert.match(sk, /^---\nname: tim-de-tai-video/);
+  assert.match(sk, /Phiên bản skill: 2\.\d/); assert.match(sk, /^---\nname: tim-de-tai-video/);
+});
+
+test('mix.json: valid kinds, unique ids, one suggested, defaults exist, skill has step 0', async () => {
+  const mix = JSON.parse(await readFile(path.join(realRoot, 'research/config/mix.json'), 'utf8'));
+  const ids = mix.kieu.map(k => k.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(mix.kieu.filter(k => k.deXuat).length, 1);
+  assert.ok(mix.macDinh.every(i => ids.includes(i)));
+  for (const k of mix.kieu) { assert.ok(k.ten && k.mota && k.giong); assert.ok(Array.isArray(k.nhomUuTien)); }
+  const skill = await readFile(path.join(realRoot, '.claude/skills/tim-de-tai-video/SKILL.md'), 'utf8');
+  assert.match(skill, /## Bước 0: chọn kiểu mix/);
+  assert.match(skill, /research\/config\/mix\.json/);
 });

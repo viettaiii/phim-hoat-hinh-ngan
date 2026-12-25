@@ -1,0 +1,14 @@
+{
+  "ghiChu": "Danh sách kiểu mix để skill tim-de-tai-video hỏi CEO ở Bước 0. Thêm kiểu mới: thêm một mục vào 'kieu' với id mới (không đổi id cũ). Không cần sửa SKILL.md.",
+  "macDinh": [3],
+  "kieu": [
+    { "id": 1, "ten": "Hài hước thuần", "mota": "Chơi chữ, chuyện đời thường, không kèm kiến thức.", "nhomUuTien": ["đời thường", "nỗi đau 18+ kể vui"], "giong": "Hài, câu hai nghĩa rồi lật về nghĩa thật." },
+    { "id": 2, "ten": "Hài hước + kiến thức", "mota": "Mở bằng câu đùa, phần giữa là một điều bất ngờ có nguồn.", "nhomUuTien": ["khoa học", "thiên văn", "sức khỏe"], "giong": "Đùa ở mở và kết, giữa rõ ràng." },
+    { "id": 3, "ten": "Hài hước + kiến thức + gửi cho một người", "mota": "Công thức Hiến chương: vui, có điều học được, và có một người bạn muốn gửi cho.", "nhomUuTien": ["đời thường có kiến thức", "tiền bạc dễ hiểu", "tâm lý"], "giong": "Hài nhẹ, ngôi 'bạn', kết bằng điều đáng nhớ.", "deXuat": true },
+    { "id": 4, "ten": "Hài hước + cảnh báo lừa đảo / tiền bạc / pháp luật", "mota": "Phần nội dung giữ nghiêm, chỉ đùa ở mở và kết.", "nhomUuTien": ["lừa đảo", "pháp luật", "tiền bạc", "luật mới có hiệu lực"], "giong": "Nghiêm ở giữa, đùa nhẹ hai đầu; bắt buộc nguồn chính thống.", "nguonChinhThong": true },
+    { "id": 5, "ten": "Hài hước + lịch sử / chuyện lạ", "mota": "'Ngày này năm xưa', chuyện lạ có thật.", "nhomUuTien": ["lịch sử", "dân gian", "chuyện lạ"], "giong": "Kể như chuyện cười có thật." },
+    { "id": 6, "ten": "Hài hước + tâm lý / hành vi", "mota": "Trò thử, thí nghiệm nhỏ, vì sao ta hay làm vậy.", "nhomUuTien": ["tâm lý", "hành vi", "bạn chọn gì"], "giong": "Hài, tò mò, không thuyết giáo." },
+    { "id": 7, "ten": "Tự chọn", "mota": "CEO tự nhập kiểu mix hoặc ghép nhiều số.", "nhomUuTien": [], "giong": "Theo lời CEO." }
+  ],
+  "luatChung": ["Nguồn phải đọc gốc", "Khán giả 18+", "Không đùa trên giới tính, xu hướng tính dục, nạn nhân", "Không tự viết kịch bản"]
+}
