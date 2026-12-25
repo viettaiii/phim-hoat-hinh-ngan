@@ -1,7 +1,7 @@
 // Run: node --test quan-ly-web/tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectPosts, dayStats, weekCount, weekKeys, goalStrip, stageOf, sourceState, ideaByVideo, windowOf, openIdeas, isoKey, daysBetween, planBars, keyOf, textOf, isOut } from '../js/logic.mjs';
+import { collectPosts, dayStats, weekCount, weekKeys, goalStrip, stageOf, sourceState, ideaByVideo, windowOf, openIdeas, isoKey, daysBetween, planBars, makingStats, keyOf, textOf, isOut } from '../js/logic.mjs';
 import { stage } from '../js/core.mjs';
 
 const vid = (stt, extra = {}) => ({ STT: String(stt), Video: 'v' + stt, 'Dạng video': '', TikTok: '', Facebook: '', YouTube: '', 'Ngày đăng TikTok': '', 'Ngày đăng Facebook': '', 'Ngày đăng YouTube': '', ...extra });
@@ -87,4 +87,30 @@ test('planBars: window from the sheet, warns only when it closes within 3 days a
   assert.equal(bars[0].warn, true); assert.deepEqual(bars[0].reasons, ['nguồn cần kiểm']);   // ready but source unchecked, 2 days left
   assert.equal(bars[1].warn, false);                                       // ready, closes in 2 days: fine
   assert.equal(bars[2].warn, false); assert.deepEqual(bars[2].reasons, ['kịch bản chưa duyệt']);   // not ready but far from the deadline
+});
+
+test('makingStats: made today, 7-day average over calendar days, stock in days, colour level', () => {
+  const made = (stt, d, x = {}) => vid(stt, { 'Ngày làm': d, _video: 'a.mp4', ...x });
+  const vids = [made(1, '23/12/2026'), made(2, '23/12/2026'), made(3, '23/12/2026'), made(4, '20/12/2026'), made(5, '17/12/2026'), made(6, '16/12/2026'), vid(7, { 'Ngày làm': '' })];
+  const s = makingStats(vids, 3, '20261223');
+  assert.equal(s.today, 3);
+  assert.equal(s.last7, 5);                 // 17/12 is day 6 back (counts), 16/12 is day 7 back (does not)
+  assert.equal(s.avg7, 0.7);                // 5 / 7 = 0.714 -> 0.7, days with nothing made still count in the 7
+  assert.equal(s.stock, 6); assert.equal(s.stockDays, 2); assert.equal(s.level, 'yellow');   // 6 ready / 3 per day
+});
+
+test('makingStats: month start, empty stock, zero goal, thresholds', () => {
+  const made = (stt, d) => vid(stt, { 'Ngày làm': d, _video: 'a.mp4' });
+  const s = makingStats([made(1, '31/12/2026'), made(2, '28/12/2026'), made(3, '27/12/2026')], 1, '20270101');
+  assert.equal(s.last7, 3); assert.equal(s.avg7, 0.4); assert.equal(s.today, 0);   // across the year boundary: 27/12 is day 5 back
+  const empty = makingStats([], 3, '20261223');
+  assert.deepEqual([empty.today, empty.avg7, empty.stock, empty.stockDays, empty.level], [0, 0, 0, 0, 'red']);
+  const zero = makingStats([made(1, '23/12/2026')], 0, '20261223');
+  assert.equal(zero.stockDays, null); assert.equal(zero.level, '');                // goal 0: no estimate, no colour
+  const ready = n => Array.from({ length: n }, (_, i) => vid(i + 1, { _video: 'a.mp4' }));
+  assert.equal(makingStats(ready(5), 3, '20261223').level, 'red');      // 1 day
+  assert.equal(makingStats(ready(6), 3, '20261223').level, 'yellow');   // 2 days
+  assert.equal(makingStats(ready(14), 3, '20261223').level, 'yellow');  // 4 days
+  assert.equal(makingStats(ready(15), 3, '20261223').level, '');        // 5 days
+  assert.equal(makingStats([posted(1, '20/12/2026'), ...ready(2)], 1, '20261223').stock, 2);   // posted videos are not stock
 });

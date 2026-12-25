@@ -400,3 +400,10 @@ button.btnchip:hover { background: var(--ok-bg); border-color: var(--ok-line); c
 .authLink { text-align: center; padding: 2px 0; }
 .authGate { border: 1px dashed var(--wait-line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
 .authOutside p { text-align: center; margin: 8px 0 0; }
+
+/* Hiệu suất làm video */
+.perfstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 6px 14px; margin: -4px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 13px; }
+.perfstrip .goal.stock.yellow { color: var(--warn); }
+.perfstrip .goal.stock.yellow b { background: var(--warn-bg); border: 1px solid var(--wait-line); border-radius: 6px; padding: 0 6px; }
+.perfstrip .goal.stock.red { color: var(--bad); }
+.perfstrip .goal.stock.red b { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: 6px; padding: 0 6px; }

@@ -5,7 +5,7 @@ import { numbersBox, missingBox, cleanBox } from '../maintain.mjs';
 import { TOPICS } from '../config.mjs';
 import { card as postCard, reload as reloadPosts, bindRedraw, pending, fbPosts } from './baidang.mjs';
 import { getGoals, setGoal } from '../goals.mjs';
-import { collectPosts, goalStrip, openIdeas, windowOf } from '../logic.mjs';
+import { collectPosts, goalStrip, makingStats, openIdeas, windowOf } from '../logic.mjs';
 
 const TILES = [
   { id: 'post', title: 'Sẵn sàng đăng', hint: 'đã có video, còn nền tảng chưa đăng', main: true },
@@ -33,7 +33,7 @@ const AGENT_STATE = { working: ['Đang làm', 'ok'], waiting: ['Chờ bạn', 'w
 const STALE_MIN = 180;
 
 function render() {
-  const tiles = el('div', { className: 'tiles' }), strip = el('div', { className: 'goalstrip' }), nd = el('div', { className: 'nenDang' }), panel = el('div'), agents = el('div', { className: 'agentstrip small' });
+  const tiles = el('div', { className: 'tiles' }), strip = el('div', { className: 'goalstrip' }), perf = el('div', { className: 'perfstrip' }), nd = el('div', { className: 'nenDang' }), panel = el('div'), agents = el('div', { className: 'agentstrip small' });
   const topicBox = el('select', { className: 'wide', 'aria-label': 'Lọc theo chủ đề', onchange: () => { f.topic = topicBox.value; draw(); } },
     el('option', { value: '', textContent: 'Mọi chủ đề' }), ...Object.keys(TOPICS).map(t => el('option', { value: t, textContent: t })));
   const orientBox = el('select', { className: 'wide', 'aria-label': 'Lọc video dọc hoặc ngang', onchange: () => { f.orient = orientBox.value; draw(); } },
@@ -47,6 +47,7 @@ function render() {
     const { list } = collectPosts(state.videos, fbPosts(), todayKey), goalItems = goalStrip(list, goals, new Date());
     drawTiles(ready.length, making.map(x => x.v), fbRows.length, upcoming.length);
     drawStrip(goalItems, goals);
+    drawPerf(goals);
     drawNext(goalItems, goals);
     drawPanel(items, fbRows);
   }
@@ -64,6 +65,16 @@ function render() {
       : el('span', { className: 'goal', title: `${g.label}: ${g.n}/${g.goal}` }, `${g.label} `, el('b', { textContent: `${g.n}/${g.goal}` }), el('span', { className: 'bar mini' }, el('i', { style: `width:${g.goal ? Math.min(100, Math.round(g.n / g.goal * 100)) : 0}%` })));
     strip.replaceChildren(el('span', { className: 'small muted', textContent: 'Hôm nay' }), ...goalItems.map(one),
       el('span', { className: 'goalset small muted' }, 'Số video ', numBox('video', [1, 2, 3, 4, 5, 6], 'Số video nên đăng mỗi ngày'), ' Số bài ảnh ', numBox('post', [0, 1, 2, 3], 'Số bài ảnh nên đăng mỗi ngày')));
+  }
+  // "Hiệu suất làm video": made today, 7-day average, and how many days the ready stock lasts at today's goal. Read-only, from QUAN-LY.csv.
+  function drawPerf(goals) {
+    const s = makingStats(state.videos, goals.video, dateKey(today()));
+    const how = `Tạo được = video đã dựng xong và có "Ngày làm". Trung bình 7 ngày = số video làm trong 7 ngày gần nhất (gồm hôm nay) chia 7, kể cả ngày không làm. Kho đủ đăng = ${s.stock} video sẵn sàng đăng chia mục tiêu ${goals.video} video mỗi ngày, làm tròn xuống. Kịch bản và giọng chưa có mốc ngày nên chưa đo.`;
+    perf.title = how;
+    perf.replaceChildren(el('span', { className: 'small muted', textContent: 'Hiệu suất làm video' }),
+      el('span', { className: 'goal' }, 'Làm xong hôm nay ', el('b', { textContent: String(s.today) })),
+      el('span', { className: 'goal' }, 'Trung bình 7 ngày ', el('b', { textContent: `${s.avg7.toLocaleString('vi-VN')}/ngày` })),
+      el('span', { className: 'goal stock ' + s.level }, 'Kho đủ đăng ', el('b', { textContent: s.stockDays === null ? 'chưa đặt mục tiêu' : `${s.stockDays} ngày` }), el('span', { className: 'small muted', textContent: ` (${s.stock} video)` })));
   }
   // "Nên đăng tiếp": 2-3 videos by posting window then topic variety, with the post button on the line; see suggest.mjs for the rules.
   function drawNext(goalItems, goals) {
@@ -140,6 +151,6 @@ function render() {
   bindRedraw(draw); reloadPosts();
   draw(); loadDeadlines(draw); drawAgents();
   const heading = el('div', { className: 'pagehead' }, el('h1', { textContent: 'Việc cần làm' }), el('span', { className: 'muted', textContent: new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }) }));
-  return [heading, tiles, strip, nd, panel, numbersBox(), missingBox(), cleanBox(), agents].filter(Boolean);
+  return [heading, tiles, strip, perf, nd, panel, numbersBox(), missingBox(), cleanBox(), agents].filter(Boolean);
 }
 addPage({ id: 'overview', title: 'Việc cần làm', render, saved: () => document.dispatchEvent(new Event('reload')) });

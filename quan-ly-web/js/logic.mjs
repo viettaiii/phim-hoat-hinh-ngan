@@ -113,3 +113,20 @@ export function planBars(videos, byVideo, todayKey) {
 
 // Per Monday-first week of a month: total counted posts (same rule as weekCount) for the right-hand column.
 export function weekTotal(list, mondayDate) { return weekCount(list, mondayDate); }
+
+// ---------- video-making performance ----------
+// "Tạo được" = the video is built and has a "Ngày làm" in QUAN-LY.csv. Script and voice have no date, so they are not measured.
+// madeOn(v): date key of "Ngày làm", '' when missing.
+const madeOn = v => dateKey(v['Ngày làm']);
+// today = made today; avg7 = made in the last 7 calendar days (today included) / 7, one decimal; stock = videos in "Sẵn sàng đăng";
+// stockDays = whole days the stock lasts at `perDay` videos per day (null when perDay is 0); level = 'red' < 2 days, 'yellow' < 5 days, '' otherwise.
+export function makingStats(videos, perDay, todayKey) {
+  const ago = k => (k ? daysBetween(k, todayKey) : -1);
+  const dated = videos.map(madeOn).filter(Boolean);
+  const today = dated.filter(k => k === todayKey).length;
+  const last7 = dated.filter(k => ago(k) >= 0 && ago(k) <= 6).length;
+  const stock = videos.filter(v => stageOf(v) === 'ready').length;
+  const stockDays = perDay > 0 ? Math.floor(stock / perDay) : null;
+  const level = stockDays === null ? '' : stockDays < 2 ? 'red' : stockDays < 5 ? 'yellow' : '';
+  return { today, avg7: Math.round(last7 / 7 * 10) / 10, last7, stock, stockDays, level };
+}
