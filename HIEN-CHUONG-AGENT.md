@@ -49,6 +49,7 @@ Duyệt diễn ra ở phiên của agent đó. Manager chỉ hiển thị tình 
 - Không tự chạy việc của agent khác (như Tooling tự tìm đề tài).
 - Nguồn cho nội dung pháp luật và cảnh báo lừa đảo phải là nguồn chính thống, ưu tiên văn bản gốc.
 - **Đối tượng:** giới trẻ từ 18 tuổi trở lên (CEO chốt 25/12/2026). Video có hài hước: câu mở một câu hai nghĩa rồi lật về nghĩa thật, vài câu đùa ngắn, cú lật cuối cho cười. Không đùa trên giới tính, xu hướng tính dục hay nạn nhân; không viết từ lóng nhạy cảm vào tiêu đề, caption, chữ trên hình; không bịa dữ kiện để đùa; chuyện nghiêm túc (tai nạn, lừa đảo, pháp luật) giữ nội dung nghiêm, chỉ đùa ở câu mở và câu kết.
+- **Công thức mỗi video (CEO chốt 25/12/2026):** hài hước + kiến thức + "gửi cho một người". Mở bằng câu hai nghĩa trong 3 giây đầu; thân có đúng 1 điểm kiến thức chính, có nguồn; kết bằng một câu khiến người xem nghĩ ngay đến một người cụ thể cần biết điều này (ví dụ "người nào quanh bạn hay quên đăng kiểm?"). Viết như câu hỏi hoặc lời gợi ý, KHÔNG ra lệnh "chia sẻ", "tag", "gửi ngay" (bài đăng Facebook cấm kêu gọi tương tác, xem anh-fb/quy-tac-bai-dang.md). Ghi cảm xúc chính vào cột Ghi chú.
 - Kịch bản kể theo ngôi "bạn". Hashtag không dấu. Mô tả không ghi câu "giọng đọc AI". Kiểm trùng với video đã có trước khi đề xuất.
 - Không tạo lại giọng khi chưa cần (tốn hạn mức tts-voice).
 
