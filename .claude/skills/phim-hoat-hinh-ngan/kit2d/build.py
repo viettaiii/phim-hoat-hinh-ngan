@@ -32,7 +32,7 @@ for a, b, t, end in phrases:
     else:
         rows.append([a, b, t, end])
 spec = {'folder': os.path.basename(d), 'total': data['total'], 'stop': cfg['stop'], 'key': cfg.get('key', 1),
-        'lib': True, 'karaoke': cfg.get('karaoke', False), 'silent': silent, 'landscape': cfg.get('layout') == 'ngang', 'slug': cfg.get('slug'), 'subs': [r[:3] for r in rows], 'drama': cfg.get('drama', False),
+        'lib': True, 'style': cfg.get('style', 'd'), 'karaoke': cfg.get('karaoke', False), 'silent': silent, 'landscape': cfg.get('layout') == 'ngang', 'slug': cfg.get('slug'), 'subs': [r[:3] for r in rows], 'drama': cfg.get('drama', False),
         'cues': (open(f'{KIT}/drama-sfx.js', encoding='utf-8').read() if cfg.get('drama') else '') + open(f'{d}/work/cues.js', encoding='utf-8').read()}
 json.dump(spec, open(f'{d}/work/spec.json', 'w', encoding='utf-8'), ensure_ascii=False)
 subprocess.run([sys.executable, f'{KIT}/mk.py', f'{d}/work/spec.json', os.path.dirname(d)], check=True)

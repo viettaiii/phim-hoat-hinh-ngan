@@ -51,3 +51,23 @@ test('mk.py: default is style D; "cu" keeps the old look; "c" brings the minimal
   assert.ok(readFileSync(join(c, 'common.js'), 'utf8').includes("'rgba(0,0,0,0)'") && !readFileSync(join(c, 'subs.js'), 'utf8').includes('strokeText'));
   assert.throws(() => make('04-x', 'z'));
 });
+
+test('lint_names + build.py: a project may declare TOTAL/SHOTS (the C template is not a library); style c is passed on and its names are checked', () => {
+  const root = mkdtempSync(join(tmpdir(), 'lint-'));
+  const proj = (name, style, shots) => {
+    const d = join(root, name); mkdirSync(join(d, 'work'), { recursive: true }); writeFileSync(join(d, 'voice.mp3'), '');
+    writeFileSync(join(d, 'video.json'), JSON.stringify({ stop: 270, key: 1, ...(style ? { style } : {}) }));
+    writeFileSync(join(d, 'work', 'phrases.json'), JSON.stringify({ total: 300, phrases: [[0, 100, 'a b c', false]] }));
+    writeFileSync(join(d, 'work', 'shots.js'), shots); writeFileSync(join(d, 'work', 'cues.js'), 'whoosh(30);'); return d;
+  };
+  const lint = d => { try { execFileSync('python3', [join(KIT, 'lint_names.py'), d], { stdio: 'pipe' }); return 0; } catch (e) { return e.status; } };
+  const own = 'const TOTAL = 300, SHOTS = [[0, f => {}]];\nfilm(SHOTS, []);\n';
+  assert.equal(lint(proj('01-d', '', own)), 0);                                  // D: TOTAL and SHOTS do not clash with c-film-mau.js
+  assert.equal(lint(proj('02-c-ok', 'c', own)), 0);
+  assert.equal(lint(proj('03-c-clash', 'c', 'const CC = 1;\n' + own)), 1);        // C: c.js declares CC
+  assert.equal(lint(proj('04-d-cc', '', 'const CC = 1;\n' + own)), 0);            // D does not load c.js
+  const d = proj('05-build', 'c', own);
+  execFileSync('python3', [join(KIT, 'build.py'), d], { stdio: 'pipe' });
+  assert.equal(JSON.parse(readFileSync(join(d, 'work', 'spec.json'), 'utf8')).style, 'c');
+  assert.ok(readFileSync(join(d, 'web', 'index.html'), 'utf8').includes('c.js'));
+});

@@ -81,10 +81,12 @@ def top_level_names(src):
         last = c; i += 1
     return names
 
-def kit_names(drama=False):
+def kit_names(drama=False, style='d'):
+    """Top-level names of the web/*.js files the page really loads. Skipped: the project's own film/thumb/subs, art-d.js (same names as art.js),
+    c-film-mau.js (a starter film.js template, not a library) and c.js unless the video uses style c."""
     out = {}
     for f in sorted(os.listdir(f'{KIT}/web')):
-        if not f.endswith('.js') or f in ('film.js', 'thumb.js', 'subs.js') or (f in ('drama.js', 'rail.js') and not drama):
+        if not f.endswith('.js') or f in ('film.js', 'thumb.js', 'subs.js', 'art-d.js', 'c-film-mau.js') or (f in ('drama.js', 'rail.js') and not drama) or (f == 'c.js' and style != 'c'):
             continue
         for k in top_level_names(open(f'{KIT}/web/{f}', encoding='utf-8').read()):
             out.setdefault(k, f)
@@ -92,7 +94,7 @@ def kit_names(drama=False):
 
 def check(folder):
     cfg = json.load(open(f'{folder}/video.json', encoding='utf-8')) if os.path.exists(f'{folder}/video.json') else {}
-    kit, bad = kit_names(cfg.get('drama', False)), []
+    kit, bad = kit_names(cfg.get('drama', False), cfg.get('style', 'd')), []
     for f in ('shots.js', 'thumb.js'):
         p = f'{folder}/work/{f}'
         if os.path.exists(p):
