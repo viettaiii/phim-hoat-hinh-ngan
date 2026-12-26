@@ -257,6 +257,11 @@ test('mix.json: valid kinds, unique ids, one suggested, defaults exist, skill ha
   assert.ok(mix.macDinh.every(i => ids.includes(i)));
   for (const k of mix.kieu) { assert.ok(k.ten && k.mota && k.giong); assert.ok(Array.isArray(k.nhomUuTien)); }
   const skill = await readFile(path.join(realRoot, '.claude/skills/tim-de-tai-video/SKILL.md'), 'utf8');
+  const groups = new Set(mix.nhomDeTai.map(g => g.id)); assert.equal(groups.size, mix.nhomDeTai.length);
+  for (const k of mix.kieu) assert.ok(k.nhomUuTien.every(g => groups.has(g)), 'unknown group in kind ' + k.id);
+  assert.equal(mix.gioiHanDanhSach.phapLuatLuaDaoToiDa, 2); assert.ok(mix.nhomDeTai.find(g => g.id === 'phap-luat-lua-dao').canNguonGoc);
+  assert.ok(!mix.kieu.find(k => k.id === 3).nhomUuTien.includes('phap-luat-lua-dao'), 'default mix must not boost law/scam');
+  assert.match(skill, /Phiên bản skill: 2\.2/); assert.match(skill, /CHƯA MỞ NGUỒN GỐC/); assert.match(skill, /10-12 chủ đề/);
   assert.match(skill, /## Bước 0: chọn kiểu mix/);
   assert.match(skill, /research\/config\/mix\.json/);
 });
