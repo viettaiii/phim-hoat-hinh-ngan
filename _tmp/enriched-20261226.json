@@ -1,0 +1,195 @@
+{
+ "request": "Tuần 28/12/2026-3/1/2027, tất cả 19 kiểu mix",
+ "improvements": [
+  "Gốc của Dubawa (nguồn của đề trứng) bị chặn bot, chưa mở được",
+  "VnExpress RSS lặp lại nhiều tin giống hôm qua; Wikipedia vẫn lẫn nhiều người thật",
+  "Chưa có số liệu TikTok/Facebook/YouTube, youtube-rss và user-data trống",
+  "Thiếu bước tự kiểm trùng kho cho đề do mình tự tìm (Monty Hall trùng video 20); nên chạy rank kèm tên đề ngay từ đầu"
+ ],
+ "topics": [
+  {
+   "name": "Hứa đầu năm: vì sao cứ phải đợi ngày 1/1?",
+   "summary": "Nghiên cứu Wharton (Dai, Milkman, Riis, Management Science): các mốc thời gian như sinh nhật, đầu tuần, đầu tháng, đầu năm làm người ta hăng hái theo đuổi mục tiêu vì tách mình khỏi 'bản thân cũ'; không chỉ tháng Một, và mốc nhỏ như thứ Hai cũng được.",
+   "pillar": "Tâm lý, hành vi",
+   "audience": "Người 18-44 tuổi hay hứa đầu năm",
+   "audienceInsight": "Tự trách mình bỏ cuộc sau vài tuần; muốn biết có phải mình yếu",
+   "reason": "Đúng tuần 1/1, bài Wharton đã đọc; đối tượng gửi cho bạn hay 'hẹn thứ Hai sẽ tập'",
+   "hook": "Bạn không lười. Bạn chỉ đang chờ một cái mốc.",
+   "angle": "Hứa vào mốc đẹp là chuyện bình thường, và mốc nhỏ (thứ Hai, đầu tháng) cũng dùng được; không hứa hẹn kết quả",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "newAngle": "Gần video 99 (tổng kết năm): 99 nói nhìn lại, đây nói hứa tới; nói rõ là tiếp nối video 99",
+   "sources": [
+    {
+     "title": "Need a Fresh Start? Here's How to Begin - Knowledge at Wharton",
+     "url": "https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/",
+     "collectedAt": "2026-12-26T05:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Rất dễ gửi 'đợi thứ Hai thì tập','Đồng cảm, nhẹ nhõm"
+    },
+    "emotion": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Tâm lý + hài, đúng kiểu 3 và 6"
+    },
+    "fit": {
+     "score": 76,
+     "basis": "inference",
+     "reason": "Bàn lịch, nhân vật khối, không cần cảnh phức tạp"
+    }
+   }
+  },
+  {
+   "name": "Chữ nổi: cậu bé đọc bằng ngón tay",
+   "summary": "Louis Braille sinh 4/1/1809 ở Coupvray (Pháp), mất thị lực năm ba tuổi; ở viện học sinh mù Paris ông biết 'chữ viết ban đêm' của Charles Barbier (ô 12 chấm, quân đội dùng đọc trong tối), rút lại thành ô 6 chấm để một ngón tay đọc trọn một ô. Nhiều trường học chỉ dùng rộng rãi sau khi ông mất (1852); 1878 Đại hội Thế giới về người mù công nhận.",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi thích chuyện có thật, nhẹ nhàng",
+   "audienceInsight": "Biết chữ nổi nhưng chưa biết nó khởi từ chữ của quân đội",
+   "reason": "Ngày này năm xưa 4/1; bài HISTORY.com đã đọc; không có nạn nhân",
+   "hook": "Có thứ chữ viết khởi đầu từ... lính cần đọc tin trong bóng tối.",
+   "angle": "Quân đội làm ra bản 12 chấm rườm rà; một học sinh mù rút còn 6 chấm và cả thế giới dùng; tránh kể bi kịch, kể bằng cải tiến",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Louis Braille is born - HISTORY.com",
+     "url": "https://www.history.com/this-day-in-history/january-4/louis-braille-is-born",
+     "collectedAt": "2026-12-26T05:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Chuyện lạ có thật, ít người biết nguồn gốc quân đội"
+    },
+    "emotion": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Cảm hứng nhẹ"
+    },
+    "fit": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Kiểu 5 và 17: lịch sử có cú lật"
+    },
+    "production": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Cần vẽ ô chấm nổi và ngón tay rõ"
+    }
+   }
+  },
+  {
+   "name": "Đổi tiền lì xì qua mạng: cọc 20-50% rồi bị chặn",
+   "summary": "Công an TP Đồng Nai cảnh báo (VTV 26/12/2026): dịch vụ đổi tiền mới, tiền lẻ trên Facebook, Zalo, TikTok yêu cầu chuyển cọc 20-50%, nhận tiền xong chặn liên lạc; có trường hợp nhận tiền giả, giấy vụn hoặc bị dẫn vào link giả lấy OTP. Khuyến cáo đổi ở ngân hàng, tổ chức tín dụng hợp pháp.",
+   "pillar": "Lừa đảo, pháp luật",
+   "audience": "Người 18-44 tuổi chuẩn bị Tết, lì xì",
+   "audienceInsight": "Cần tiền lẻ mới để lì xì, gấp và dễ tin giá hời",
+   "reason": "Đúng mùa Tết, nhóm cảnh báo từ cơ quan chức năng kéo chia sẻ; nguồn VTV đăng lại cảnh báo của công an",
+   "hook": "Tiền mới để lì xì, nhưng tiền cọc của bạn thì không mới mà... không về.",
+   "angle": "Ba dấu hiệu: cọc trước, chỉ giao qua mạng, link lạ xin OTP; cách an toàn là ngân hàng",
+   "format": "Video dọc 1,5 phút",
+   "platforms": [
+    "Facebook",
+    "TikTok"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Cảnh báo lừa đảo đổi tiền mới, tiền lẻ dịp Tết - VTV",
+     "url": "https://vtv.vn/canh-bao-lua-dao-doi-tien-moi-tien-le-dip-tet-100261225193813509.htm",
+     "collectedAt": "2026-12-26T05:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 78,
+     "basis": "inference",
+     "reason": "Cảnh báo tiền bạc dịp Tết dễ được chia sẻ cho người thân"
+    },
+    "emotion": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Lo lắng nhẹ, thực dụng"
+    },
+    "fit": {
+     "score": 74,
+     "basis": "inference",
+     "reason": "Kiểu 4, kênh có nhóm cảnh báo"
+    },
+    "production": {
+     "score": 84,
+     "basis": "inference",
+     "reason": "Điện thoại, phong bì, dấu chặn: hình khối đơn giản"
+    }
+   }
+  },
+  {
+   "name": "Luộc trứng chung nồi cơm: có độc thật không?",
+   "summary": "VnExpress 25/12/2026 dẫn trang kiểm chứng Dubawa (Nigeria): lời cảnh báo 'độc tố trên vỏ trứng' gây hiểu lầm, chưa có bằng chứng vỏ chứa độc chất làm thức ăn nấu chín thành độc; chuyên gia vẫn khuyên nấu riêng để tránh lây nhiễm chéo, rửa vỏ trước và nấu đủ nóng (trên 70 độ C theo một chuyên gia).",
+   "pillar": "Đời thường",
+   "audience": "Người 18-44 tuổi, nhất là người ở trọ, nấu nhanh",
+   "audienceInsight": "Hay nấu trứng chung nồi cơm cho tiện, tiết kiệm gas",
+   "reason": "Bài VnExpress mới 25/12; mẹo gần gũi, hook hiểu nhầm 'độc' rồi lật",
+   "hook": "Nồi cơm của bạn có thể đang nấu hai thứ: cơm và... nỗi lo.",
+   "angle": "Hiểu nhầm 'độc tố' rồi lật về điều chuyên gia thực sự lo: lây nhiễm chéo và vỏ bẩn",
+   "format": "Video dọc 1,5 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [
+    "C37"
+   ],
+   "sources": [
+    {
+     "title": "Có nên luộc trứng chung nồi cơm? - VnExpress",
+     "url": "https://vnexpress.net/co-nen-luoc-trung-chung-noi-com-5160146.html",
+     "collectedAt": "2026-12-26T05:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Mẹo đời thường dễ gửi người hay nấu chung"
+    },
+    "emotion": {
+     "score": 50,
+     "basis": "inference",
+     "reason": "Nhẹ, tò mò"
+    },
+    "fit": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Kiểu 15 + 2, hài hiểu nhầm"
+    },
+    "production": {
+     "score": 86,
+     "basis": "inference",
+     "reason": "Nồi, trứng, hạt cơm: rất dễ dựng"
+    }
+   }
+  }
+ ]
+}

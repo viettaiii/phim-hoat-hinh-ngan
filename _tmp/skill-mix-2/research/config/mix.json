@@ -1,0 +1,213 @@
+{
+  "ghiChu": "Danh sách kiểu mix (kieu) và nhóm đề tài (nhomDeTai) cho skill tim-de-tai-video. Thêm mục mới: thêm vào mảng, id mới (không đổi id cũ). Không cần sửa SKILL.md.",
+  "macDinh": [
+    3
+  ],
+  "kieu": [
+    {
+      "id": 1,
+      "ten": "Hài hước thuần",
+      "mota": "Chơi chữ, chuyện đời thường, không kèm kiến thức.",
+      "nhomUuTien": [
+        "doi-song-18-30",
+        "ngon-ngu",
+        "trend-meme"
+      ],
+      "giong": "Hài, câu hai nghĩa rồi lật về nghĩa thật."
+    },
+    {
+      "id": 2,
+      "ten": "Hài hước + kiến thức",
+      "mota": "Mở bằng câu đùa, phần giữa là một điều bất ngờ có nguồn.",
+      "nhomUuTien": [
+        "khoa-hoc-suc-khoe",
+        "chuyen-la-ky-luc",
+        "cong-nghe-ai"
+      ],
+      "giong": "Đùa ở mở và kết, giữa rõ ràng."
+    },
+    {
+      "id": 3,
+      "ten": "Hài hước + kiến thức + gửi cho một người",
+      "mota": "Công thức Hiến chương: vui, có điều học được, và có một người bạn muốn gửi cho.",
+      "nhomUuTien": [
+        "doi-song-18-30",
+        "tien-bac-doi-thuong",
+        "tam-ly-hai"
+      ],
+      "giong": "Hài nhẹ, ngôi 'bạn', kết bằng điều đáng nhớ.",
+      "deXuat": true
+    },
+    {
+      "id": 4,
+      "ten": "Hài hước + cảnh báo lừa đảo / tiền bạc / pháp luật",
+      "mota": "Phần nội dung giữ nghiêm, chỉ đùa ở mở và kết. Chỉ dùng khi CEO chọn đúng kiểu này; vẫn tối đa 1-2 đề tài pháp luật/lừa đảo.",
+      "nhomUuTien": [
+        "phap-luat-lua-dao",
+        "tien-bac-doi-thuong"
+      ],
+      "giong": "Nghiêm ở giữa, đùa nhẹ hai đầu; bắt buộc nguồn chính thống.",
+      "nguonChinhThong": true
+    },
+    {
+      "id": 5,
+      "ten": "Hài hước + lịch sử / chuyện lạ",
+      "mota": "'Ngày này năm xưa', chuyện lạ có thật.",
+      "nhomUuTien": [
+        "lich-su-hai",
+        "chuyen-la-ky-luc",
+        "van-hoa-le-hoi-the-gioi"
+      ],
+      "giong": "Kể như chuyện cười có thật."
+    },
+    {
+      "id": 6,
+      "ten": "Hài hước + tâm lý / hành vi",
+      "mota": "Trò thử, thí nghiệm nhỏ, vì sao ta hay làm vậy.",
+      "nhomUuTien": [
+        "tam-ly-hai",
+        "do-vui"
+      ],
+      "giong": "Hài, tò mò, không thuyết giáo."
+    },
+    {
+      "id": 8,
+      "ten": "Hài hước + đời sống 18-30",
+      "mota": "Lương, thuê nhà, công sở, hẹn hò, tiêu tiền theo cảm xúc; tự giễu nhẹ.",
+      "nhomUuTien": [
+        "doi-song-18-30",
+        "tien-bac-doi-thuong"
+      ],
+      "giong": "Tự giễu nhẹ, ngôi 'bạn', không thuyết giáo."
+    },
+    {
+      "id": 9,
+      "ten": "Hài hước + ngôn ngữ, văn hóa, trend",
+      "mota": "Từ ngữ, tiếng lóng, lễ hội thế giới, giải thích trend và meme.",
+      "nhomUuTien": [
+        "ngon-ngu",
+        "van-hoa-le-hoi-the-gioi",
+        "trend-meme"
+      ],
+      "giong": "Tò mò, chơi chữ, không dùng hình hay nhạc có bản quyền."
+    },
+    {
+      "id": 10,
+      "ten": "Hài hước + công nghệ, AI, đố vui",
+      "mota": "Công nghệ và AI đời thường, đố vui, bạn chọn gì.",
+      "nhomUuTien": [
+        "cong-nghe-ai",
+        "do-vui",
+        "giai-tri-so-lieu"
+      ],
+      "giong": "Hài, nhanh, người xem tự chọn."
+    },
+    {
+      "id": 7,
+      "ten": "Tự chọn",
+      "mota": "CEO tự nhập kiểu mix hoặc ghép nhiều số.",
+      "nhomUuTien": [],
+      "giong": "Theo lời CEO."
+    }
+  ],
+  "luatChung": [
+    "Nguồn phải đọc gốc",
+    "Khán giả 18+",
+    "Không đùa trên giới tính, xu hướng tính dục, nạn nhân",
+    "Không tự viết kịch bản"
+  ],
+  "nhomDeTai": [
+    {
+      "id": "doi-song-18-30",
+      "ten": "Đời sống 18-30",
+      "mota": "Lương, thuê nhà, công sở, burnout, hẹn hò, tiêu tiền theo cảm xúc, kể vui và tự giễu.",
+      "toiDa": 2
+    },
+    {
+      "id": "tam-ly-hai",
+      "ten": "Tâm lý hài",
+      "mota": "Vì sao ta hay làm vậy, trò thử, thí nghiệm nhỏ.",
+      "toiDa": 2
+    },
+    {
+      "id": "cong-nghe-ai",
+      "ten": "Công nghệ và AI đời thường",
+      "mota": "Điện thoại, ứng dụng, AI trong việc hằng ngày, không thuyết giáo.",
+      "toiDa": 2
+    },
+    {
+      "id": "chuyen-la-ky-luc",
+      "ten": "Chuyện lạ và kỷ lục",
+      "mota": "Chuyện lạ có thật, kỷ lục, con số bất ngờ có nguồn.",
+      "toiDa": 2
+    },
+    {
+      "id": "lich-su-hai",
+      "ten": "Lịch sử kể hài",
+      "mota": "'Ngày này năm xưa', kể như chuyện cười có thật.",
+      "toiDa": 2
+    },
+    {
+      "id": "ngon-ngu",
+      "ten": "Ngôn ngữ, từ ngữ, tiếng lóng",
+      "mota": "Nguồn gốc từ, tiếng lóng, cách nói, chơi chữ.",
+      "toiDa": 2
+    },
+    {
+      "id": "van-hoa-le-hoi-the-gioi",
+      "ten": "Văn hóa và lễ hội thế giới",
+      "mota": "Lễ hội, tập tục lạ ở nơi khác, so với mình.",
+      "toiDa": 2
+    },
+    {
+      "id": "trend-meme",
+      "ten": "Trend và meme giải thích",
+      "mota": "Giải thích trend, meme đang nói về gì; chỉ khi video ra kịp và không dùng hình có bản quyền.",
+      "toiDa": 2
+    },
+    {
+      "id": "tien-bac-doi-thuong",
+      "ten": "Tiền bạc đời thường",
+      "mota": "Chi tiêu, tiết kiệm, mẹo tiền bạc quen thuộc. Không phải pháp luật.",
+      "toiDa": 2
+    },
+    {
+      "id": "do-vui",
+      "ten": "Đố vui và bạn chọn gì",
+      "mota": "Câu đố, so hai lựa chọn, người xem tự chọn.",
+      "toiDa": 2
+    },
+    {
+      "id": "giai-tri-so-lieu",
+      "ten": "Phim, game, âm nhạc (chỉ sự kiện, số liệu)",
+      "mota": "Chỉ dùng sự kiện và con số; không dùng hình, nhạc, cảnh phim, nhân vật có bản quyền.",
+      "toiDa": 2
+    },
+    {
+      "id": "khoa-hoc-suc-khoe",
+      "ten": "Khoa học và sức khỏe",
+      "mota": "Khoa học, thiên văn, sức khỏe có nguồn chính thống.",
+      "toiDa": 2
+    },
+    {
+      "id": "dip-sap-toi",
+      "ten": "Dịp sắp tới",
+      "mota": "Lễ, Tết, lịch nghỉ, mùa vụ, hiện tượng thiên văn trong 2-4 tuần.",
+      "toiDa": 2
+    },
+    {
+      "id": "phap-luat-lua-dao",
+      "ten": "Pháp luật, lừa đảo",
+      "mota": "Chỉ khi thật đáng: có hạn hiệu lực rõ hoặc nhiều người dễ dính. Bắt buộc nguồn chính thống.",
+      "toiDa": 2,
+      "gioiHanChung": 2,
+      "canNguonGoc": true
+    }
+  ],
+  "gioiHanDanhSach": {
+    "tongMin": 10,
+    "tongMax": 12,
+    "moiNhomToiDa": 2,
+    "phapLuatLuaDaoToiDa": 2
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "request": "Lô 10 đề tài chia nhóm, tuần 5/1-18/1/2027, tất cả kiểu mix (skill 2.2)",
+  "improvements": [
+    "timeanddate chặn Cloudflare, earthsky đóng kết nối: cận nhật 3/1/2027 chỉ có tóm tắt tìm kiếm",
+    "Chưa mở Google Year in Search gốc và trang Guinness gốc",
+    "youtube-rss và user-data vẫn bỏ qua, chưa có số liệu TikTok, Facebook, YouTube",
+    "Chưa có nguồn gốc (Sở Nội vụ TP.HCM) cho số liệu thưởng Tết"
+  ],
+  "topics": [
+    {
+      "name": "Lốp và lò vi sóng: tiếng lóng tình cảm của năm 2026",
+      "summary": "Google Year in Search 2026 VN: nhóm Gen Z Vocab có lốp (người dự phòng trong chuyện tình), lò vi sóng (chia tay rồi quay lại, hâm nóng lần nữa), suộc, khê, chan đê. Soha giải nghĩa 14/12/2026.",
+      "pillar": "Ngôn ngữ, tiếng lóng",
+      "audience": "Người 18-35 tuổi",
+      "audienceInsight": "Nghe từ lóng thấy quen, muốn biết nó đến từ hình ảnh nào",
+      "reason": "Bảng từ khóa năm vừa công bố; peak và manifest đã nằm trong kho ý tưởng, lốp chưa có",
+      "hook": "Cái lốp đi làm gì ngoài chuyện bánh xe? Và vì sao người ta cứ hâm đồ ăn thừa bằng lò vi sóng?",
+      "angle": "Kể như nhật ký chiếc xe: lốp chính, lốp dự phòng, lò vi sóng; chơi chữ hai nghĩa rồi lật về nghĩa tiếng lóng, không đùa trên giới tính",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Giải mã 10 từ khoá được gen Z bùng nổ tìm kiếm trên Google năm 2026 - Soha", "url": "https://soha.vn/giai-ma-10-tu-khoa-duoc-gen-z-bung-no-tim-kiem-tren-google-nam-2026-198261214162212375.htm", "collectedAt": "2026-12-26T07:30:00Z" }],
+      "criteria": {
+        "engagement": { "score": 78, "basis": "inference", "reason": "Dễ gửi cho một người, chơi chữ hai nghĩa đúng khẩu vị 18+" },
+        "emotion": { "score": 70, "basis": "inference", "reason": "Buồn cười, đồng cảm" },
+        "fit": { "score": 82, "basis": "inference", "reason": "Kiểu 9 và 8, hình vật dụng gánh trò" },
+        "production": { "score": 82, "basis": "inference", "reason": "Bánh xe, lò vi sóng là hình khối đơn giản" }
+      }
+    },
+    {
+      "name": "Mèo Donut điếc mà kêu to nhất thế giới",
+      "summary": "18/12/2026 mèo Siberia điếc tên Donut (4 tuổi, Nottingham, Anh) được Guinness công nhận mèo nhà có tiếng kêu lớn nhất, 82,7 decibel, ngang máy hút bụi; ngày kiểm tra chưa đạt mức tối thiểu 80 decibel, chủ thu âm sau đó và Guinness xác nhận.",
+      "pillar": "Chuyện lạ và kỷ lục",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Thích chuyện đáng yêu, có cú bất ngờ không cần giải thích dài",
+      "reason": "Kỷ lục mới 18/12/2026; chuyện lạ nhẹ cho tuần đầu năm",
+      "hook": "Con mèo không nghe được gì lại là con mèo kêu to nhất thế giới. Nó có biết mình ồn đến đâu không?",
+      "angle": "Chi tiết ít ai để ý: ngày đo chính thức mèo chưa đủ 80 decibel, đến khi người kiểm tra về rồi mới thu được 82,7",
+      "format": "Video dọc 90 giây đến 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Mèo điếc lập kỷ lục về tiếng kêu lớn nhất thế giới - VnExpress (theo BBC)", "url": "https://vnexpress.net/meo-diec-lap-ky-luc-ve-tieng-keu-lon-nhat-the-gioi-5158191.html", "collectedAt": "2026-12-26T07:35:00Z" }],
+      "criteria": {
+        "engagement": { "score": 66, "basis": "inference", "reason": "Mèo dễ chia sẻ nhưng chuyện tin ngắn, ít điều để thảo luận" },
+        "emotion": { "score": 72, "basis": "inference", "reason": "Dễ thương, ngạc nhiên" },
+        "fit": { "score": 70, "basis": "inference", "reason": "Kiểu 5, dùng con vật hoạt hình; kho đã có mèo nhảy dù nên cần góc riêng" },
+        "production": { "score": 85, "basis": "inference", "reason": "Một nhân vật mèo, thước đo decibel" }
+      }
+    },
+    {
+      "name": "Bánh có hạt đậu giấu bên trong: vì sao người Pháp ăn bánh vua ngày 6/1",
+      "summary": "Hiển linh 6/1: người Pháp ăn galette des rois có giấu vật nhỏ (fève), ai cắn trúng làm vua trong ngày. Bài ghi Hiển linh vào Tây phương khoảng thế kỷ 4; lối đổi vai chủ tớ trong lễ Saturnalia La Mã được nhắc như nguồn gốc ngoại đạo, các nguồn không thống nhất.",
+      "pillar": "Văn hóa và lễ hội thế giới",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Thích tập tục lạ so với Tết mình, và câu chuyện ai cắn trúng",
+      "reason": "Đúng ngày 6/1, cuối kỳ nghỉ lễ cuối năm",
+      "hook": "Ở Pháp, cắn trúng thứ cứng trong bánh là chuyện may. Ở nhà bạn, cắn trúng xương là chuyện xui.",
+      "angle": "Chơi chữ cắn trúng may hay xui, rồi lật sang tập tục đổi vai chủ tớ; nói rõ nguồn gốc ngoại đạo là giả thuyết",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "Epiphany: why do we eat a galette des rois on January 6? - Sortiraparis", "url": "https://www.sortiraparis.com/en/where-to-eat-in-paris/food-events/articles/236843-epiphany-what-is-celebrated-on-this-day-and-why-do-we-eat-a-galette-des-rois-on-january-6", "collectedAt": "2026-12-26T08:00:00Z" }],
+      "criteria": {
+        "engagement": { "score": 58, "basis": "inference", "reason": "Văn hóa xa với phần đông người xem Việt" },
+        "emotion": { "score": 62, "basis": "inference", "reason": "Tò mò, vui" },
+        "fit": { "score": 66, "basis": "inference", "reason": "Kiểu 14 và 5; cần nguồn thứ hai về nguồn gốc" },
+        "production": { "score": 72, "basis": "inference", "reason": "Chiếc bánh tròn, vương miện, dễ vẽ" }
+      }
+    },
+    {
+      "name": "Blue Monday: ngày buồn nhất năm do một công ty du lịch bịa ra",
+      "summary": "Tâm lý gia Cliff Arnall đưa ra ý niệm Blue Monday năm 2005 trong chiến dịch của công ty du lịch Sky Travel, công thức gồm thời tiết, nợ, lương, thời gian từ Giáng sinh, quyết tâm đầu năm bỏ dở; thường rơi vào thứ Hai thứ ba của tháng 1 (năm 2027 là 18/1). Chuyên gia cho biết nghiên cứu quy mô lớn không ủng hộ có một ngày buồn nhất.",
+      "pillar": "Tâm lý hài",
+      "audience": "Người 22-44 tuổi",
+      "audienceInsight": "Hay nói thứ Hai buồn quá, thích biết có người bịa ra cả công thức",
+      "reason": "Rơi vào 18/1/2027; kể giải ảo, không thuyết giáo",
+      "hook": "Có một ngày trong năm được tính ra bằng công thức là buồn nhất. Công thức do người bán vé du lịch đặt ra.",
+      "angle": "Kể như phi vụ bán vé nghỉ hè; kết bằng nhẹ nhàng: buồn tháng 1 có thật, nhưng không có ngày chung cho mọi người; không thay lời khuyên y tế",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Blue Monday: Let us lay this mental health myth to rest - Medical News Today", "url": "https://www.medicalnewstoday.com/amp/articles/mental-health-myth-blue-monday-depression-sad-january", "collectedAt": "2026-12-26T08:05:00Z" }],
+      "criteria": {
+        "engagement": { "score": 74, "basis": "inference", "reason": "Dễ gửi bạn ngày thứ Hai, có cú lật" },
+        "emotion": { "score": 72, "basis": "inference", "reason": "Nhẹ nhõm, buồn cười" },
+        "fit": { "score": 80, "basis": "inference", "reason": "Kiểu 6, tâm lý hài" },
+        "production": { "score": 78, "basis": "inference", "reason": "Lịch, công thức, vé du lịch" }
+      }
+    },
+    {
+      "name": "Sợ về quê ăn Tết: ba ngày, ba câu hỏi",
+      "summary": "VnExpress Sức khỏe 11/2/2026 kể ca người trẻ lo về quê vì những câu hỏi lương, việc, chuyện cưới; khảo sát tự nguyện trên VnExpress hơn 5.000 lượt tham gia nêu áp lực tài chính và câu hỏi soi mói đời tư là hai lý do. Tết Đinh Mùi mùng 1 là 6/2/2027.",
+      "pillar": "Đời sống 18-30",
+      "audience": "Người 22-44 tuổi",
+      "audienceInsight": "Quen với mùng 1 hỏi việc, mùng 2 hỏi lương, mùng 3 hỏi chuyện cưới",
+      "reason": "Ba tuần trước Tết, người trẻ bắt đầu tính chuyện về quê",
+      "hook": "Mùng 1 hỏi việc, mùng 2 hỏi lương, mùng 3 hỏi cưới. Có người học thuộc kịch bản trước khi về.",
+      "angle": "Kể bằng ba tờ lịch xé dần; trả lời bằng một câu cười trừ có thật; không nêu tên ai, không dẫn lời nhân vật trong bài",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Hội chứng sợ Tết ở người trẻ - VnExpress Sức khỏe", "url": "https://vnexpress.net/hoi-chung-so-tet-o-nguoi-tre-5014540.html", "collectedAt": "2026-12-26T08:20:00Z" }],
+      "criteria": {
+        "engagement": { "score": 84, "basis": "inference", "reason": "Rất dễ gửi cho một người và bình luận kể chuyện nhà mình" },
+        "emotion": { "score": 80, "basis": "inference", "reason": "Đồng cảm mạnh, buồn cười" },
+        "fit": { "score": 84, "basis": "inference", "reason": "Kiểu 3 và 8, đúng nỗi đau người 18+" },
+        "production": { "score": 76, "basis": "inference", "reason": "Nhân vật hình khối, lịch, bao lì xì" }
+      }
+    },
+    {
+      "name": "Kiệt sức vì dọn lỗi AI: AI làm nhanh, người kiểm tra lâu",
+      "summary": "VnExpress 7/10/2026: nhân viên truyền thông phải sửa lại số liệu bịa của AI, mở thêm AI thứ hai để bắt lỗi, hai AI trả lời trái nhau rồi phải mở tài liệu gốc; người trong bài ước tính 30 phút cho AI, thêm khoảng một giờ để kiểm lại. Một ca kể trong bài, không phải mức trung bình.",
+      "pillar": "Công nghệ và AI đời thường",
+      "audience": "Người 22-40 tuổi đi làm văn phòng",
+      "audienceInsight": "Ai dùng AI cũng từng mất công sửa việc nó làm",
+      "reason": "Công sở đầu năm; kho đã có video 55 nói vì sao AI sai mà tự tin, cần góc khác (khối lượng công việc)",
+      "hook": "AI làm xong trong 30 giây. Bạn kiểm lại hết một tiếng. Vậy ai đang làm việc cho ai?",
+      "angle": "Hai trợ lý hình khối bắt lỗi nhau, người ngồi giữa; nêu rõ đây là một ca kể, không nói như mức chung",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "Kiệt sức vì dọn lỗi AI - VnExpress Hôm Nay", "url": "https://vnexpress.net/kiet-suc-vi-don-loi-ai-5129247.html", "collectedAt": "2026-12-26T08:30:00Z" }],
+      "criteria": {
+        "engagement": { "score": 72, "basis": "inference", "reason": "Người đi làm đồng cảm, tranh luận được" },
+        "emotion": { "score": 68, "basis": "inference", "reason": "Bực bội rồi bật cười" },
+        "fit": { "score": 74, "basis": "inference", "reason": "Kiểu 10 và 3; gần video 55 nên điểm trừ" },
+        "production": { "score": 72, "basis": "inference", "reason": "Hai robot đơn giản" }
+      }
+    },
+    {
+      "name": "Trái Đất gần Mặt Trời nhất đúng giữa mùa đông",
+      "summary": "Nguồn tìm kiếm (EarthSky, National Today, Stern Gucker) ghi cận nhật rơi vào khoảng 3/1/2027 lúc 02:33 UTC (9:33 giờ Việt Nam), khoảng 147,1 triệu km; vì trục nghiêng chứ không phải khoảng cách quyết định mùa. Chưa mở được trang gốc.",
+      "pillar": "Khoa học, thiên văn",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Nhiều người nghĩ mùa đông là lúc xa Mặt Trời nhất",
+      "reason": "Ngày 3/1/2027; cú lật vì sao lạnh mà vẫn gần",
+      "hook": "Tháng này Trái Đất gần Mặt Trời nhất trong năm. Vậy sao bạn vẫn run?",
+      "angle": "Đố vui lật ngược: xa hay gần mới lạnh; lấy trục nghiêng làm đáp án",
+      "format": "Video dọc 90 giây",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Earth at Perihelion – Jan. 2, 2027 - National Today (tìm kiếm)", "url": "https://nationaltoday.com/earth-at-perihelion/", "collectedAt": "2026-12-26T07:50:00Z" }],
+      "criteria": {
+        "engagement": { "score": 62, "basis": "inference", "reason": "Cú lật hay, chuyện quen" },
+        "emotion": { "score": 58, "basis": "inference", "reason": "Ngạc nhiên" },
+        "fit": { "score": 70, "basis": "inference", "reason": "Kiểu 2 và 10, ngày cố định" },
+        "production": { "score": 82, "basis": "inference", "reason": "Quả cầu, vòng quay đơn giản" }
+      }
+    },
+    {
+      "name": "Wikipedia 25 tuổi: vì sao cuốn bách khoa ai cũng sửa được lại sống sót",
+      "summary": "Wikipedia tiếng Việt ghi bắt đầu hoạt động 15/1/2001, 25 năm trước, sáng lập bởi Jimmy Wales và Larry Sanger, không chạy quảng cáo, do Wikimedia Foundation quản lý. Chỉ dùng sự kiện, không dùng logo.",
+      "pillar": "Lịch sử kể hài",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Ai cũng dùng Wikipedia, ít người biết nó chạy thế nào",
+      "reason": "Kỷ niệm 25 năm vào 15/1/2027; kho có nhiều video kiến thức, chưa có chuyện trang web",
+      "hook": "Một cuốn sách ai cũng sửa được, mà 25 năm vẫn chưa sập. Sao lại thế?",
+      "angle": "Bạn viết bậy vào sách, vài phút sau có người sửa lại; kể bằng các nhân vật tình nguyện hình khối; không dùng logo hay hình quả cầu thật",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "Wikipedia - Wikipedia tiếng Việt", "url": "https://vi.wikipedia.org/wiki/Wikipedia", "collectedAt": "2026-12-26T08:10:00Z" }],
+      "criteria": {
+        "engagement": { "score": 60, "basis": "inference", "reason": "Quen nhưng ít cảm xúc mạnh" },
+        "emotion": { "score": 58, "basis": "inference", "reason": "Tò mò" },
+        "fit": { "score": 66, "basis": "inference", "reason": "Kiểu 5 và 2; chuyện tự nói về mình, cần một nguồn thứ hai" },
+        "production": { "score": 70, "basis": "inference", "reason": "Trang giấy, bút, cần tránh logo" }
+      }
+    },
+    {
+      "name": "Con tàu của Theseus: thay hết ván gỗ thì còn là tàu cũ không?",
+      "summary": "Plutarch kể người Athens giữ con tàu của Theseus bằng cách thay ván mục từng tấm; câu hỏi là thay hết thì có còn là tàu cũ; Hobbes (1655) hỏi thêm về chiếc tàu thứ hai ghép từ ván cũ. Nguồn: Wikipedia tiếng Anh.",
+      "pillar": "Đố vui và bạn chọn gì",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Quen với chuyện đổi điện thoại, đổi tủ, đổi việc, hỏi mình là ai sau từng lần thay",
+      "reason": "Evergreen, đầu năm hay hỏi bản thân đã đổi chưa",
+      "hook": "Bạn thay từng cái ván của con tàu, 10 năm sau không còn tấm nào cũ. Đó là tàu cũ hay tàu mới?",
+      "angle": "Hỏi người xem chọn, chiếc tàu thứ hai ghép từ ván cũ làm câu hỏi thứ hai; không kể đáp án đúng vì không có",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Ship of Theseus - Wikipedia", "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus", "collectedAt": "2026-12-26T08:40:00Z" }],
+      "criteria": {
+        "engagement": { "score": 76, "basis": "inference", "reason": "Câu hỏi để tranh luận trong bình luận" },
+        "emotion": { "score": 62, "basis": "inference", "reason": "Suy nghĩ, tò mò" },
+        "fit": { "score": 78, "basis": "inference", "reason": "Kiểu 8, 10 và 17" },
+        "production": { "score": 86, "basis": "inference", "reason": "Con tàu gỗ, thay ván, rất dễ dựng" }
+      }
+    },
+    {
+      "name": "Thưởng Tết 12 triệu: con số trung bình nói gì về túi bạn",
+      "summary": "Sở Nội vụ TP.HCM khảo sát sơ bộ 5.550 doanh nghiệp (qua báo): thưởng Tết Đinh Mùi 2027 bình quân khoảng 12,08 triệu đồng/người (năm trước 12,02); Tết Dương lịch 2027 khoảng 3,04 triệu; 21,48% doanh nghiệp báo gặp khó khăn; chỉ là khảo sát trong TP.HCM, chưa đại diện cả nước.",
+      "pillar": "Tiền bạc đời thường",
+      "audience": "Người 22-44 tuổi đi làm",
+      "audienceInsight": "Ai cũng so thưởng của mình với con số trung bình",
+      "reason": "Cuối năm, hạn dùng đến hết Tết; số liệu sơ bộ có thể đổi khi Sở công bố chính thức",
+      "hook": "Trung bình thưởng Tết 12 triệu. Vậy sao bạn nhận không ra con số đó?",
+      "angle": "Trung bình bị kéo bởi vài nơi thưởng rất cao: kể bằng dãy người xếp hàng nhận thưởng; chỉ nói số đã đọc, ghi sơ bộ và chỉ TP.HCM",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "TP.HCM: Thưởng Tết Nguyên đán 2027 bình quân hơn 12 triệu đồng/người - Tạp chí Nông thôn Nông nghiệp Lao động (tcnnld)", "url": "https://tcnnld.vn/news/detail/75591/Thanh-pho-Ho-Chi-Minh-Thuong-Tet-Nguyen-dan-2027-binh-quan-hon-12-trieu-dongnguoi.html", "collectedAt": "2026-12-26T08:45:00Z" }],
+      "criteria": {
+        "engagement": { "score": 76, "basis": "inference", "reason": "Số tiền, so với bản thân, dễ bình luận" },
+        "emotion": { "score": 70, "basis": "inference", "reason": "Háo hức, hơi chạnh lòng" },
+        "fit": { "score": 74, "basis": "inference", "reason": "Kiểu 3 và 8, tiền bạc đời thường" },
+        "production": { "score": 76, "basis": "inference", "reason": "Dãy người, túi tiền, cột số" }
+      }
+    }
+  ]
+}

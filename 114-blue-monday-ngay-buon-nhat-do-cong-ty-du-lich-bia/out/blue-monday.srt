@@ -1,0 +1,200 @@
+1
+00:00:00,000 --> 00:00:01,533
+Có một ngày trong năm được tính
+
+2
+00:00:01,533 --> 00:00:03,033
+ra bằng công thức là buồn nhất.
+
+3
+00:00:03,633 --> 00:00:05,600
+Công thức đó do một công ty du lịch đặt ra.
+
+4
+00:00:06,233 --> 00:00:07,267
+Đó là Blue Monday,
+
+5
+00:00:07,567 --> 00:00:09,233
+thường rơi vào thứ Hai thứ ba của tháng Một.
+
+6
+00:00:09,833 --> 00:00:12,400
+Năm 2027, đó là ngày 18 tháng Một.
+
+7
+00:00:13,000 --> 00:00:14,433
+Theo bài của Medical News Today,
+
+8
+00:00:14,767 --> 00:00:16,700
+ý niệm này xuất hiện năm 2005,
+
+9
+00:00:17,067 --> 00:00:18,067
+trong một chiến dịch quảng cáo
+
+10
+00:00:18,067 --> 00:00:20,267
+của một công ty du lịch, nay đã ngừng hoạt động.
+
+11
+00:00:20,933 --> 00:00:22,433
+Một nhà tâm lý học đã đưa
+
+12
+00:00:22,433 --> 00:00:23,933
+ra một công thức để chọn ngày.
+
+13
+00:00:24,567 --> 00:00:26,600
+Công thức tính cả thời tiết, mức nợ, lương tháng,
+
+14
+00:00:26,600 --> 00:00:27,033
+động lực.
+
+15
+00:00:27,633 --> 00:00:28,933
+Và cả thời gian từ Giáng sinh,
+
+16
+00:00:29,267 --> 00:00:31,400
+lẫn thời gian bạn bỏ dở quyết tâm đầu năm.
+
+17
+00:00:32,000 --> 00:00:34,300
+Giờ bạn thử đo xem, quyết tâm đầu năm của bạn
+
+18
+00:00:34,300 --> 00:00:35,333
+bỏ dở được mấy ngày rồi?
+
+19
+00:00:35,900 --> 00:00:37,367
+Chính bài báo viết rằng những yếu
+
+20
+00:00:37,367 --> 00:00:39,067
+tố đó không đo được cho mọi người,
+
+21
+00:00:39,467 --> 00:00:41,133
+nên công thức này không có cơ sở khoa học.
+
+22
+00:00:41,733 --> 00:00:44,067
+Một bác sĩ tâm thần trong bài nói các nghiên cứu
+
+23
+00:00:44,067 --> 00:00:45,333
+quy mô lớn không ủng hộ
+
+24
+00:00:45,333 --> 00:00:46,633
+chuyện có một ngày buồn nhất.
+
+25
+00:00:47,200 --> 00:00:49,400
+Theo bác sĩ này, tâm trạng dao động trong tuần,
+
+26
+00:00:49,700 --> 00:00:51,900
+và thường thấp nhất giữa tuần chứ không phải thứ Hai.
+
+27
+00:00:52,500 --> 00:00:54,067
+Nghĩa là nếu bạn thấy mệt vào thứ Tư,
+
+28
+00:00:54,333 --> 00:00:55,133
+bạn không sai.
+
+29
+00:00:55,567 --> 00:00:57,433
+Chỉ là chưa có công ty nào đặt tên cho nó.
+
+30
+00:00:58,067 --> 00:00:59,333
+Vậy tháng Một buồn là chuyện bịa à?
+
+31
+00:00:59,933 --> 00:01:00,267
+Không hẳn.
+
+32
+00:01:00,900 --> 00:01:02,567
+Bài viết nói tháng Một có những áp lực thật:
+
+33
+00:01:02,800 --> 00:01:04,033
+ngày ngắn, ít ánh sáng,
+
+34
+00:01:04,233 --> 00:01:05,500
+nếp sinh hoạt rối sau kỳ nghỉ,
+
+35
+00:01:05,900 --> 00:01:07,267
+và tiền bạc eo hẹp sau lễ.
+
+36
+00:01:07,867 --> 00:01:09,267
+Nhưng tháng Một thường chỉ phóng to
+
+37
+00:01:09,267 --> 00:01:10,633
+điều đã có sẵn trong mỗi người.
+
+38
+00:01:11,300 --> 00:01:12,600
+Không có một nỗi buồn chung phát
+
+39
+00:01:12,600 --> 00:01:14,100
+cho cả thế giới vào cùng một ngày.
+
+40
+00:01:14,767 --> 00:01:16,267
+Khi cứ bị báo trước một ngày sẽ tệ,
+
+41
+00:01:16,567 --> 00:01:18,300
+người ta dễ đi tìm bằng chứng cho điều đó.
+
+42
+00:01:18,833 --> 00:01:20,233
+Nên đừng để cái tên làm tâm
+
+43
+00:01:20,233 --> 00:01:21,600
+trạng của mình bị chấm điểm sẵn.
+
+44
+00:01:22,200 --> 00:01:24,000
+Còn nếu cảm giác nặng nề kéo dài nhiều ngày,
+
+45
+00:01:24,367 --> 00:01:26,333
+hãy nói với người thân hoặc nhân viên y tế.
+
+46
+00:01:26,967 --> 00:01:28,500
+Công thức của một chiến dịch quảng cáo
+
+47
+00:01:28,500 --> 00:01:30,233
+không nên là thứ quyết định ngày của bạn.
+
+48
+00:01:30,867 --> 00:01:32,067
+Nếu phải chọn một người để nhắn
+
+49
+00:01:32,067 --> 00:01:33,267
+một câu vào sáng thứ Hai này,
+
+50
+00:01:33,567 --> 00:01:34,467
+bạn sẽ nhắn cho ai?
+

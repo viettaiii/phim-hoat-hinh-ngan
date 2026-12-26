@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#000}canvas{height:100vh}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Direction C mock-up: three hand-placed frames, big flat shapes, one accent, almost no detail. Not generated from the video's scene code.
+const ctx = document.getElementById('c').getContext('2d'), W = 1080, H = 1920, BG = '#111114', CREAM = '#f1ece0', ACC = '#ff4a2b', MID = '#2a2a31', TAU = Math.PI * 2;
+const rect = (x, y, w, h, c, r = 0) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = c; ctx.fill(); };
+const circ = (x, y, r, c) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = c; ctx.fill(); };
+const line = (pts, c, w) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(); };
+const text = (t, x, y, size, c, align = 'center', weight = 900) => { ctx.font = `${weight} ${size}px Arial Narrow, Arial`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = c; ctx.fillText(t, x, y); };
+// One figure: round head, two dots for eyes, one heavy lid line, a flat mouth. Feet at (x, y); s scales it. look: -1 left, 1 right; brow: raised eyebrow side.
+function man(x, y, s, { arm = 'down', look = 1, brow = 0, col = CREAM } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  line([[-34, -250], [-40, -6]], col, 30); line([[34, -250], [40, -6]], col, 30);
+  ctx.beginPath(); ctx.moveTo(-70, -250); ctx.lineTo(70, -250); ctx.lineTo(54, -470); ctx.lineTo(-54, -470); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  if (arm === 'point') line([[60, -440], [210, -420], [300, -440]], col, 28); else { line([[-60, -440], [-84, -300]], col, 26); line([[60, -440], [84, -300]], col, 26); }
+  circ(0, -540, 68, col);
+  circ(-24 + look * 8, -548, 8, BG); circ(24 + look * 8, -548, 8, BG);
+  line([[-44 + look * 8, -566], [-6 + look * 8, -566]], BG, 7); line([[6 + look * 8, brow ? -580 : -566], [44 + look * 8, brow ? -588 : -566]], BG, 7);
+  line([[-18 + look * 6, -512], [22 + look * 6, -512]], BG, 7);
+  ctx.restore();
+}
+function sub(t) {
+  ctx.font = '800 62px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = CREAM;
+  let lines = [t];
+  if (ctx.measureText(t).width > 900) { const w = t.split(' '); let best = 1e9; for (let i = 1; i < w.length; i++) { const two = [w.slice(0, i).join(' '), w.slice(i).join(' ')], m = Math.max(...two.map(l => ctx.measureText(l).width)); if (m < best) { best = m; lines = two; } } }
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1600 + (i - (lines.length - 1) / 2) * 76));
+}
+function s1() {   // "BỎ TIỀN XEM VIDEO?"
+  rect(0, 0, W, H, BG);
+  text('28/12/1895', 70, 120, 46, '#8d8a80', 'left', 700);
+  text('BỎ TIỀN', 70, 520, 270, CREAM, 'left'); text('XEM VIDEO?', 70, 780, 175, ACC, 'left');
+  rect(70, 1000, 400, 250, MID, 0); rect(70, 1250, 400, 10, CREAM, 0);          // a screen, nothing in it
+  man(300, 1250, .5, { look: -1, brow: 1 });
+  rect(640, 1040, 330, 170, ACC, 14); text('1 FRANC', 805, 1125, 70, BG);          // the ticket
+  sub('28/12/1895, ở Paris,');
+}
+function s2() {   // Grand Café, someone points at it
+  rect(0, 0, W, H, BG); rect(0, 1300, W, 620, '#1b1b20');
+  rect(300, 500, 680, 800, CREAM); rect(300, 500, 680, 130, ACC);
+  for (let i = 0; i < 6; i++) rect(300 + i * 113.4, 630, 56.7, 70, ACC);            // awning teeth
+  text('GRAND CAFÉ', 640, 565, 100, BG);
+  rect(420, 800, 130, 500, BG); rect(660, 780, 250, 250, BG);
+  man(150, 1300, .85, { arm: 'point', look: 1, brow: 1 });
+  text('chuyện ở quán cà phê', 70, 220, 54, '#8d8a80', 'left', 700);
+  sub('Chuyện xảy ra ở Grand Café,');
+}
+function s3() {   // "35", with a straight face next to it
+  rect(0, 0, W, H, BG);
+  text('THEO GUINNESS', 70, 240, 120, CREAM, 'left');
+  text('35', 540, 800, 700, ACC);
+  text('khán giả trả tiền', 70, 1190, 64, '#8d8a80', 'left', 700);
+  man(850, 1480, .62, { look: -1, brow: 1 });
+  sub('Theo Guinness World Records,');
+}
+const row = (n, x0, y, gap, s, col = CREAM) => { for (let i = 0; i < n; i++) man(x0 + i * gap, y, s, { look: -1, col }); };
+function s4() {   // someone pays to watch a stranger's video: a door with a ticket window
+  rect(0, 0, W, H, BG); rect(0, 1300, W, 620, '#1b1b20');
+  rect(560, 520, 400, 780, ACC); rect(600, 600, 320, 150, BG); text('VÉ', 760, 900, 190, BG);
+  man(240, 1300, .95, { arm: 'point', look: 1 });
+  text('video của người lạ', 70, 220, 54, '#8d8a80', 'left', 700);
+  sub('có người bỏ tiền ra để xem video của người lạ.');
+}
+function s5() {   // no trending music, no filters: two crossed-out words
+  rect(0, 0, W, H, BG);
+  text('NHẠC', 70, 420, 230, CREAM, 'left'); text('THỊNH HÀNH', 70, 640, 150, CREAM, 'left'); line([[40, 330], [1040, 760]], ACC, 26);
+  text('BỘ LỌC', 70, 1000, 230, CREAM, 'left'); line([[40, 900], [1040, 1110]], ACC, 26);
+  sub('Không có nhạc đang thịnh hành.');
+}
+function s6() {   // a ticket that costs one franc
+  rect(0, 0, W, H, BG);
+  rect(70, 520, 940, 420, ACC, 24); circ(70, 730, 50, BG); circ(1010, 730, 50, BG);
+  text('1 FRANC', 540, 735, 190, BG);
+  text('VÉ PARIS 1895', 70, 420, 62, '#8d8a80', 'left', 700);
+  man(260, 1500, .72, { look: 1, brow: 1 });
+  sub('Vé có giá 1 franc.');
+}
+function s7() {   // the record plaque
+  rect(0, 0, W, H, BG); rect(0, 1300, W, 620, '#1b1b20');
+  text('THEO GUINNESS', 70, 240, 120, CREAM, 'left');
+  rect(520, 420, 480, 880, CREAM, 18); circ(760, 700, 150, ACC); text('★', 760, 700, 220, CREAM);
+  man(250, 1300, .85, { arm: 'point', look: 1, brow: 1 });
+  sub('Theo Guinness World Records,');
+}
+function s8() {   // "35 seen only at Guinness"
+  rect(0, 0, W, H, BG);
+  text('35', 540, 760, 700, ACC); text('chỉ thấy ở Guinness', 70, 1190, 70, '#8d8a80', 'left', 700);
+  circ(840, 1450, 70, MID); line([[890, 1500], [960, 1570]], MID, 24);   // magnifier
+  sub('Con số 35 này chỉ thấy ở Guinness,');
+}
+function s9() {   // "just think about it"
+  rect(0, 0, W, H, BG);
+  text('THỬ NGHĨ', 70, 300, 200, CREAM, 'left'); text('XEM', 70, 500, 200, CREAM, 'left');
+  text('?', 800, 1000, 900, ACC);
+  man(330, 1550, .9, { look: 1, brow: 1 });
+  sub('Bạn thử nghĩ xem.');
+}
+function s10() {  // queue for tickets
+  rect(0, 0, W, H, BG); rect(0, 1300, W, 620, '#1b1b20');
+  text('XẾP HÀNG', 70, 300, 210, CREAM, 'left'); text('MUA VÉ', 70, 520, 210, ACC, 'left');
+  row(5, 150, 1300, 190, .5);
+  sub('là thứ phải xếp hàng mua vé.');
+}
+function s11() {  // the last question
+  rect(0, 0, W, H, BG); circ(540, 640, 330, ACC);
+  text('LẦN CUỐI', 540, 560, 120, BG); text('BẠN DỪNG', 540, 690, 100, BG); text('LẠI?', 540, 800, 100, BG);
+  rect(120, 1260, 840, 40, CREAM); man(360, 1260, .8, { look: 1, brow: 1 });
+  sub('Còn bạn, lần cuối bạn dừng lại xem');
+}
+const SC = { 40: s1, 140: s4, 205: s5, 420: s2, 640: s6, 675: s7, 815: s8, 1030: s9, 2470: s10, 2520: s11 };
+window.renderFrame = f => SC[f]();
+</script>

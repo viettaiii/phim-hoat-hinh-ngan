@@ -1,0 +1,340 @@
+{
+ "request": "Tất cả kiểu mix 1-19; tuần 28/12/2026-3/1/2027",
+ "improvements": [
+  "Thiếu số liệu TikTok, Facebook, YouTube thật nên điểm tương tác chỉ là suy luận",
+  "Chưa cấu hình kênh đối thủ cho youtube-rss và chưa có file trong research/input",
+  "Google Trends và Wikipedia lẫn nhiều tên người, chính trị, thể thao; chỉ ~3 trên 85 ứng viên dùng được, nên cần thêm bộ lọc từ khóa người thật còn sống",
+  "Ứng viên từ VnExpress RSS không có số đo quan tâm"
+ ],
+ "topics": [
+  {
+   "name": "Năm Mùi: bộ tem không có... mùi",
+   "summary": "Bộ tem Tết Đinh Mùi dự kiến phát hành 26/12: dê cõng lư hương và cây mùi già; họa sĩ cho biết khó nhất là vẽ được mùi hương của năm mới. Chơi chữ Mùi (con giáp), mùi (cây), mùi (hương).",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi quanh Tết",
+   "audienceInsight": "Tết cận kề, hay chia sẻ chuyện Tết vui và hay ho",
+   "reason": "VnExpress 25/12/2026 đưa tin phát hành tem; tên con giáp trùng chữ 'mùi' nên có chơi chữ hai nghĩa thật",
+   "hook": "Năm nay con giáp tên là Mùi. Vậy tem Tết có mùi không?",
+   "angle": "Hai nghĩa của chữ mùi, rồi lật: cây mùi già lần đầu lên tem và bài toán vẽ mùi hương lên giấy",
+   "format": "Video dọc 1-2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [
+    "C75"
+   ],
+   "newAngle": "Gần ý 'Năm Mùi dê hay cừu' trong kho (20/1-5/2) nhưng khác: ở đây là tem và chơi chữ mùi, không bàn dê hay cừu",
+   "sources": [
+    {
+     "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi - VnExpress",
+     "url": "https://vnexpress.net/hinh-tuong-de-trong-bo-tem-tet-dinh-mui-5159400.html",
+     "collectedAt": "2026-12-25T12:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Chơi chữ gọn, dễ gửi cho bạn bè dịp Tết; chưa có số đo"
+    },
+    "emotion": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Vui nhẹ, không khí Tết"
+    },
+    "fit": {
+     "score": 78,
+     "basis": "inference",
+     "reason": "Khớp mục chơi chữ hai nghĩa CEO muốn, không đụng pháp luật"
+    },
+    "production": {
+     "score": 85,
+     "basis": "inference",
+     "reason": "Hình khối đơn giản: dê, cây mùi, khói"
+    }
+   }
+  },
+  {
+   "name": "Cưới xong, ai ở nhà nấy",
+   "summary": "Một số cặp vợ chồng Nhật sống riêng sau cưới hoặc chỉ gặp nhau cuối tuần để giữ công việc và thời gian riêng; có dịch vụ mai mối 'Solo Marriage' với khoảng 700 người đăng ký (theo Nikkan SPA, qua VnExpress).",
+   "pillar": "Tâm lý, hành vi",
+   "audience": "Người 18-35 tuổi, đang yêu hoặc mới cưới",
+   "audienceInsight": "Thích bàn chuyện hôn nhân, không gian riêng, 'có nên ở chung không'",
+   "reason": "VnExpress 25/12/2026, mục thăm dò 387 biểu quyết cho thấy độc giả quan tâm; chuyện có thật, có khái niệm LAT",
+   "hook": "Cưới nhau rồi... mỗi người một nhà. Nghe như đùa, nhưng có người làm thật.",
+   "angle": "Không phán xét: vì sao có người chọn 'ở xa để gần', và điều gì khiến nó chạy được với người này mà không chạy với người khác",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [
+    "C47"
+   ],
+   "sources": [
+    {
+     "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy - VnExpress",
+     "url": "https://vnexpress.net/nhung-cap-vo-chong-nhat-cuoi-xong-ai-o-nha-nay-5160127.html",
+     "collectedAt": "2026-12-25T12:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Chủ đề dễ tranh luận, hợp gửi cho người yêu hoặc bạn thân"
+    },
+    "emotion": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Tò mò, đồng cảm với nhu cầu không gian riêng"
+    },
+    "fit": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Khớp tâm lý, hành vi; cần tránh đùa trên giới tính"
+    },
+    "production": {
+     "score": 75,
+     "basis": "inference",
+     "reason": "Hai căn nhà, hai nhân vật khối, đường tàu nối"
+    }
+   }
+  },
+  {
+   "name": "Giao thừa: thừa cái gì mà phải giao?",
+   "summary": "Giao thừa theo Hán Việt từ điển giản yếu (Đào Duy Anh): 'cũ giao lại, mới tiếp lấy', lúc năm cũ qua, năm mới đến. Chơi chữ: 'thừa' trong giao thừa không phải 'dư thừa'.",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi quanh dịp giao thừa",
+   "audienceInsight": "Dùng chữ hằng năm mà ít ai hỏi nghĩa",
+   "reason": "Đúng tuần giao thừa dương lịch và gần Tết; nguồn từ điển dẫn qua VOH",
+   "hook": "Giao thừa: thừa cái gì mà phải giao?",
+   "angle": "Hai nghĩa của chữ thừa, rồi lật về nghĩa 'tiếp nhận, kế tiếp'; nối với 'đêm trừ tịch'",
+   "format": "Video dọc 1-1,5 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Giao thừa là gì? - VOH (10/01/2024), dẫn Hán Việt từ điển giản yếu",
+     "url": "https://voh.com.vn/thuong-thuc/giao-thua-la-gi-511341.html",
+     "collectedAt": "2026-12-25T13:10:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Chơi chữ ngắn, dễ gửi bạn dịp giao thừa"
+    },
+    "emotion": {
+     "score": 55,
+     "basis": "inference",
+     "reason": "Vui nhẹ, ngộ ra nghĩa quen"
+    },
+    "fit": {
+     "score": 80,
+     "basis": "inference",
+     "reason": "Đúng ý chơi chữ hai nghĩa, không đụng pháp luật"
+    },
+    "production": {
+     "score": 88,
+     "basis": "inference",
+     "reason": "Chỉ cần chữ và hình khối đơn giản"
+    }
+   }
+  },
+  {
+   "name": "Xin vía đầu năm: mỗi nước một kiểu",
+   "summary": "Ăn 12 quả nho theo 12 tiếng chuông (Tây Ban Nha và nhiều nước Mỹ Latinh), 12 loại quả tròn (Philippines), ném quả lựu vào cửa nhà (Hy Lạp). Vietcetera nói nho đang được giới trẻ Việt làm theo.",
+   "pillar": "Đời thường",
+   "audience": "Người 18-35 tuổi",
+   "audienceInsight": "Thích thử nghi thức vui đầu năm, hay rủ bạn làm chung",
+   "reason": "Đúng tuần 31/12-1/1; Vietcetera ghi nghi thức nho đã lan sang giới trẻ Việt",
+   "hook": "Đúng 0 giờ, có nơi người ta không đếm ngược mà... ăn nho.",
+   "angle": "So sánh vui các nghi thức, rồi lật: gần như nước nào cũng chỉ muốn 'đặt gạch trước' cho vận may",
+   "format": "Video dọc 1,5-2 phút (có thể làm tập 2 của Giao thừa)",
+   "platforms": [
+    "TikTok",
+    "Facebook"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Ngày 1/1 dương lịch, thế giới làm gì để đón may mắn? - Vietcetera",
+     "url": "https://vietcetera.com/vn/ngay-11-duong-lich-the-gioi-lam-gi-de-don-nhan-may-man-cho-nam-moi",
+     "collectedAt": "2026-12-25T13:20:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Dễ gửi cho bạn 'năm nay mình ăn nho nhé'"
+    },
+    "emotion": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Vui, háo hức đầu năm"
+    },
+    "fit": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Đời thường có kiến thức, không phán xét"
+    },
+    "production": {
+     "score": 80,
+     "basis": "inference",
+     "reason": "Nhiều hình khối quả, chuông"
+    }
+   }
+  },
+  {
+   "name": "Đổi cửa hay giữ cửa? (bài toán Monty Hall)",
+   "summary": "Ba cửa, một cửa có xe. Bạn chọn cửa 1, người dẫn biết đáp án mở một cửa có dê. Theo điều kiện chuẩn, đổi cửa thắng 2/3, giữ cửa thắng 1/3. Gây tranh cãi lớn khi một chuyên mục báo Mỹ trả lời năm 1990.",
+   "pillar": "Khoa học, thiên văn",
+   "audience": "Người 18-35 tuổi thích đố vui",
+   "audienceInsight": "Trực giác nói 50/50 nên hay cãi nhau về đáp án",
+   "reason": "Nguồn Wikipedia (tiếng Anh) đã đọc; kiểu đố vui rủ bạn tranh luận",
+   "hook": "Còn hai cửa. Vậy là 50/50, đúng không?",
+   "angle": "Không giải bằng công thức: cho người xem đoán trước, rồi lật bằng cách tưởng tượng 100 cửa",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Monty Hall problem - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem",
+     "collectedAt": "2026-12-25T13:25:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Đáp án gây cãi, rất hợp 'gửi cho bạn thử đoán'"
+    },
+    "emotion": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Bất ngờ khi trực giác sai"
+    },
+    "fit": {
+     "score": 74,
+     "basis": "inference",
+     "reason": "Đố vui + kiến thức, đúng kiểu 8"
+    },
+    "production": {
+     "score": 82,
+     "basis": "inference",
+     "reason": "Ba cửa, dê, xe: hình khối rất đơn giản"
+    }
+   }
+  },
+  {
+   "name": "Thám tử Mun 4: cuốn sách không ai đọc được (bản thảo Voynich)",
+   "summary": "Bản thảo viết bằng chữ không ai hiểu, hình cây cỏ và biểu đồ sao. Đại học Arizona định tuổi carbon phóng xạ cho thấy da thuộc có niên đại đầu thế kỷ 15 (thông cáo 2011), cuốn sách hiện thuộc Thư viện Beinecke, Yale. Nội dung vẫn chưa giải mã.",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi thích chuyện bí ẩn có thật",
+   "audienceInsight": "Thích giải đố, thích bí ẩn không có nạn nhân",
+   "reason": "Đúng dạng video ngang Thám tử Mun (video 57, 58, 91); không có nạn nhân; nguồn là thông cáo của đại học",
+   "hook": "Có một cuốn sách thật, nằm trong thư viện, mà không ai trên thế giới đọc được.",
+   "angle": "Từng bước loại giả thuyết bằng bằng chứng: tuổi giấy, chữ, hình; kết bằng điều vẫn chưa biết",
+   "format": "Video ngang trên 8 phút 30 (theo quy tắc video ngang)",
+   "platforms": [
+    "YouTube"
+   ],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Mysterious Voynich manuscript dates back to early 15th century - ScienceDaily (Univ. of Arizona, 2011)",
+     "url": "https://www.sciencedaily.com/releases/2011/02/110210153016.htm",
+     "collectedAt": "2026-12-25T13:30:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Bí ẩn có thật kéo xem hết, nhưng video ngang cần nhiều hơn một nguồn"
+    },
+    "emotion": {
+     "score": 64,
+     "basis": "inference",
+     "reason": "Tò mò, kỳ bí"
+    },
+    "fit": {
+     "score": 76,
+     "basis": "inference",
+     "reason": "Khớp dòng Thám tử Mun"
+    },
+    "production": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Video ngang dài, cần thêm nguồn và nhiều cảnh"
+    }
+   }
+  },
+  {
+   "name": "Kiệt sức mỗi tuần: có phải chỉ mình bạn?",
+   "summary": "Khảo sát Anphabe 'Xu hướng Người đi làm' (bài đăng 2026) ghi 81,4% người đi làm kiệt sức vì công việc hằng tuần; 15,1% mỗi ngày, 66,3% ít nhất một lần mỗi tuần. Bài không ghi cỡ mẫu trong phần mình đọc; các bài khác nêu số khác (31%).",
+   "pillar": "Tâm lý, hành vi",
+   "audience": "Người 18-44 tuổi đang đi làm",
+   "audienceInsight": "Mệt mà không dám nói; muốn biết có phải mình yếu",
+   "reason": "Số liệu của một công ty nhân sự, hợp nỗi đau nhóm (3) 'làm mãi không hết việc'; nhưng chưa thấy cỡ mẫu, các nguồn lệch số",
+   "hook": "Bạn mệt, và có thể là một trong số rất đông người cùng mệt.",
+   "angle": "Đừng đưa số như chân lý: nói thẳng 'khảo sát của một công ty nhân sự, chưa rõ mẫu', rồi kể về nhịp mệt theo tần suất",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "Facebook",
+    "TikTok"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Báo động kiệt sức nơi công sở - Anphabe Insights",
+     "url": "https://www.anphabe.com/p/bao-dong-kiet-suc-noi-cong-so-8-10-nhan-su-dang-chiu-ap-luc-qua-muc",
+     "collectedAt": "2026-12-25T13:15:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Chủ đề dễ chia sẻ, nhưng số có thể bị nghi ngờ"
+    },
+    "emotion": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Đồng cảm mạnh"
+    },
+    "fit": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Phải kể rất cẩn thận để không nói số như đại diện"
+    },
+    "production": {
+     "score": 78,
+     "basis": "inference",
+     "reason": "Hình khối ghế, bàn, đồng hồ"
+    }
+   }
+  }
+ ]
+}

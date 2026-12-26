@@ -1,0 +1,281 @@
+// Drawing library: flat 2D shapes with plum outlines. Everything is a pure function of its arguments.
+const W = window.VW || 1080, H = window.VH || 1920, INK = '#1d2430', TAU = Math.PI * 2;
+let ctx = document.getElementById('c').getContext('2d');
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (f, a, b) => clamp((f - a) / (b - a));
+const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const back = t => { const c = 2.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const blink = (f, seed) => ((f + seed * 37) % 83) < 4;
+
+function paint(fill, lw = 7) {
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (lw) { ctx.lineWidth = Math.max(2, lw * .5); ctx.strokeStyle = INK; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke(); }
+}
+function ell(x, y, rx, ry, fill, lw, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot, 0, TAU); paint(fill, lw); }
+function box(x, y, w, h, r, fill, lw) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); paint(fill, lw); }
+function poly(pts, fill, lw, open) {
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+  if (!open) ctx.closePath(); paint(fill, lw);
+}
+// A limb: thick ink stroke with a thinner colour stroke on top.
+function limb(pts, color, w) {
+  for (const [c, lw] of [[INK, w + 6], [color, w]]) {
+    ctx.beginPath(); ctx.moveTo(...pts[0]);
+    if (pts.length === 3) ctx.quadraticCurveTo(...pts[1], ...pts[2]); else pts.slice(1).forEach(p => ctx.lineTo(...p));
+    ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke();
+  }
+}
+function at(x, y, s, fn, rot = 0, sx = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sx, s); fn(); ctx.restore(); }
+function shadow(x, y, rx) { ctx.fillStyle = 'rgba(29,36,48,.22)'; ctx.beginPath(); ctx.ellipse(x, y, rx, rx * .18, 0, 0, TAU); ctx.fill(); }
+
+// ---------- scenery ----------
+const SKIES = {
+  day: ['#628ea4', '#91aebd', '#e2bb50'],
+  noon: ['#597e91', '#86a7b8', '#e2bb50'],
+  gold: ['#66757c', '#965140', '#dfb43c'],
+};
+function sky(kind, f) {
+  const c = SKIES[kind], g = ctx.createLinearGradient(0, 0, 0, 1250);
+  g.addColorStop(0, c[0]); g.addColorStop(.62, c[1]); g.addColorStop(1, c[2]);
+  ctx.fillStyle = g; ctx.fillRect(-1500, -1500, 4100, 4900);
+  const sy = kind === 'gold' ? 820 : 300;
+  ell(850, sy, 150, 150, 'rgba(226,187,80,.35)', 0); ell(850, sy, 95, 95, '#e2bb50', 0);
+  for (let i = 0; i < 6; i++) {
+    const x = ((rnd(i) * 1900 + f * (.5 + rnd(i + 9))) % 2100) - 500, y = 130 + rnd(i + 3) * 480, s = .6 + rnd(i + 5) * .7;
+    at(x, y, s, () => { ctx.fillStyle = kind === 'gold' ? '#c09d85' : '#f1ead8';
+      for (const [dx, dy, r] of [[-90, 10, 55], [-25, -22, 78], [55, -5, 66], [115, 18, 42], [10, 22, 70]]) ell(dx, dy, r, r * .72, ctx.fillStyle, 0); });
+  }
+}
+function hills(hz, gold) {
+  for (const [dx, r, h, col] of [[-250, 620, 190, '#937c6d'], [620, 760, 240, '#867469'], [1450, 560, 170, '#937c6d'], [180, 560, 105, '#66777f'], [1080, 640, 130, '#5f6f76']]) {
+    ctx.beginPath(); ctx.ellipse(dx, hz + 20, r, h, 0, Math.PI, TAU); paint(gold ? shade(col) : col, 6);
+  }
+}
+function shade(hex) { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) * .92},${((n >> 8) & 255) * .68},${(n & 255) * .85})`; }
+function ground(hz, gold) {
+  const g = ctx.createLinearGradient(0, hz, 0, 2100);
+  g.addColorStop(0, gold ? '#967763' : '#dbaa24'); g.addColorStop(1, gold ? '#6e6259' : '#816a5b');
+  ctx.fillStyle = g; ctx.fillRect(-1500, hz, 4100, 2600);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-1500, hz); ctx.lineTo(2600, hz); ctx.stroke();
+}
+// A field of wheat stalks. flat(x) -> 0..1 knocks stalks over.
+function wheat(y0, y1, rows, f, { x0 = -300, x1 = 1380, gap = 34, s = 1, flat, gold } = {}) {
+  for (let r = 0; r < rows; r++) {
+    const y = lerp(y0, y1, rows < 2 ? 0 : r / (rows - 1)), sc = s * (.65 + .55 * (rows < 2 ? 1 : r / (rows - 1)));
+    for (let i = 0, x = x0; x < x1; i++, x = x0 + i * gap * sc) {
+      const k = r * 211 + i, fl = flat ? flat(x, y) : 0;
+      const sway = Math.sin(f * .07 + x * .012 + r) * 10 + (rnd(k) - .5) * 24;
+      const h = (110 + rnd(k + 1) * 55) * sc, a = fl * (rnd(k + 2) > .5 ? 1.45 : -1.45);
+      const bx = x + (rnd(k + 3) - .5) * 20, tx = bx + Math.sin(a) * h + sway * sc * (1 - fl), ty = y - Math.cos(a) * h;
+      ctx.strokeStyle = gold ? '#766152' : '#7c614f'; ctx.lineWidth = 6 * sc; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(bx, y); ctx.quadraticCurveTo(bx, y - h * .5 * (1 - fl), tx, ty); ctx.stroke();
+      ell(tx, ty, 9 * sc, 24 * sc, gold ? '#a3795e' : '#dbaa24', 3 * sc, a + sway * .012);
+    }
+  }
+}
+function dust(x, y, s, p, seed = 0) {
+  if (p <= 0 || p >= 1) return;
+  ctx.save(); ctx.globalAlpha = (1 - p) * .85;
+  for (let i = 0; i < 6; i++) { const a = rnd(seed + i) * TAU; ell(x + Math.cos(a) * 90 * s * p, y - Math.abs(Math.sin(a)) * 70 * s * p, (30 + 30 * p) * s, (24 + 24 * p) * s, '#e2bb4f', 0); }
+  ctx.restore();
+}
+
+// ---------- emu ----------
+function feathers(cx, cy, rx, ry, seed) {
+  ctx.beginPath();
+  const n = 34;
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * TAU, m = (i % 2 ? 1.0 : 1.11) + rnd(seed + i) * .04;
+    const x = cx + Math.cos(a) * rx * m, y = cy + Math.sin(a) * ry * m + (Math.sin(a) > 0 ? (i % 2 ? 0 : 14) : 0);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  paint('#655a52', 7);
+  ctx.strokeStyle = '#7b6f66'; ctx.lineWidth = 6;
+  for (let i = 0; i < 22; i++) {
+    const x = cx + (rnd(seed + i * 3) - .5) * rx * 1.5, y = cy + (rnd(seed + i * 3 + 1) - .6) * ry * 1.2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x - 22, y + 14, x - 38, y + 36); ctx.stroke();
+  }
+}
+// Side view, feet at (0,0), facing +x. run = stride phase in radians (null = standing).
+function emu(x, y, s, { run = null, f = 0, seed = 0, dir = 1, peck = 0, look = 0 } = {}) {
+  at(x, y, s, () => {
+    shadow(0, 0, 150);
+    const bob = run === null ? Math.sin(f * .12 + seed) * 6 : -Math.abs(Math.sin(run)) * 26;
+    for (const [off, col] of [[Math.PI, '#746f6c'], [0, '#867e7a']]) {
+      const a = run === null ? (off ? -.12 : .12) : Math.sin(run + off) * .85;
+      const hip = [off ? -35 : 25, -285 + bob], lift = run === null ? 0 : Math.max(0, Math.cos(run + off)) * 80;
+      const knee = [hip[0] + Math.sin(a) * 140 - 30, hip[1] + Math.cos(a) * 140 - lift * .3];
+      const foot = [hip[0] + Math.sin(a) * 235, -8 - lift];
+      limb([hip, knee, foot], col, 24); limb([foot, [foot[0] + 55, foot[1] + 6]], col, 15);
+    }
+    ctx.save(); ctx.translate(0, bob);
+    feathers(-10, -345, 170, 112, seed + 2);
+    const nod = run === null ? Math.sin(f * .09 + seed) * 10 : Math.sin(run * 2) * 14;
+    const hx = 185 + peck * 150 + nod, hy = -640 + peck * 560 + look * -20;
+    limb([[105, -385], [215 + peck * 130, -470 + peck * 90], [hx, hy]], '#6c7376', 50);
+    ell(hx + 14, hy - 6, 66, 52, '#6c7376', 7);
+    ell(hx - 6, hy - 46, 40, 22, '#4d4743', 5);
+    poly([[hx + 62, hy - 18], [hx + 150, hy + 8], [hx + 64, hy + 24]], '#4e5153', 6);
+    ell(hx + 28, hy - 14, 25, 27, '#f1ead8', 5);
+    if (blink(f, seed)) poly([[hx + 8, hy - 14], [hx + 50, hy - 14]], null, 7, true); else { ell(hx + 34, hy - 12, 13, 15, '#906d55', 0); ell(hx + 37, hy - 12, 7, 9, INK, 0); }
+    ctx.restore();
+  }, 0, dir);
+}
+// Front view for close-ups. Feet below frame; origin at the chest.
+function emuFront(x, y, s, { f = 0, tilt = 0, mood = 'flat', hat = false, medal = 0, bib = false, chew = 0, closed = false } = {}) {
+  at(x, y, s, () => {
+    const br = Math.sin(f * .11) * 8;
+    feathers(0, 250 + br, 350, 300, 41);
+    limb([[0, 80 + br], [-45 - tilt * 80, -170], [tilt * 120, -400]], '#6c7376', 130);
+    ctx.save(); ctx.translate(tilt * 130, -470 + br * .6); ctx.rotate(tilt);
+    for (let i = -4; i <= 4; i++) limb([[i * 20, -140], [i * 32 + Math.sin(f * .1 + i) * 6, -215 - rnd(i + 7) * 30]], '#4d4743', 7);
+    ell(0, 0, 185, 170, '#737c81', 9);
+    for (const side of [-1, 1]) {
+      const ex = side * 92;
+      ell(ex, -35, 72, 76, '#f1ead8', 8);
+      if (closed || blink(f, 3)) { ctx.beginPath(); ctx.arc(ex, -48, 46, .15 * Math.PI, .85 * Math.PI); paint(null, 12); }
+      else {
+        ell(ex - side * 10, -28, 40, 44, '#906d55', 0); ell(ex - side * 12, -28, 22, 26, INK, 0); ell(ex - side * 2, -42, 9, 9, '#fff', 0);
+        if (mood === 'smug' || mood === 'flat') { ctx.beginPath(); ctx.ellipse(ex, -35, 74, 78, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.closePath(); paint('#697074', 8); }
+      }
+      const by = mood === 'smug' ? -128 + side * 14 : -122;
+      poly([[ex - 62, by + side * 6], [ex + 62, by - side * 6]], null, 13, true);
+    }
+    const open = chew ? Math.abs(Math.sin(chew)) * 34 : 0, sway = chew ? Math.sin(chew) * 20 : 0;
+    poly([[-82 + sway * .4, 52 + open * .4], [0 + sway, 188 + open], [82 + sway * .4, 52 + open * .4]], '#484c4e', 9);
+    poly([[-95, 40], [0, 20], [95, 40], [0, 140]], '#575b5d', 9);
+    ell(-24, 62, 8, 11, INK, 0); ell(24, 62, 8, 11, INK, 0);
+    if (mood === 'smug') { ctx.beginPath(); ctx.arc(95, 55, 34, .1 * Math.PI, .75 * Math.PI); paint(null, 9); }
+    if (hat) slouchHat(0, -150, 1.45);
+    ctx.restore();
+    if (bib) {
+      poly([[-150, 40], [150, 40], [190, 330], [0, 420], [-190, 330]], '#f1ead8', 9);
+      ctx.save(); ctx.clip();
+      ctx.fillStyle = 'rgba(150,81,64,.55)';
+      for (let i = -4; i < 5; i++) { ctx.fillRect(i * 96, 0, 46, 460); ctx.fillRect(-250, i * 96 + 200, 500, 46); }
+      ctx.restore();
+    }
+    if (medal > 0) at(105, 230 + br, back(clamp(medal)) * 1.15, () => {
+      poly([[-42, -100], [-8, -100], [18, -10], [-16, -10]], '#965140', 7); poly([[42, -100], [8, -100], [-18, -10], [16, -10]], '#5d7d8d', 7);
+      ell(0, 30, 62, 62, '#dbaa24', 8); star(0, 30, 36, '#e2bb50');
+    });
+  });
+}
+function star(x, y, r, fill, lw = 5) {
+  const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); }
+  poly(p, fill, lw);
+}
+
+// ---------- people ----------
+function slouchHat(x, y, s) {
+  at(x, y, s, () => {
+    ell(0, 0, 150, 32, '#7a6b61', 7);
+    ctx.beginPath(); ctx.moveTo(-90, -4); ctx.bezierCurveTo(-96, -110, 96, -110, 90, -4); ctx.closePath(); paint('#887568', 7);
+    box(-90, -30, 180, 24, 6, '#5d524a', 5);
+    poly([[-150, 4], [-118, -88], [-74, -8]], '#7a6b61', 7);
+    ell(-114, -34, 14, 14, '#dbaa24', 4);
+  });
+}
+const SKIN = '#e6bd9b';
+function face(expr, f, seed) {
+  const shut = blink(f, seed);
+  for (const side of [-1, 1]) {
+    const ex = side * 48;
+    if (shut) poly([[ex - 18, -4], [ex + 18, -4]], null, 6, true);
+    else if (expr === 'shock') { ell(ex, -8, 22, 26, '#fff', 4); ell(ex, -8, 6, 7, INK, 0); }
+    else if (expr === 'strain') poly([[ex - side * -18, -16], [ex - side * 10, -2], [ex - side * -18, 10]], null, 6, true);
+    else { ell(ex, -4, 9, 11, INK, 0); if (expr === 'smug' || expr === 'flat' || expr === 'happy') { ctx.fillStyle = SKIN; ctx.fillRect(ex - 14, -18, 28, 11); poly([[ex - 14, -7], [ex + 14, -7]], null, 4, true); } }  // half-closed lid: bored
+    const sl = { smug: 8, wink: -4, sad: -14, shock: -6, strain: 12, flat: 0, happy: -2 }[expr] || 0, by = expr === 'shock' ? -50 : -34;
+    poly([[ex - 24, by - side * sl * -.5], [ex + 24, by + side * sl * -.5]], null, 6, true);
+  }
+  if (expr === 'shock') ell(0, 62, 14, 20, '#54473f', 4);
+  else if (expr === 'sad') { ctx.beginPath(); ctx.arc(0, 86, 28, 1.2 * Math.PI, 1.8 * Math.PI); paint(null, 6); }
+  else if (expr === 'happy' || expr === 'wink' || expr === 'smug') { ctx.beginPath(); ctx.moveTo(-24, 58); ctx.quadraticCurveTo(10, 70, 34, 48); paint(null, 6); }   // one-sided smirk, no open mouth
+  else if (expr === 'strain') poly([[-30, 60], [30, 60]], null, 6, true);
+  else poly([[-22, 60], [22, 60]], null, 6, true);
+}
+// Adult-proportion person (about 5 heads tall), feet at (0,0). Same arguments as the chibi version.
+function person(x, y, s, { kind = 'soldier', expr = 'flat', arms = 'hang', walk = null, f = 0, seed = 0, tilt = 0, hat = true, noLegs = false } = {}) {
+  at(x, y, s, () => {
+    const look = LOOK[kind], shirt = look.shirt, cloth = look.cloth;
+    const bob = walk === null ? Math.sin(f * .13 + seed * 2) * 4 : -Math.abs(Math.sin(walk)) * 14;
+    if (!noLegs) {
+      shadow(0, 0, 110);
+      for (const side of [-1, 1]) {
+        const a = walk === null ? 0 : Math.sin(walk + (side > 0 ? Math.PI : 0)) * 40;
+        const lift = walk === null ? 0 : Math.max(0, Math.cos(walk + (side > 0 ? Math.PI : 0))) * 28;
+        limb([[side * 30, -250 + bob], [side * 34 + a, -24 - lift]], cloth, 40);
+        ell(side * 38 + a + 12, -14 - lift, 40, 17, '#1d2430', 5);
+      }
+    }
+    ctx.save(); ctx.translate(0, bob);
+    box(-82, -470, 164, 240, 44, shirt, 5);
+    const w = Math.sin(f * .55 + seed), sw = walk === null ? 0 : Math.sin(walk) * 40;
+    const P = {
+      hang: [[[-130, -190], [-122, -130]], [[130, -190], [122, -130]]],
+      thumb: [[[-130, -190], [-122, -130]], [[180, -200], [158, -318]]],
+      up: [[[-180, -330], [-165, -440]], [[180, -330], [165, -440]]],
+      point: [[[-130, -190], [-122, -130]], [[180, -270], [260, -300]]],
+      hold: [[[-110, -160], [-30, -190]], [[150, -190], [170, -200]]],
+      cross: [[[-100, -160], [50, -205]], [[100, -160], [-50, -215]]],
+      cheek: [[[-190, -220], [-118, -355]], [[190, -220], [118, -355]]],
+      flail: [[[-200, -300 + w * 90], [-215, -380 - w * 110]], [[200, -300 - w * 90], [215, -380 + w * 110]]],
+      hips: [[[-185, -220], [-90, -165]], [[185, -220], [90, -165]]],
+      think: [[[-100, -160], [60, -190]], [[165, -190], [58, -280]]],
+      shrug: [[[-170, -185], [-210, -272]], [[170, -185], [210, -272]]],
+      clap: [[[-135, -170], [-24 - Math.abs(w) * 46, -222]], [[135, -170], [24 + Math.abs(w) * 46, -222]]],
+      wave: [[[-130, -190], [-122, -130]], [[190, -290], [178 + w * 38, -408]]],
+    }[arms];
+    const K = 1.5, map = (p, side) => [side * 66 + (p[0] - side * 74) * K, -432 + (p[1] + 262) * K];   // longer arms from the lower shoulder
+    P.forEach(([elbow, hand], i) => {
+      const side = i ? 1 : -1, hd = [hand[0] + (arms === 'hang' ? sw * side : 0), hand[1]], e2 = map(elbow, side), h2 = map(hd, side);
+      limb([[side * 66, -432], e2, h2], shirt, 30); ell(h2[0], h2[1], 19, 19, SKIN, 5);
+    });
+    ctx.save(); ctx.translate(0, -538); ctx.rotate(tilt + Math.sin(f * .08 + seed) * .02); ctx.scale(.47, .47);
+    ell(-134, 5, 24, 30, SKIN, 7); ell(134, 5, 24, 30, SKIN, 7);
+    ell(0, 0, 138, 134, SKIN, 8);
+    face(expr, f, seed);
+    look.face?.(); if (hat) look.hat(); else HATS.hair();
+    ctx.restore();
+    ctx.restore();
+  });
+}
+
+function moustache() { for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, 30); ctx.quadraticCurveTo(d * 45, 8, d * 82, 18); ctx.quadraticCurveTo(d * 48, 52, 0, 38); ctx.closePath(); paint('#625349', 5); } }
+function pith(x, y, s) { at(x, y, s, () => { ell(0, 0, 168, 32, '#b2a298', 7); ctx.beginPath(); ctx.moveTo(-112, -4); ctx.bezierCurveTo(-112, -150, 112, -150, 112, -4); ctx.closePath(); paint('#e2bb50', 7); box(-110, -34, 220, 24, 6, '#6a5a4f', 5); ell(0, -112, 15, 11, '#b2a298', 5); }); }
+function nonLa(x, y, s) { at(x, y, s, () => { poly([[-215, 22], [0, -150], [215, 22], [0, 40]], '#dfb33a', 8); for (const k of [.35, .68]) poly([[-215 * k, -150 + 172 * k], [0, -150 + 188 * k], [215 * k, -150 + 172 * k]], null, 4, true); }); }
+
+// ---------- props ----------
+// Cartoon tripod gun, feet of tripod at (0,0), barrel toward +x.
+function gun(x, y, s, { dir = 1, rot = 0, shake = 0 } = {}) {
+  at(x + shake, y, s, () => {
+    for (const dx of [-90, 5, 95]) limb([[0, -110], [dx, -4]], '#5e6264', 17);
+    ctx.save(); ctx.translate(0, -135); ctx.rotate(rot);
+    box(-100, -36, 150, 72, 16, '#686c6e', 8); box(40, -27, 175, 54, 24, '#798083', 8); box(205, -11, 55, 22, 5, '#54585a', 7);
+    ell(-35, -52, 62, 24, '#595d5f', 7); box(-145, -22, 50, 44, 12, '#6a5a4f', 7);
+    for (const dx of [80, 120, 160]) poly([[dx, -26], [dx, 26]], null, 6, true);
+    ctx.restore();
+  }, 0, dir);
+}
+function crate(x, y, s, label) {
+  at(x, y, s, () => {
+    box(-130, -150, 260, 150, 12, '#8b7262', 8);
+    for (const dy of [-112, -40]) poly([[-124, dy], [124, dy]], null, 6, true);
+    box(-95, -102, 190, 54, 8, '#e2bb50', 6);
+    ctx.fillStyle = INK; ctx.font = '900 44px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, -73);
+  });
+}
+function bush(x, y, s) {
+  at(x, y, s, () => {
+    for (const [dx, dy, r] of [[-190, -60, 100], [-60, -130, 135], [100, -110, 125], [215, -50, 90], [0, -40, 150]]) ell(dx, dy, r, r * .85, '#57656d', 8);
+    for (let i = 0; i < 26; i++) ell((rnd(i + 60) - .5) * 420, -40 - rnd(i + 90) * 170, 20, 11, '#65767e', 4, rnd(i) * 3);
+  });
+}
+function wheel(x, y, r, spin) {
+  ell(x, y, r, r, '#484b4c', 9); ell(x, y, r * .55, r * .55, '#9ca1a3', 7);
+  for (let i = 0; i < 5; i++) { const a = spin + i * TAU / 5; limb([[x, y], [x + Math.cos(a) * r * .48, y + Math.sin(a) * r * .48]], '#797d7f', 5); }
+}

@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Đã tạo 112-so-ve-que-an-tet-ba-ngay-ba-cau-hoi/voice.mp3 (82.9s) bằng giọng "Hải Đăng"
+== 112-so-ve-que-an-tet-ba-ngay-ba-cau-hoi
+OK   thời lượng 82.9s (Shorts tối đa 180s)
+OK   334 từ, 4.03 từ/giây (VieNeu khoảng 3,85; lệch nhiều thì có thể bị bỏ/đọc thừa)
+OK   độ lớn -19.9 LUFS
+WARN đỉnh -0.4 dBFS (> -1, hạ khi dựng)
+OK   mẫu bị cắt đỉnh: 0
+OK   khoảng lặng giữa bài ≥0,7s: 1 chỗ, dài nhất 0.7s
+OK   đầu file không im lặng quá 1s
+
+Lưu ý: công cụ chỉ đo số; chưa kiểm được đọc đúng chữ/số, cần người nghe.

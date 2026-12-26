@@ -1,0 +1,10 @@
+mix loudness -19.2 LUFS, applying 5.20 dB
+--- file
+stream|codec_name=h264|width=1080|height=1920|r_frame_rate=30/1|nb_frames=3483
+stream|codec_name=aac|r_frame_rate=0/0|nb_frames=5444
+format|duration=116.100000|size=41929954
+--- loudness
+    I:         -15.4 LUFS
+    Peak:       -2.7 dBFS
+--- freeze / black (nothing below = none found)
+--- khoảng lặng >= 2s trong giọng (so với số giây đếm trên hình)

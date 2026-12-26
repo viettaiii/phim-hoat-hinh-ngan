@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Đã tạo 113-lop-va-lo-vi-song-tieng-long-2026/voice.mp3 (101.3s) bằng giọng "Hải Đăng"
+== 113-lop-va-lo-vi-song-tieng-long-2026
+OK   thời lượng 101.3s (Shorts tối đa 180s)
+OK   392 từ, 3.87 từ/giây (VieNeu khoảng 3,85; lệch nhiều thì có thể bị bỏ/đọc thừa)
+OK   độ lớn -19.9 LUFS
+WARN đỉnh -0.2 dBFS (> -1, hạ khi dựng)
+OK   mẫu bị cắt đỉnh: 0
+OK   khoảng lặng giữa bài ≥0,7s: 0 chỗ, dài nhất 0.0s
+OK   đầu file không im lặng quá 1s
+
+Lưu ý: công cụ chỉ đo số; chưa kiểm được đọc đúng chữ/số, cần người nghe.

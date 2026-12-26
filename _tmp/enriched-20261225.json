@@ -1,0 +1,118 @@
+{
+  "request": "Đề xuất nhiều chủ đề tuần 28/12/2026–3/1/2027, kiểu mix 3 (hài + kiến thức + gửi cho một người), trộn thêm kiểu khác",
+  "improvements": [
+    "Thiếu số liệu TikTok, Facebook, YouTube thật nên điểm tương tác chỉ là suy luận",
+    "Chưa cấu hình kênh đối thủ cho youtube-rss và chưa có file trong research/input",
+    "Google Trends và Wikipedia lẫn nhiều tên người, chính trị, thể thao; chỉ ~3 trên 85 ứng viên dùng được, nên cần thêm bộ lọc từ khóa người thật còn sống",
+    "Ứng viên từ VnExpress RSS không có số đo quan tâm"
+  ],
+  "topics": [
+    {
+      "name": "Năm Mùi: bộ tem không có... mùi",
+      "summary": "Bộ tem Tết Đinh Mùi dự kiến phát hành 26/12: dê cõng lư hương và cây mùi già; họa sĩ cho biết khó nhất là vẽ được mùi hương của năm mới. Chơi chữ Mùi (con giáp), mùi (cây), mùi (hương).",
+      "pillar": "Lịch sử, dân gian",
+      "audience": "Người 18-44 tuổi quanh Tết",
+      "audienceInsight": "Tết cận kề, hay chia sẻ chuyện Tết vui và hay ho",
+      "reason": "VnExpress 25/12/2026 đưa tin phát hành tem; tên con giáp trùng chữ 'mùi' nên có chơi chữ hai nghĩa thật",
+      "hook": "Năm nay con giáp tên là Mùi. Vậy tem Tết có mùi không?",
+      "angle": "Hai nghĩa của chữ mùi, rồi lật: cây mùi già lần đầu lên tem và bài toán vẽ mùi hương lên giấy",
+      "format": "Video dọc 1-2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": ["C75"],
+      "newAngle": "Gần ý 'Năm Mùi dê hay cừu' trong kho (20/1-5/2) nhưng khác: ở đây là tem và chơi chữ mùi, không bàn dê hay cừu",
+      "sources": [{ "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi - VnExpress", "url": "https://vnexpress.net/hinh-tuong-de-trong-bo-tem-tet-dinh-mui-5159400.html", "collectedAt": "2026-12-25T12:30:00Z" }],
+      "criteria": {
+        "engagement": { "score": 62, "basis": "inference", "reason": "Chơi chữ gọn, dễ gửi cho bạn bè dịp Tết; chưa có số đo" },
+        "emotion": { "score": 60, "basis": "inference", "reason": "Vui nhẹ, không khí Tết" },
+        "fit": { "score": 78, "basis": "inference", "reason": "Khớp mục chơi chữ hai nghĩa CEO muốn, không đụng pháp luật" },
+        "production": { "score": 85, "basis": "inference", "reason": "Hình khối đơn giản: dê, cây mùi, khói" }
+      }
+    },
+    {
+      "name": "Cưới xong, ai ở nhà nấy",
+      "summary": "Một số cặp vợ chồng Nhật sống riêng sau cưới hoặc chỉ gặp nhau cuối tuần để giữ công việc và thời gian riêng; có dịch vụ mai mối 'Solo Marriage' với khoảng 700 người đăng ký (theo Nikkan SPA, qua VnExpress).",
+      "pillar": "Tâm lý, hành vi",
+      "audience": "Người 18-35 tuổi, đang yêu hoặc mới cưới",
+      "audienceInsight": "Thích bàn chuyện hôn nhân, không gian riêng, 'có nên ở chung không'",
+      "reason": "VnExpress 25/12/2026, mục thăm dò 387 biểu quyết cho thấy độc giả quan tâm; chuyện có thật, có khái niệm LAT",
+      "hook": "Cưới nhau rồi... mỗi người một nhà. Nghe như đùa, nhưng có người làm thật.",
+      "angle": "Không phán xét: vì sao có người chọn 'ở xa để gần', và điều gì khiến nó chạy được với người này mà không chạy với người khác",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook"],
+      "complexity": "thấp",
+      "candidateIds": ["C47"],
+      "sources": [{ "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy - VnExpress", "url": "https://vnexpress.net/nhung-cap-vo-chong-nhat-cuoi-xong-ai-o-nha-nay-5160127.html", "collectedAt": "2026-12-25T12:30:00Z" }],
+      "criteria": {
+        "engagement": { "score": 70, "basis": "inference", "reason": "Chủ đề dễ tranh luận, hợp gửi cho người yêu hoặc bạn thân" },
+        "emotion": { "score": 62, "basis": "inference", "reason": "Tò mò, đồng cảm với nhu cầu không gian riêng" },
+        "fit": { "score": 68, "basis": "inference", "reason": "Khớp tâm lý, hành vi; cần tránh đùa trên giới tính" },
+        "production": { "score": 75, "basis": "inference", "reason": "Hai căn nhà, hai nhân vật khối, đường tàu nối" }
+      }
+    },
+    {
+      "name": "Lỗi Y2K: máy tính tưởng năm 2000 là năm 1900",
+      "summary": "Đêm 31/12/1999 sang 1/1/2000, lo ngại máy tính hiểu '00' là 1900 vì chỉ lưu hai chữ số của năm. Chuẩn bị tốn ước tính 500-600 tỷ USD toàn cầu, chuyển năm gần như không sự cố nghiêm trọng.",
+      "pillar": "Khoa học, thiên văn",
+      "audience": "Người 18-35 tuổi chưa sống qua năm 2000",
+      "audienceInsight": "Không biết 'bug thiên niên kỷ' là gì, thích chuyện vì sao lo mà không xảy ra",
+      "reason": "Đúng tuần giao thừa; nguồn đọc: EBSCO Research Starters (2021)",
+      "hook": "Có một năm, cả thế giới sợ máy tính nghĩ nay là năm 1900.",
+      "angle": "Không xảy ra thảm họa không có nghĩa là lo thừa: công sức sửa lỗi là lý do nó không xảy ra, và vẫn có tranh luận",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Y2K Crisis - EBSCO Research Starters", "url": "https://www.ebsco.com/research-starters/computer-science/y2k-crisis/", "collectedAt": "2026-12-25T12:40:00Z" }],
+      "criteria": {
+        "engagement": { "score": 58, "basis": "inference", "reason": "Kiến thức lạ với người trẻ, hợp gửi bạn dân IT; chưa có số đo" },
+        "emotion": { "score": 55, "basis": "inference", "reason": "Tò mò, nhẹ nhõm vì không có thảm họa" },
+        "fit": { "score": 72, "basis": "inference", "reason": "Khoa học kể vui; hook hai nghĩa 'năm 00'" },
+        "production": { "score": 80, "basis": "inference", "reason": "Số 99 chuyển sang 00, đồng hồ, máy tính khối" }
+      }
+    },
+    {
+      "name": "Trái Đất gần Mặt Trời nhất, mà vẫn rét",
+      "summary": "Bảng cận điểm của Wikipedia ghi cận điểm Trái Đất năm 2027 vào 3/1 lúc 02:33 (giờ UTC, tức 09:33 giờ Việt Nam). Ngày gần Mặt Trời nhất rơi giữa mùa đông ở Bắc bán cầu.",
+      "pillar": "Khoa học, thiên văn",
+      "audience": "Người 18-44 tuổi, nhất là miền Bắc đang rét",
+      "audienceInsight": "Tưởng mùa do khoảng cách tới Mặt Trời; hay nghe 'càng gần càng nóng'",
+      "reason": "Tiếp nối video 76 (Đông chí) nhưng góc khác: khoảng cách không quyết định mùa; ngày 3/1 trùng đợt rét",
+      "hook": "Hôm nay Trái Đất gần Mặt Trời nhất năm. Vậy sao bạn vẫn run?",
+      "angle": "Gần Mặt Trời nhất nhưng rét: độ nghiêng trục mới quyết định mùa",
+      "format": "Video dọc 1,5-2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "newAngle": "Gần video 76 (Đông chí) và 75 (siêu trăng): khác ở chỗ nói về khoảng cách, không nói về ngày dài ngắn",
+      "sources": [{ "title": "Apsis - Wikipedia (bảng cận điểm 2027)", "url": "https://en.wikipedia.org/wiki/Apsis", "collectedAt": "2026-12-25T12:45:00Z" }],
+      "criteria": {
+        "engagement": { "score": 62, "basis": "inference", "reason": "Nghịch lý ai cũng hiểu nhầm, hợp gửi cho người hay than rét" },
+        "emotion": { "score": 55, "basis": "inference", "reason": "Ngộ ra, bất ngờ nhẹ" },
+        "fit": { "score": 76, "basis": "inference", "reason": "Khoa học kể vui, hook hai nghĩa gần/nóng" },
+        "production": { "score": 82, "basis": "inference", "reason": "Quỹ đạo, trục nghiêng, hình khối" }
+      }
+    },
+    {
+      "name": "Hà Nội: tối cuối tuần không xe quanh Hồ Gươm",
+      "summary": "Theo Dân Trí 22/12/2026 dẫn Quyết định 3273 của UBND Hà Nội, từ 1/1/2027 đến 31/12/2027 mở rộng vùng phát thải thấp ở phường Hoàn Kiếm, Cửa Nam; khu vực 1 cấm xe 19h-24h thứ sáu, bảy, chủ nhật.",
+      "pillar": "Lừa đảo, pháp luật",
+      "audience": "Người ở Hà Nội và hay đi chơi khu phố cổ",
+      "audienceInsight": "Hay đi chơi cuối tuần ở phố cổ, hỏi 'đi xe được không'",
+      "reason": "Hiệu lực 1/1/2027; Facebook của kênh ~76% ở Hà Nội và TP.HCM; chưa mở được Quyết định 3273",
+      "hook": "Tối thứ sáu này, bạn đi chơi phố cổ bằng gì?",
+      "angle": "Ranh giới khu vực 1, 2, 3 và giờ cấm; ai bị áp dụng và ai không",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "Bỏ tem kiểm định trên kính lái và những quy định từ 1/2027 - Dân Trí", "url": "https://dantri.com.vn/o-to-xe-may/bo-tem-kiem-dinh-tren-kinh-lai-va-nhung-quy-dinh-tu-12027-chu-xe-can-biet-20261222152930539.htm", "collectedAt": "2026-12-25T12:20:00Z" }],
+      "criteria": {
+        "engagement": { "score": 66, "basis": "inference", "reason": "Quy định có hiệu lực ngay, hợp gửi bạn ở Hà Nội" },
+        "emotion": { "score": 50, "basis": "inference", "reason": "Thực dụng, ít cảm xúc" },
+        "fit": { "score": 70, "basis": "inference", "reason": "Pháp luật dễ hiểu, kiểu mix 4" },
+        "production": { "score": 60, "basis": "inference", "reason": "Cần vẽ bản đồ ba khu vực; phải đọc văn bản gốc trước" }
+      }
+    }
+  ]
+}

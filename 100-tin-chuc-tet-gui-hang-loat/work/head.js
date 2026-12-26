@@ -1,0 +1,16 @@
+let DTEXT = '', DAT = [];
+for (const p of PHR) { if (DTEXT) { DTEXT += ' '; DAT.push(p[0]); } const n = p[2].length; for (let i = 0; i < n; i++) DAT.push(Math.round(p[0] + (p[1] - p[0]) * i / n)); DTEXT += p[2]; }
+const T = s => { const L = DTEXT.toLowerCase(), q = s.toLowerCase(), i = L.indexOf(q); if (i < 0) throw new Error('no anchor: ' + s); if (L.indexOf(q, i + 1) >= 0) throw new Error('dup anchor: ' + s); return DAT[i]; };
+const AF = (f, s) => f >= T(s) - 2;
+const K = (f, s, d = 0) => pop(f, T(s) - 2 + d);
+const SC = [];
+const V = (anchor, fn) => SC.push({ a: anchor === null ? 0 : T(anchor) - 3, fn });
+const G = (x, y, s, t, col = '#fff6e6', size = 58) => { if (s > 0) at(x, y, s, () => { ctx.font = `900 ${size}px Arial`; const w = Math.min(1000, ctx.measureText(t).width + 70); box(-w / 2, -58, w, 116, 26, col, 9); words(t, 0, 4, size, INK); }); };
+const ZROOM = (wall, floor, fy = 1300) => { box(-300, -300, 1700, 2600, 0, wall, 0); for (let i = 0; i < 9; i++) box(i * 160 - 120, -300, 56, fy + 300, 0, 'rgba(255,255,255,.07)', 0); box(-300, fy, 1700, 900, 0, floor, 8); };
+const ZCLOUD = (x, y, s, col = '#fff6e6') => at(x, y, s, () => { for (const [dx, dy, r] of [[-130, 20, 80], [-50, -40, 100], [60, -30, 90], [140, 20, 70], [0, 40, 100]]) ell(dx, dy, r, r * .8, col, 9); for (const [dx, dy, r] of [[-130, 20, 80], [-50, -40, 100], [60, -30, 90], [140, 20, 70], [0, 40, 100]]) ell(dx, dy, r - 8, r * .8 - 8, col, 0); });
+const ZCLK = (x, y, s, h, m, col = '#fff6e6') => at(x, y, s, () => { ell(0, 0, 170, 170, col, 12); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 - Math.PI / 2; limb([[Math.cos(a) * 138, Math.sin(a) * 138], [Math.cos(a) * 154, Math.sin(a) * 154]], INK, i % 3 ? 5 : 9); } const ha = ((h % 12) + m / 60) * TAU / 12 - Math.PI / 2, ma = m / 60 * TAU - Math.PI / 2; limb([[0, 0], [Math.cos(ha) * 85, Math.sin(ha) * 85]], INK, 14); limb([[0, 0], [Math.cos(ma) * 125, Math.sin(ma) * 125]], INK, 9); ell(0, 0, 12, 12, '#e8484c', 4); });
+const ZHOUSE = (x, y, s, lit) => at(x, y, s, () => { box(-120, -130, 240, 130, 10, '#f4e3c1', 9); poly([[-150, -125], [0, -250], [150, -125]], '#c2785a', 9); box(-24, -70, 48, 70, 8, '#8a5233', 7); box(50, -100, 50, 50, 6, lit ? '#ffe9a0' : '#6c7ea3', 7); box(-100, -100, 50, 50, 6, lit ? '#ffe9a0' : '#6c7ea3', 7); });
+const ZARR = (x1, y1, x2, y2, col = '#e8484c', w = 22) => { limb([[x1, y1], [x2, y2]], col, w); const a = Math.atan2(y2 - y1, x2 - x1), L = 70; poly([[x2 + Math.cos(a) * 30, y2 + Math.sin(a) * 30], [x2 + Math.cos(a + 2.5) * L, y2 + Math.sin(a + 2.5) * L], [x2 + Math.cos(a - 2.5) * L, y2 + Math.sin(a - 2.5) * L]], col, 6); };
+const ZRING = (x, y, r, pct, col, lw = 40) => { ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); if (pct > 0) { ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * pct); ctx.stroke(); } ctx.restore(); };
+const ZCROSS = (x, y, s, r = 120) => { if (s > 0) at(x, y, s, () => { limb([[-r, -r], [r, r]], '#e8484c', r * .3); limb([[r, -r], [-r, r]], '#e8484c', r * .3); }); };
+const ZTICK = (x, y, s) => { if (s > 0) at(x, y, s, () => { ell(0, 0, 70, 70, '#c9f0c0', 9); limb([[-30, 2], [-8, 26], [34, -24]], '#2c8a50', 16); }); };

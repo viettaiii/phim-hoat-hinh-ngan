@@ -1,0 +1,95 @@
+{
+  "request": "Tuần 4/1-10/1/2027, tất cả kiểu mix",
+  "improvements": [
+    "Chưa mở văn bản gốc QĐ 3273/QĐ-UBND và QĐ 50/2026/QĐ-TTg",
+    "youtube-rss và user-data vẫn bỏ qua, chưa có số liệu TikTok, Facebook, YouTube",
+    "RSS lặp tin hôm qua: chỉ vài ứng viên mới trong 86",
+    "Kiểm trùng kho ngay từ đầu cho đề tự tìm (đã làm lần này)"
+  ],
+  "topics": [
+    {
+      "name": "Ba chấm sáng cạnh sao Mộc: Galileo tưởng là sao",
+      "summary": "Đêm 7/1/1610 Galileo thấy ba điểm sáng cạnh sao Mộc, tưởng là sao xa; theo dõi nhiều đêm thì chúng đổi chỗ so với nhau. Bốn ngày sau ông thấy điểm thứ tư; đến 15/1 ông kết luận có bốn vật quay quanh sao Mộc.",
+      "pillar": "Khoa học, thiên văn",
+      "audience": "Người 18-44 tuổi thích chuyện có thật",
+      "audienceInsight": "Hay nghĩ nhà khoa học thấy là biết, trong khi phải quan sát nhiều đêm",
+      "reason": "Ngày này năm xưa 7/1; NASA đã đọc",
+      "hook": "Ba chấm sáng cạnh sao Mộc. Ông tưởng là sao. Đến đêm thứ hai, chúng đổi chỗ.",
+      "angle": "Kể từng đêm như thám tử: điều ông thấy, điều ông nghĩ, điều làm ông đổi ý",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "415 Years Ago: Astronomer Galileo Discovers Jupiter's Moons - NASA", "url": "https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons", "collectedAt": "2026-12-26T06:10:00Z" }],
+      "criteria": {
+        "engagement": { "score": 60, "basis": "inference", "reason": "Chuyện khám phá có cú đổi ý, dễ gửi bạn thích thiên văn" },
+        "emotion": { "score": 62, "basis": "inference", "reason": "Ngạc nhiên, tò mò" },
+        "fit": { "score": 74, "basis": "inference", "reason": "Kiểu 5, 2 và 17, ngày cố định" },
+        "production": { "score": 70, "basis": "inference", "reason": "Cần vẽ chấm sáng, hành tinh, đêm qua đêm" }
+      }
+    },
+    {
+      "name": "Xúc xắc đã gieo: câu nổi tiếng ban đầu nói về một đám cưới",
+      "summary": "Wikipedia: Alea iacta est gắn với lời Caesar khi vượt sông Rubicon ngày 10/1/49 TCN; Plutarch ghi bằng tiếng Hy Lạp, hãy để xúc xắc được gieo, có thể trích kịch của Menander, nơi câu này nói về một cuộc hôn nhân đã thỏa thuận nhưng chưa làm lễ.",
+      "pillar": "Lịch sử, dân gian",
+      "audience": "Người 18-44 tuổi thích từ nguyên, chơi chữ",
+      "audienceInsight": "Hay dùng qua sông Rubicon mà không biết gốc",
+      "reason": "Ngày 10/1 (ngày tháng còn tranh luận); chơi chữ gieo xúc xắc",
+      "hook": "Có câu nổi tiếng mà ban đầu nói về một đám cưới chưa cưới.",
+      "angle": "Hai nghĩa: câu nói đánh cược và câu nói đám cưới, rồi lật về nghĩa không quay đầu",
+      "format": "Video dọc 1,5-2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Alea iacta est - Wikipedia", "url": "https://en.wikipedia.org/wiki/Alea_iacta_est", "collectedAt": "2026-12-26T06:12:00Z" }],
+      "criteria": {
+        "engagement": { "score": 62, "basis": "inference", "reason": "Cú lật gốc gác bất ngờ, dễ gửi người hay nói đã chọn rồi" },
+        "emotion": { "score": 52, "basis": "inference", "reason": "Tò mò, vui" },
+        "fit": { "score": 80, "basis": "inference", "reason": "Kiểu 10 và 5, đúng chơi chữ hai nghĩa" },
+        "production": { "score": 78, "basis": "inference", "reason": "Xúc xắc, sông, hai bên bờ: hình khối đơn giản" }
+      }
+    },
+    {
+      "name": "Hà Nội mở rộng vùng phát thải thấp: ai bị ảnh hưởng từ 1/1/2027?",
+      "summary": "Nhân Dân 22/12/2026: theo QĐ 3273/QĐ-UBND ngày 29/6/2026, giai đoạn 2 từ 1/1/2027 đến hết 31/12/2027 ở khu vực 1, 2, 3 phường Hoàn Kiếm và Cửa Nam; xe máy chạy xăng kinh doanh vận tải qua ứng dụng không được vào vùng; ô tô nhiên liệu hóa thạch thuộc diện kiểm soát phải từ mức khí thải 4 trở lên.",
+      "pillar": "Lừa đảo, pháp luật",
+      "audience": "Người ở Hà Nội, tài xế công nghệ, người đi phố cổ",
+      "audienceInsight": "Hỏi xe mình có vào được không",
+      "reason": "Hiệu lực 1/1/2027; Facebook của kênh khoảng 76% ở Hà Nội và TP.HCM",
+      "hook": "Bạn vào phố cổ bằng xe gì? Từ 1/1 có loại xe không được vào.",
+      "angle": "Chỉ nói ai bị ảnh hưởng và ai không (xe cá nhân khác xe kinh doanh); không nêu giờ cấm khi chưa xác nhận",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [{ "title": "Hà Nội mở rộng vùng phát thải thấp từ ngày 1/1/2027 - Báo Nhân Dân", "url": "https://nhandan.vn/ha-noi-mo-rong-vung-phat-thai-thap-tu-ngay-112027-post1012467.html", "collectedAt": "2026-12-26T06:05:00Z" }],
+      "criteria": {
+        "engagement": { "score": 70, "basis": "inference", "reason": "Quy định có hiệu lực ngay, hợp gửi bạn ở Hà Nội" },
+        "emotion": { "score": 48, "basis": "inference", "reason": "Thực dụng, ít cảm xúc" },
+        "fit": { "score": 72, "basis": "inference", "reason": "Kiểu 4, nhóm luật mới" },
+        "production": { "score": 64, "basis": "inference", "reason": "Cần vẽ bản đồ ba khu vực, phải đọc văn bản gốc" }
+      }
+    },
+    {
+      "name": "Vay vốn học sinh, sinh viên: từ 1/1/2027 tối đa 8 triệu mỗi tháng",
+      "summary": "Nhân Dân 10/11/2026: QĐ 50/2026/QĐ-TTg hiệu lực 1/1/2027, mức vay tối đa nâng lên 8 triệu đồng mỗi tháng, gấp đôi mức 4 triệu hiện hành; đối tượng là học sinh, sinh viên có hoàn cảnh khó khăn là công dân Việt Nam (mồ côi, hộ nghèo, cận nghèo, mức sống trung bình, gặp biến cố có xác nhận UBND xã).",
+      "pillar": "Lừa đảo, pháp luật",
+      "audience": "Sinh viên và phụ huynh, người 18-30 tuổi",
+      "audienceInsight": "Hỏi mình có đủ điều kiện vay không, vay bao nhiêu",
+      "reason": "Hiệu lực 1/1/2027; tiền bạc dễ hiểu",
+      "hook": "Từ 1/1, 4 triệu thành 8 triệu. Nhưng ai mới được vay?",
+      "angle": "Điều kiện trước, con số sau; nói rõ đây là khoản vay, không phải hỗ trợ không hoàn lại",
+      "format": "Video dọc 2 phút",
+      "platforms": ["Facebook", "TikTok"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [{ "title": "Tăng mức vay tối đa cho học sinh, sinh viên lên 8 triệu đồng/tháng - Báo Nhân Dân", "url": "https://nhandan.vn/tang-muc-vay-toi-da-cho-hoc-sinh-sinh-vien-len-8-trieu-dongthang-va-mo-rong-doi-tuong-vay-post1001592.html", "collectedAt": "2026-12-26T06:08:00Z" }],
+      "criteria": {
+        "engagement": { "score": 66, "basis": "inference", "reason": "Tiền bạc, gửi cho em hoặc con đang học" },
+        "emotion": { "score": 56, "basis": "inference", "reason": "Hy vọng, lo chi phí học" },
+        "fit": { "score": 66, "basis": "inference", "reason": "Kiểu 4 và 13 (đổi số: 4 thành 8 triệu)" },
+        "production": { "score": 74, "basis": "inference", "reason": "Số lớn, hồ sơ, người học khối" }
+      }
+    }
+  ]
+}

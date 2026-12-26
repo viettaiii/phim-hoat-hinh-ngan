@@ -1,0 +1,4980 @@
+{
+  "id": "20261225-121848",
+  "stage": "ranked",
+  "request": "Tất cả kiểu mix 1-19; tuần 28/12/2026-3/1/2027",
+  "collectedAt": "2026-12-25T12:18:48.392Z",
+  "skill": {
+    "file": "tim-de-tai-video/SKILL.md",
+    "version": "2.1",
+    "sha1": "aa87d9925e"
+  },
+  "channel": "ỦA, HAY!",
+  "sources": [
+    {
+      "id": "google-trends",
+      "name": "Google Trends (RSS)",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "vnexpress-rss",
+      "name": "VnExpress (RSS tin mới)",
+      "status": "ok",
+      "count": 53
+    },
+    {
+      "id": "wikipedia-pageviews",
+      "name": "Wikipedia tiếng Việt (bài xem nhiều)",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "youtube-rss",
+      "name": "YouTube RSS (kênh đối thủ)",
+      "status": "skipped",
+      "count": 0,
+      "message": "Chưa có kênh đối thủ nào trong config/sources.json (youtube-rss.channels)."
+    },
+    {
+      "id": "user-data",
+      "name": "Dữ liệu người dùng cung cấp",
+      "status": "skipped",
+      "count": 0,
+      "message": "Chưa có file dữ liệu nào trong research/input/."
+    }
+  ],
+  "filtered": [
+    {
+      "title": "Trang Chính",
+      "source": "wikipedia-pageviews",
+      "reason": "trang-he-thong"
+    },
+    {
+      "title": "XNXX",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Tình dục với động vật",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "XVideos",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Phim khiêu dâm",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "XXX (phim 2002)",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Tình trai (Thể loại)",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Hiếp dâm",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Loạn luân",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Giao phối ở động vật",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Liếm âm hộ",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "XXX",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "Danh sách phim cấp III Hồng Kông",
+      "source": "wikipedia-pageviews",
+      "reason": "noi-dung-nguoi-lon"
+    },
+    {
+      "title": "xsmb",
+      "source": "google-trends",
+      "reason": "xo-so-ca-cuoc"
+    },
+    {
+      "title": "xsmt",
+      "source": "google-trends",
+      "reason": "xo-so-ca-cuoc"
+    },
+    {
+      "title": "xổ số miền nam ngày 25 tháng 12",
+      "source": "google-trends",
+      "reason": "xo-so-ca-cuoc"
+    },
+    {
+      "title": "trực tiếp xổ số miền nam",
+      "source": "google-trends",
+      "reason": "xo-so-ca-cuoc"
+    }
+  ],
+  "profileSummary": {
+    "pillars": [
+      "Khoa học, thiên văn (17)",
+      "Tâm lý, hành vi (25)",
+      "Lịch sử, dân gian (3)",
+      "Lừa đảo, pháp luật (6)",
+      "Đời thường (4)",
+      "Sức khỏe (1)",
+      "Lịch sử (1)",
+      "Pháp luật (1)",
+      "Lừa đảo (1)"
+    ],
+    "existingTopics": 160,
+    "performance": {
+      "TikTok": null,
+      "Facebook": {
+        "videosWithData": 10,
+        "avgViews": 4203
+      },
+      "YouTube": {
+        "videosWithData": 9,
+        "avgViews": 2474
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "C01",
+      "title": "kqxsmb",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "kqxsmb",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T11:30:00.000Z",
+          "metrics": {
+            "approxSearches": 10000
+          },
+          "related": [
+            {
+              "title": "dự đoán kqxsmb hôm nay chính xác nhất",
+              "url": "http://phongkhongkhongquan.vn/diemdanh-20261222/du-doan-kqxsmb-hom-nay-chinh-xac-nhat/",
+              "source": "www.phongkhongkhongquan.vn"
+            },
+            {
+              "title": "xem kqxsmb 100 ngày gần đây - Ứng dụng trên Google Play",
+              "url": "http://phongkhongkhongquan.vn/diemdanh-20261223/xem-kqxsmb-100-ngay-gan-day/",
+              "source": "www.phongkhongkhongquan.vn"
+            },
+            {
+              "title": "kqxs miền bắc 300 ngày",
+              "url": "http://vannghequandoi.com.vn/diemdanh-20261223/kqxs-mien-bac-300-ngay/",
+              "source": "Tạp chí Văn nghệ quân đội"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 71,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~10000+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C02",
+      "title": "cahn đấu với bắc ninh",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "cahn đấu với bắc ninh",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T11:50:00.000Z",
+          "metrics": {
+            "approxSearches": 2000
+          },
+          "related": [
+            {
+              "title": "Trực tiếp bóng đá Công An Hà Nội - Bắc Ninh: Quang Hải - Đình Bắc đá chính (V-League)",
+              "url": "https://www.24h.com.vn/bong-da/truc-tiep-bong-da-cong-an-ha-noi-bac-ninh-chu-nha-quyet-chiem-ngoi-dau-v-league-c48a1822039.html",
+              "source": "Tin tức 24h"
+            },
+            {
+              "title": "Trực tiếp Công an Hà Nội vs Bắc Ninh (19h15 ngày 25/12): Chiến thắng chênh lệch?",
+              "url": "https://tienphong.vn/truc-tiep-cong-an-ha-noi-vs-bac-ninh-19h15-ngay-2512-chien-thang-chenh-lech-post1906347.tpo",
+              "source": "Báo Tiền Phong"
+            },
+            {
+              "title": "Trực tiếp CAHN vs Bắc Ninh, 19h15 ngày 25/12: Đá bù lượt đi V.League 2026/27",
+              "url": "https://bongdaplus.vn/v-league/truc-tiep-cahn-vs-bac-ninh-19h15-ngay-25-12-da-bu-luot-di-v-league-2026-27-5337472612.html",
+              "source": "Tạp chí Bóng đá"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 51,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~2000+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bài hát cứ lặp mãi trong đầu? Vì sao có \"sâu tai\"\" (QUAN-LY.csv video 32), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 32",
+              "note": "Bài hát cứ lặp mãi trong đầu? Vì sao có \"sâu tai\""
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C03",
+      "title": "Đài Truyền hình Kỹ thuật số VTC",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Đài Truyền hình Kỹ thuật số VTC",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_K%E1%BB%B9_thu%E1%BA%ADt_s%E1%BB%91_VTC",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 5757,
+            "rank": 5,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 50,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_K%E1%BB%B9_thu%E1%BA%ADt_s%E1%BB%91_VTC",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 5757 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hết ưu đãi: bốn con số quyết định tiền trả mỗi tháng (vay mua nhà)\" (NGHIEN-CUU-Y-TUONG.csv #60), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #60",
+              "note": "Hết ưu đãi: bốn con số quyết định tiền trả mỗi tháng (vay mua nhà)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Đời thường",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Lễ Giáng sinh",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Lễ Giáng sinh",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_Gi%C3%A1ng_sinh",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 3335,
+            "rank": 7,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 41,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_Gi%C3%A1ng_sinh",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 3335 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Lớp 23 người, hai người trùng sinh nhật?\" (QUAN-LY.csv video 25), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 25",
+              "note": "Lớp 23 người, hai người trùng sinh nhật?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C05",
+      "title": "Xôi Lạc TV",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Xôi Lạc TV",
+          "url": "https://vi.wikipedia.org/wiki/X%C3%B4i_L%E1%BA%A1c_TV",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 2687,
+            "rank": 9,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 37,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/X%C3%B4i_L%E1%BA%A1c_TV",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 2687 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C06",
+      "title": "Hậu Hoàng",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Hậu Hoàng",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 2306,
+            "rank": 10,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 35,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 2306 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C07",
+      "title": "Việt Nam",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Việt Nam",
+          "url": "https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 2211,
+            "rank": 11,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        },
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Đài Truyền hình Việt Nam",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_Vi%E1%BB%87t_Nam",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 773,
+            "rank": 32,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 34,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 2211 lượt xem ngày 2026-12-24"
+            },
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_Vi%E1%BB%87t_Nam",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 773 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 71,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mùa khô năm nay bạn sẽ thấy gì?\" (QUAN-LY.csv video 84), độ giống 29%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 84",
+              "note": "Mùa khô năm nay bạn sẽ thấy gì?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C08",
+      "title": "chung thân",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "chung thân",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T10:20:00.000Z",
+          "metrics": {
+            "approxSearches": 500
+          },
+          "related": [
+            {
+              "title": "Tòa kiến nghị làm rõ vai trò của ca sĩ Khánh Phương trong vụ án liên quan vợ",
+              "url": "https://vnexpress.net/toa-kien-nghi-lam-ro-vai-tro-cua-ca-si-khanh-phuong-trong-vu-an-lien-quan-vo-5160217.html",
+              "source": "VnExpress"
+            },
+            {
+              "title": "Bà chủ Nhật Nam lĩnh án chung thân, ca sĩ Khánh Phương bị kiến nghị điều tra",
+              "url": "https://www.24h.com.vn/tin-tuc-trong-ngay/ba-chu-nhat-nam-linh-an-chung-than-ca-si-khanh-phuong-bi-kien-nghi-dieu-tra-c46a1822197.html",
+              "source": "Tin tức 24h"
+            },
+            {
+              "title": "Vì sao tòa kiến nghị làm rõ hành vi của ca sĩ Khánh Phương, 60 tỉ bà chủ Nhật Nam chuyển ca sĩ này để làm gì?",
+              "url": "https://tuoitre.vn/vi-sao-toa-kien-nghi-lam-ro-hanh-vi-cua-ca-si-khanh-phuong-60-ti-ba-chu-nhat-nam-cho-ca-si-nay-de-lam-gi-100261225154915308.htm",
+              "source": "Tuổi Trẻ"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 34,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~500+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"\"Con đây, chuyển gấp cho con\": cuộc gọi video giả người thân\" (NGHIEN-CUU-Y-TUONG.csv #38), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #38",
+              "note": "\"Con đây, chuyển gấp cho con\": cuộc gọi video giả người thân"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C09",
+      "title": "Giê-su",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Giê-su",
+          "url": "https://vi.wikipedia.org/wiki/Gi%C3%AA-su",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 1474,
+            "rank": 18,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 27,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Gi%C3%AA-su",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 1474 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 73,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Trạng Quỳnh lừa từ sứ Tàu, vua đến chúa ra sao?\" (QUAN-LY.csv video 13), độ giống 27%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 13",
+              "note": "Trạng Quỳnh lừa từ sứ Tàu, vua đến chúa ra sao?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C10",
+      "title": "Cristiano Ronaldo",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Cristiano Ronaldo",
+          "url": "https://vi.wikipedia.org/wiki/Cristiano_Ronaldo",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 1367,
+            "rank": 19,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 25,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Cristiano_Ronaldo",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 1367 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C11",
+      "title": "Mikami Yua",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Mikami Yua",
+          "url": "https://vi.wikipedia.org/wiki/Mikami_Yua",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 1231,
+            "rank": 21,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 24,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Mikami_Yua",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 1231 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C12",
+      "title": "Motorola C168",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Motorola C168",
+          "url": "https://vi.wikipedia.org/wiki/Motorola_C168",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 1223,
+            "rank": 22,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 23,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Motorola_C168",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 1223 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C13",
+      "title": "Tô Lâm",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Tô Lâm",
+          "url": "https://vi.wikipedia.org/wiki/T%C3%B4_L%C3%A2m",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 1158,
+            "rank": 23,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 23,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/T%C3%B4_L%C3%A2m",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 1158 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 65,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Không có cân lớn, làm sao cân được con voi?\" (QUAN-LY.csv video 04), độ giống 35%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 04",
+              "note": "Không có cân lớn, làm sao cân được con voi?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C14",
+      "title": "cô dâu",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "cô dâu",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T11:00:00.000Z",
+          "metrics": {
+            "approxSearches": 200
+          },
+          "related": [
+            {
+              "title": "Cô dâu Trung Quốc nhận hồi môn 5 căn hộ, 3kg vàng và xe sang",
+              "url": "https://dantri.com.vn/the-gioi/co-dau-trung-quoc-nhan-hoi-mon-5-can-ho-3kg-vang-va-xe-sang-20261225141912976.htm",
+              "source": "Báo Dân trí"
+            },
+            {
+              "title": "Cô dâu được tặng 5 căn hộ, 3kg vàng, xe Porsche và gần 8 tỷ đồng tiền mặt",
+              "url": "https://vietnamnet.vn/co-dau-duoc-tang-5-can-ho-3kg-vang-xe-porsche-va-gan-8-ty-dong-tien-mat-2587355.html",
+              "source": "Báo VietNamNet"
+            },
+            {
+              "title": "Cô dâu trao sính lễ 116 tỷ đồng, gồm 5 căn hộ, 3 kg vàng và xe Porsche",
+              "url": "https://viettimes.vn/co-dau-trao-sinh-le-116-ty-dong-gom-5-can-ho-3-kg-vang-va-xe-porsche-post210048.html",
+              "source": "VIETTIMES"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 23,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~200+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 62,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bài hát cứ lặp mãi trong đầu? Vì sao có \"sâu tai\"\" (QUAN-LY.csv video 32), độ giống 38%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 32",
+              "note": "Bài hát cứ lặp mãi trong đầu? Vì sao có \"sâu tai\""
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C15",
+      "title": "Văn Miếu – Quốc Tử Giám",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Văn Miếu – Quốc Tử Giám",
+          "url": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 927,
+            "rank": 25,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 19,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 927 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 78,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Nghỉ ngơi mà vẫn thấy có lỗi: vì sao?\" (QUAN-LY.csv video 88), độ giống 22%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 88",
+              "note": "Nghỉ ngơi mà vẫn thấy có lỗi: vì sao?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C16",
+      "title": "Vụ giết người và phân xác ở Lạng Sơn 2025",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Vụ giết người và phân xác ở Lạng Sơn 2025",
+          "url": "https://vi.wikipedia.org/wiki/V%E1%BB%A5_gi%E1%BA%BFt_ng%C6%B0%E1%BB%9Di_v%C3%A0_ph%C3%A2n_x%C3%A1c_%E1%BB%9F_L%E1%BA%A1ng_S%C6%A1n_2025",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 901,
+            "rank": 26,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 18,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/V%E1%BB%A5_gi%E1%BA%BFt_ng%C6%B0%E1%BB%9Di_v%C3%A0_ph%C3%A2n_x%C3%A1c_%E1%BB%9F_L%E1%BA%A1ng_S%C6%A1n_2025",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 901 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 87,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Titanic phần 2: lựa chọn của bạn cứu hay hại bạn?\" (QUAN-LY.csv video 16), độ giống 13%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 16",
+              "note": "Titanic phần 2: lựa chọn của bạn cứu hay hại bạn?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C17",
+      "title": "Nguyễn Ngọc Thủy (doanh nhân)",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Nguyễn Ngọc Thủy (doanh nhân)",
+          "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Ng%E1%BB%8Dc_Th%E1%BB%A7y_(doanh_nh%C3%A2n)",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 883,
+            "rank": 28,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 18,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Ng%E1%BB%8Dc_Th%E1%BB%A7y_(doanh_nh%C3%A2n)",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 883 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bạn nên đổi cửa hay giữ nguyên?\" (QUAN-LY.csv video 20), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 20",
+              "note": "Bạn nên đổi cửa hay giữ nguyên?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C18",
+      "title": "Hà Nội",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Hà Nội",
+          "url": "https://vi.wikipedia.org/wiki/H%C3%A0_N%E1%BB%99i",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 844,
+            "rank": 29,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 17,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/H%C3%A0_N%E1%BB%99i",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 844 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 55,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 45%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C19",
+      "title": "Clint Eastwood",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Clint Eastwood",
+          "url": "https://vi.wikipedia.org/wiki/Clint_Eastwood",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 823,
+            "rank": 30,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 17,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Clint_Eastwood",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 823 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C20",
+      "title": "Đào Hồng Lan",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Đào Hồng Lan",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0o_H%E1%BB%93ng_Lan",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 788,
+            "rank": 31,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 16,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0o_H%E1%BB%93ng_Lan",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 788 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?\" (QUAN-LY.csv video 71), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 71",
+              "note": "Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C21",
+      "title": "Tài xỉu",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Tài xỉu",
+          "url": "https://vi.wikipedia.org/wiki/T%C3%A0i_x%E1%BB%89u",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 751,
+            "rank": 33,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 15,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/T%C3%A0i_x%E1%BB%89u",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 751 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C22",
+      "title": "Tobey Maguire",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Tobey Maguire",
+          "url": "https://vi.wikipedia.org/wiki/Tobey_Maguire",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 748,
+            "rank": 34,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 15,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Tobey_Maguire",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 748 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C23",
+      "title": "Pornhub",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Pornhub",
+          "url": "https://vi.wikipedia.org/wiki/Pornhub",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 732,
+            "rank": 35,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 15,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Pornhub",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 732 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 100,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 0%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C24",
+      "title": "Phạm Khánh Phong Lan",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Phạm Khánh Phong Lan",
+          "url": "https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_Phong_Lan",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 727,
+            "rank": 36,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 14,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_Phong_Lan",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 727 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 82,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?\" (QUAN-LY.csv video 71), độ giống 18%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 71",
+              "note": "Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C25",
+      "title": "bộ đội biên phòng việt nam",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "bộ đội biên phòng việt nam",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T12:00:00.000Z",
+          "metrics": {
+            "approxSearches": 100
+          },
+          "related": [
+            {
+              "title": "Trình Bộ Chính trị phương án sáp nhập Cảnh sát biển vào Bộ đội Biên phòng",
+              "url": "https://www.24h.com.vn/tin-tuc-trong-ngay/trinh-bo-chinh-tri-phuong-an-sap-nhap-canh-sat-bien-vao-bo-doi-bien-phong-c46a1822168.html",
+              "source": "Tin tức 24h"
+            },
+            {
+              "title": "Trình Bộ Chính trị phương án sáp nhập Cảnh sát biển vào Bộ đội Biên phòng",
+              "url": "https://vnexpress.net/trinh-bo-chinh-tri-phuong-an-sap-nhap-canh-sat-bien-vao-bo-doi-bien-phong-5160267.html",
+              "source": "VnExpress"
+            },
+            {
+              "title": "Triển khai đề án điều chỉnh tổ chức Quân đội",
+              "url": "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/trien-khai-de-an-dieu-chinh-to-chuc-quan-doi-1070587",
+              "source": "Báo Quân đội nhân dân"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 14,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~100+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 71,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mục tiêu năm mới: \"bỏ\" hay \"làm\" thì dễ giữ hơn?\" (QUAN-LY.csv video 59), độ giống 29%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 59",
+              "note": "Mục tiêu năm mới: \"bỏ\" hay \"làm\" thì dễ giữ hơn?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C26",
+      "title": "nhà ở xã hội",
+      "signals": [
+        {
+          "source": "google-trends",
+          "kind": "trend",
+          "title": "nhà ở xã hội",
+          "url": "https://trends.google.com/trending/rss?geo=VN",
+          "collectedAt": "2026-12-25T12:18:50.235Z",
+          "publishedAt": "2026-12-25T09:10:00.000Z",
+          "metrics": {
+            "approxSearches": 100
+          },
+          "related": [
+            {
+              "title": "Loạt dự án nhà ở xã hội giá từ 30 triệu đồng/m2 tại Hà Nội",
+              "url": "https://dantri.com.vn/bat-dong-san/loat-du-an-nha-o-xa-hoi-gia-tu-30-trieu-dongm2-tai-ha-noi-20261225113036263.htm",
+              "source": "Báo Dân trí"
+            },
+            {
+              "title": "Hà Nội sắp mở bán căn hộ 70m2 giá hơn 2 tỷ đồng, khi nào nhận hồ sơ?",
+              "url": "https://vietnamnet.vn/ha-noi-sap-mo-ban-can-ho-70m2-gia-hon-2-ty-khi-nao-nhan-ho-so-2588204.html",
+              "source": "Báo VietNamNet"
+            },
+            {
+              "title": "Hà Nội sắp mở bán hàng nghìn căn nhà ở xã hội, giá gần 30 triệu đồng/m²",
+              "url": "https://tuoitre.vn/ha-noi-sap-mo-ban-hang-nghin-can-nha-o-xa-hoi-gia-gan-30-trieu-dong-m-100261225095245695.htm",
+              "source": "Tuổi Trẻ"
+            }
+          ]
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 14,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "google-trends",
+              "url": "https://trends.google.com/trending/rss?geo=VN",
+              "collectedAt": "2026-12-25T12:18:50.235Z",
+              "note": "Google Trends ~100+ lượt tìm"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Cô bé được gửi về nhà bà như một bưu kiện\" (QUAN-LY.csv video 09), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 09",
+              "note": "Cô bé được gửi về nhà bà như một bưu kiện"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Đời thường",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C27",
+      "title": "Trung Quốc",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Trung Quốc",
+          "url": "https://vi.wikipedia.org/wiki/Trung_Qu%E1%BB%91c",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 679,
+            "rank": 37,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 13,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Trung_Qu%E1%BB%91c",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 679 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 71,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Lớp 23 người, hai người trùng sinh nhật?\" (QUAN-LY.csv video 25), độ giống 29%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 25",
+              "note": "Lớp 23 người, hai người trùng sinh nhật?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C28",
+      "title": "Ngọc Sơn (ca sĩ)",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Ngọc Sơn (ca sĩ)",
+          "url": "https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_S%C6%A1n_(ca_s%C4%A9)",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 670,
+            "rank": 39,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 13,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_S%C6%A1n_(ca_s%C4%A9)",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 670 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vị chúa nào chờ cả ngày chỉ để ăn đá?\" (QUAN-LY.csv video 03), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 03",
+              "note": "Vị chúa nào chờ cả ngày chỉ để ăn đá?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C29",
+      "title": "Vịnh Hạ Long",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Vịnh Hạ Long",
+          "url": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 665,
+            "rank": 40,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 13,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 665 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 82,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 18%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C30",
+      "title": "Câu lạc bộ bóng đá Công an nhân dân (2018)",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Câu lạc bộ bóng đá Công an nhân dân (2018)",
+          "url": "https://vi.wikipedia.org/wiki/C%C3%A2u_l%E1%BA%A1c_b%E1%BB%99_b%C3%B3ng_%C4%91%C3%A1_C%C3%B4ng_an_nh%C3%A2n_d%C3%A2n_(2018)",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 657,
+            "rank": 41,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 13,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/C%C3%A2u_l%E1%BA%A1c_b%E1%BB%99_b%C3%B3ng_%C4%91%C3%A1_C%C3%B4ng_an_nh%C3%A2n_d%C3%A2n_(2018)",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 657 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 85,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Người ta chỉ dùng 10% bộ não?\" (NGHIEN-CUU-Y-TUONG.csv #15), độ giống 15%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #15",
+              "note": "Người ta chỉ dùng 10% bộ não?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C31",
+      "title": "Ông già Noel",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Ông già Noel",
+          "url": "https://vi.wikipedia.org/wiki/%C3%94ng_gi%C3%A0_Noel",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 649,
+            "rank": 42,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 12,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/%C3%94ng_gi%C3%A0_Noel",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 649 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 78,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bàn tay cao su: não bị lừa nhận tay giả\" (NGHIEN-CUU-Y-TUONG.csv #21), độ giống 22%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #21",
+              "note": "Bàn tay cao su: não bị lừa nhận tay giả"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C32",
+      "title": "Nguyễn Xuân Son",
+      "signals": [
+        {
+          "source": "wikipedia-pageviews",
+          "kind": "pageview",
+          "title": "Nguyễn Xuân Son",
+          "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Xu%C3%A2n_Son",
+          "collectedAt": "2026-12-25T12:18:48.723Z",
+          "publishedAt": "2026-12-24",
+          "metrics": {
+            "views": 642,
+            "rank": 43,
+            "day": "2026-12-24",
+            "apiUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/vi.wikipedia/all-access/2026/12/24"
+          },
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": 12,
+          "basis": "data",
+          "reason": "Lấy mức đo cao nhất.",
+          "evidence": [
+            {
+              "source": "wikipedia-pageviews",
+              "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Xu%C3%A2n_Son",
+              "collectedAt": "2026-12-25T12:18:48.723Z",
+              "note": "Wikipedia 642 lượt xem ngày 2026-12-24"
+            }
+          ]
+        },
+        "novelty": {
+          "score": 74,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bạn nên đổi cửa hay giữ nguyên?\" (QUAN-LY.csv video 20), độ giống 26%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 20",
+              "note": "Bạn nên đổi cửa hay giữ nguyên?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C33",
+      "title": "Những cỗ máy vận hành nhà ga sân bay Long Thành",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Những cỗ máy vận hành nhà ga sân bay Long Thành",
+          "url": "https://vnexpress.net/nhung-co-may-van-hanh-nha-ga-san-bay-long-thanh-5160100.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:22:08.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bọc thép chỗ nào? Chiếc máy bay đầy lỗ đạn\" (QUAN-LY.csv video 27), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 27",
+              "note": "Bọc thép chỗ nào? Chiếc máy bay đầy lỗ đạn"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C34",
+      "title": "Sở Y tế Đà Nẵng bác thông tin 'bệnh viện bó bột nhầm tay, chân' bệnh nhân",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Sở Y tế Đà Nẵng bác thông tin 'bệnh viện bó bột nhầm tay, chân' bệnh nhân",
+          "url": "https://vnexpress.net/so-y-te-da-nang-bac-thong-tin-benh-vien-bo-bot-nham-tay-chan-benh-nhan-5160167.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:19:04.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao tay chân bạn lạnh trước?\" (QUAN-LY.csv video 83), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 83",
+              "note": "Vì sao tay chân bạn lạnh trước?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 5
+      }
+    },
+    {
+      "id": "C35",
+      "title": "Tổng Bí thư: Thái độ tận tình của cán bộ hơn nhiều lời nói",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Tổng Bí thư: Thái độ tận tình của cán bộ hơn nhiều lời nói",
+          "url": "https://vnexpress.net/tong-bi-thu-thai-do-tan-tinh-cua-can-bo-hon-nhieu-loi-noi-5160164.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:17:49.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 77,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao bạn bè của bạn luôn có nhiều bạn hơn bạn? (nghịch lý tình bạn)\" (NGHIEN-CUU-Y-TUONG.csv #16), độ giống 23%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #16",
+              "note": "Vì sao bạn bè của bạn luôn có nhiều bạn hơn bạn? (nghịch lý tình bạn)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 7
+      }
+    },
+    {
+      "id": "C36",
+      "title": "Ông già Noel áo xám trong mùa Giáng sinh ảm đạm ở Nhật",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Ông già Noel áo xám trong mùa Giáng sinh ảm đạm ở Nhật",
+          "url": "https://vnexpress.net/ong-gia-noel-ao-xam-trong-mua-giang-sinh-am-dam-o-nhat-5160046.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:12:11.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 75,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Lớp 23 người, hai người trùng sinh nhật?\" (QUAN-LY.csv video 25), độ giống 25%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 25",
+              "note": "Lớp 23 người, hai người trùng sinh nhật?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 5
+      }
+    },
+    {
+      "id": "C37",
+      "title": "Thai phụ tổn thương mắt vì bị ném thuốc tẩy gần ga tàu New York",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Thai phụ tổn thương mắt vì bị ném thuốc tẩy gần ga tàu New York",
+          "url": "https://vnexpress.net/thai-phu-ton-thuong-mat-vi-bi-nem-thuoc-tay-gan-ga-tau-new-york-5160162.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:09:49.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 83,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"10 người biến mất khỏi một con tàu vẫn còn nổi | Vụ Mary Celeste\" (QUAN-LY.csv video 57), độ giống 17%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 57",
+              "note": "10 người biến mất khỏi một con tàu vẫn còn nổi | Vụ Mary Celeste"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C38",
+      "title": "Người Mỹ chi số tiền kỷ lục mua ôtô mới",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Người Mỹ chi số tiền kỷ lục mua ôtô mới",
+          "url": "https://vnexpress.net/nguoi-my-chi-so-tien-ky-luc-mua-oto-moi-5159528.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:02:40.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 72,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hết ưu đãi: bốn con số quyết định tiền trả mỗi tháng (vay mua nhà)\" (NGHIEN-CUU-Y-TUONG.csv #60), độ giống 28%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #60",
+              "note": "Hết ưu đãi: bốn con số quyết định tiền trả mỗi tháng (vay mua nhà)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C39",
+      "title": "Chủ tịch Samsung Việt Nam: 'AI cần thích ứng với con người'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Chủ tịch Samsung Việt Nam: 'AI cần thích ứng với con người'",
+          "url": "https://vnexpress.net/chu-tich-samsung-viet-nam-ai-can-thich-ung-voi-con-nguoi-5160179.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 68,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Không có cân lớn, làm sao cân được con voi?\" (QUAN-LY.csv video 04), độ giống 32%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 04",
+              "note": "Không có cân lớn, làm sao cân được con voi?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 6
+      }
+    },
+    {
+      "id": "C40",
+      "title": "NSOC mở rộng sân chơi Esports sinh viên qua ba mùa giải",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "NSOC mở rộng sân chơi Esports sinh viên qua ba mùa giải",
+          "url": "https://vnexpress.net/nsoc-mo-rong-san-choi-esports-sinh-vien-qua-ba-mua-giai-5160106.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Chiếm SIM rồi qua mặt sinh trắc học\" (NGHIEN-CUU-Y-TUONG.csv #64), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #64",
+              "note": "Chiếm SIM rồi qua mặt sinh trắc học"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C41",
+      "title": "'Đồng hành VnExpress Marathon nằm trong kế hoạch 2027 của Herbalife'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "'Đồng hành VnExpress Marathon nằm trong kế hoạch 2027 của Herbalife'",
+          "url": "https://vnexpress.net/dong-hanh-vnexpress-marathon-nam-trong-ke-hoach-2027-cua-herbalife-5160073.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 75,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bảy ngày nghỉ Tết 2027, nhưng chỉ năm ngày là ngày Tết\" (QUAN-LY.csv video 95), độ giống 25%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 95",
+              "note": "Bảy ngày nghỉ Tết 2027, nhưng chỉ năm ngày là ngày Tết"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C42",
+      "title": "Ăn cơm trắng thế nào để giảm cân",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Ăn cơm trắng thế nào để giảm cân",
+          "url": "https://vnexpress.net/an-com-trang-the-nao-de-giam-can-5160024.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 67,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vị chúa nào chờ cả ngày chỉ để ăn đá?\" (QUAN-LY.csv video 03), độ giống 33%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 03",
+              "note": "Vị chúa nào chờ cả ngày chỉ để ăn đá?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C43",
+      "title": "Bạn có hiểu đúng về RSV ở trẻ nhỏ?",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Bạn có hiểu đúng về RSV ở trẻ nhỏ?",
+          "url": "https://vnexpress.net/ban-co-hieu-dung-ve-rsv-o-tre-nho-5159437.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 63,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bạn giỏi thật, hay chỉ nghĩ vậy? Hiểu đúng hiệu ứng Dunning-Kruger\" (QUAN-LY.csv video 36), độ giống 37%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 36",
+              "note": "Bạn giỏi thật, hay chỉ nghĩ vậy? Hiểu đúng hiệu ứng Dunning-Kruger"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C44",
+      "title": "Panasonic ra mắt bình nóng lạnh vuông đa năng",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Panasonic ra mắt bình nóng lạnh vuông đa năng",
+          "url": "https://vnexpress.net/panasonic-ra-mat-binh-nong-lanh-vuong-da-nang-5157065.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mắt bạn đang lừa bạn\" (NGHIEN-CUU-Y-TUONG.csv #11), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #11",
+              "note": "Mắt bạn đang lừa bạn"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C45",
+      "title": "Tàu hơi nước thập niên 1960 đưa khách vượt đèo Hải Vân",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Tàu hơi nước thập niên 1960 đưa khách vượt đèo Hải Vân",
+          "url": "https://vnexpress.net/tau-hoi-nuoc-thap-nien-1960-dua-khach-vuot-deo-hai-van-5159809.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:51:57.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Không chuyển khoản, không đưa mã mà vẫn mất tiền?\" (QUAN-LY.csv video 67), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 67",
+              "note": "Không chuyển khoản, không đưa mã mà vẫn mất tiền?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C46",
+      "title": "Lisa là sao châu Á mặc đẹp nhất năm 2026",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Lisa là sao châu Á mặc đẹp nhất năm 2026",
+          "url": "https://vnexpress.net/lisa-la-sao-chau-a-mac-dep-nhat-nam-2026-5160109.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:49:23.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 77,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đông chí 22/12 ngắn nhất năm, sao chưa phải ngày lạnh nhất?\" (QUAN-LY.csv video 76), độ giống 23%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 76",
+              "note": "Đông chí 22/12 ngắn nhất năm, sao chưa phải ngày lạnh nhất?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C47",
+      "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy",
+          "url": "https://vnexpress.net/nhung-cap-vo-chong-nhat-cuoi-xong-ai-o-nha-nay-5160127.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:45:43.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 84,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Video này thật hay do AI làm?\" (QUAN-LY.csv video 81), độ giống 16%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 81",
+              "note": "Video này thật hay do AI làm?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C48",
+      "title": "Đưa trái tim hiến vượt nghìn km đêm Giáng sinh về TP HCM cứu bé trai",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Đưa trái tim hiến vượt nghìn km đêm Giáng sinh về TP HCM cứu bé trai",
+          "url": "https://vnexpress.net/dua-trai-tim-hien-vuot-nghin-km-dem-giang-sinh-ve-tp-hcm-cuu-be-trai-5160154.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:35:20.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao việc làm dở cứ hiện về lúc nửa đêm?\" (QUAN-LY.csv video 69), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 69",
+              "note": "Vì sao việc làm dở cứ hiện về lúc nửa đêm?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C49",
+      "title": "Nỗi lo sinh viên ngành bán dẫn khó tìm việc",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Nỗi lo sinh viên ngành bán dẫn khó tìm việc",
+          "url": "https://vnexpress.net/noi-lo-sinh-vien-nganh-ban-dan-kho-tim-viec-5160161.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:30:38.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 74,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mùa khô năm nay bạn sẽ thấy gì?\" (QUAN-LY.csv video 84), độ giống 26%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 84",
+              "note": "Mùa khô năm nay bạn sẽ thấy gì?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C50",
+      "title": "Những dấu ấn của giải thể thao điện tử sinh viên NSOC 2026",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Những dấu ấn của giải thể thao điện tử sinh viên NSOC 2026",
+          "url": "https://vnexpress.net/nhung-dau-an-cua-giai-the-thao-dien-tu-sinh-vien-nsoc-2026-5159580.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:30:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Cậu học sinh thức 11 ngày liền: chuyện gì xảy ra với đầu óc?\" (QUAN-LY.csv video 46), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 46",
+              "note": "Cậu học sinh thức 11 ngày liền: chuyện gì xảy ra với đầu óc?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C51",
+      "title": "Dat Bike: 'Đi xe máy điện không đồng nghĩa phải sạc pin mỗi ngày'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Dat Bike: 'Đi xe máy điện không đồng nghĩa phải sạc pin mỗi ngày'",
+          "url": "https://vnexpress.net/dat-bike-di-xe-may-dien-khong-dong-nghia-phai-sac-pin-moi-ngay-5152518.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:30:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 73,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đông chí 22/12 ngày ngắn nhất, sao chưa phải ngày lạnh nhất?\" (NGHIEN-CUU-Y-TUONG.csv #45), độ giống 27%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #45",
+              "note": "Đông chí 22/12 ngày ngắn nhất, sao chưa phải ngày lạnh nhất?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Lừa đảo, pháp luật",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C52",
+      "title": "Nhật Bản chi số tiền kỷ lục để duy trì lực lượng Mỹ đồn trú",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Nhật Bản chi số tiền kỷ lục để duy trì lực lượng Mỹ đồn trú",
+          "url": "https://vnexpress.net/nhat-ban-chi-so-tien-ky-luc-de-duy-tri-luc-luong-my-don-tru-5160123.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:27:52.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bóng đè: thứ gì đang đè lên ngực bạn lúc nửa đêm?\" (QUAN-LY.csv video 50), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 50",
+              "note": "Bóng đè: thứ gì đang đè lên ngực bạn lúc nửa đêm?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 5
+      }
+    },
+    {
+      "id": "C53",
+      "title": "Ông Trump ngỡ ngàng khi bé 8 tuổi không biết bà Melania là ai",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Ông Trump ngỡ ngàng khi bé 8 tuổi không biết bà Melania là ai",
+          "url": "https://vnexpress.net/ong-trump-ngo-ngang-khi-be-8-tuoi-khong-biet-ba-melania-la-ai-5160039.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:27:09.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 71,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bé biết chờ kẹo sẽ thành công? Thí nghiệm nổi tiếng bị nghi ngờ\" (QUAN-LY.csv video 45), độ giống 29%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 45",
+              "note": "Bé biết chờ kẹo sẽ thành công? Thí nghiệm nổi tiếng bị nghi ngờ"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C54",
+      "title": "Phụ huynh đội rét xếp hàng nhận bib Kun Marathon cho con",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Phụ huynh đội rét xếp hàng nhận bib Kun Marathon cho con",
+          "url": "https://vnexpress.net/phu-huynh-doi-ret-xep-hang-nhan-bib-kun-marathon-cho-con-5160156.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:15:44.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 73,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao hàng nghìn người xếp hàng ngắm tường trống?\" (QUAN-LY.csv video 08), độ giống 27%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 08",
+              "note": "Vì sao hàng nghìn người xếp hàng ngắm tường trống?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Đời thường",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C55",
+      "title": "Trẻ mẫu giáo đi bộ tới trường giữa giá rét -50°C ở Siberia",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Trẻ mẫu giáo đi bộ tới trường giữa giá rét -50°C ở Siberia",
+          "url": "https://vnexpress.net/tre-mau-giao-di-bo-toi-truong-giua-gia-ret-50-c-o-siberia-5160043.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:07:54.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Dính mực giữa áo: có thật là cả trường đang nhìn?\" (QUAN-LY.csv video 60), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 60",
+              "note": "Dính mực giữa áo: có thật là cả trường đang nhìn?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C56",
+      "title": "Thịt lợn, cá khô ở tiệm bánh mì nhiễm khuẩn Salmonella khiến gần 200 người ngộ độc",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Thịt lợn, cá khô ở tiệm bánh mì nhiễm khuẩn Salmonella khiến gần 200 người ngộ độc",
+          "url": "https://vnexpress.net/thit-lon-ca-kho-o-tiem-banh-mi-nhiem-khuan-salmonella-khien-gan-200-nguoi-ngo-doc-5160152.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:31.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 87,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Không có cân lớn, làm sao cân được con voi?\" (QUAN-LY.csv video 04), độ giống 13%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 04",
+              "note": "Không có cân lớn, làm sao cân được con voi?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C57",
+      "title": "Yadea triển khai ưu đãi 18.000 giải thưởng cho xe máy điện",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Yadea triển khai ưu đãi 18.000 giải thưởng cho xe máy điện",
+          "url": "https://vnexpress.net/yadea-trien-khai-uu-dai-18-000-giai-thuong-cho-xe-may-dien-5160157.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao ta thấy mặt người trong ổ điện, đám mây?\" (NGHIEN-CUU-Y-TUONG.csv #19), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #19",
+              "note": "Vì sao ta thấy mặt người trong ổ điện, đám mây?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C58",
+      "title": "Các phương pháp làm mờ tàn nhang",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Các phương pháp làm mờ tàn nhang",
+          "url": "https://vnexpress.net/cac-phuong-phap-lam-mo-tan-nhang-5160153.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Không có cân lớn, làm sao cân được con voi?\" (QUAN-LY.csv video 04), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 04",
+              "note": "Không có cân lớn, làm sao cân được con voi?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C59",
+      "title": "Ăn sò huyết có cải thiện sinh lý nam?",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Ăn sò huyết có cải thiện sinh lý nam?",
+          "url": "https://vnexpress.net/an-so-huyet-co-cai-thien-sinh-ly-nam-5160151.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Thám tử Mun 3: chiếc máy 2.000 năm tuổi và cái lỗ thứ 354\" (QUAN-LY.csv video 91), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 91",
+              "note": "Thám tử Mun 3: chiếc máy 2.000 năm tuổi và cái lỗ thứ 354"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C60",
+      "title": "Techcom Life ra mắt chương trình đặc quyền 'sống trọn'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Techcom Life ra mắt chương trình đặc quyền 'sống trọn'",
+          "url": "https://vnexpress.net/techcom-life-ra-mat-chuong-trinh-dac-quyen-song-tron-5160141.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 83,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mắt bạn đang lừa bạn\" (NGHIEN-CUU-Y-TUONG.csv #11), độ giống 17%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #11",
+              "note": "Mắt bạn đang lừa bạn"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C61",
+      "title": "550 người nhảy flashmob tại VnExpress Marathon Hải Phòng 2026",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "550 người nhảy flashmob tại VnExpress Marathon Hải Phòng 2026",
+          "url": "https://vnexpress.net/550-nguoi-nhay-flashmob-tai-vnexpress-marathon-hai-phong-2026-5160074.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 86,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao không quân Anh thả mèo nhảy dù?\" (QUAN-LY.csv video 02), độ giống 14%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 02",
+              "note": "Vì sao không quân Anh thả mèo nhảy dù?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C62",
+      "title": "VietPhoenixAir công bố bộ nhận diện thương hiệu mới",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "VietPhoenixAir công bố bộ nhận diện thương hiệu mới",
+          "url": "https://vnexpress.net/vietphoenixair-cong-bo-bo-nhan-dien-thuong-hieu-moi-5160042.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Điện thoại rung... mà không hề rung\" (NGHIEN-CUU-Y-TUONG.csv #31), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #31",
+              "note": "Điện thoại rung... mà không hề rung"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C63",
+      "title": "'VnExpress Marathon Hải Phòng đủ sức đón 25.000 runner'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "'VnExpress Marathon Hải Phòng đủ sức đón 25.000 runner'",
+          "url": "https://vnexpress.net/quy-mo-vnexpress-marathon-hai-phong-huong-toi-25000-runner-5159993.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T07:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 83,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vay 2 tỷ: tháng đầu trả 21 triệu, tháng 25 có thể hơn 30 triệu (ví dụ giả định)\" (QUAN-LY.csv video 89), độ giống 17%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 89",
+              "note": "Vay 2 tỷ: tháng đầu trả 21 triệu, tháng 25 có thể hơn 30 triệu (ví dụ giả định)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C64",
+      "title": "Sam Altman: 'AI thông minh hơn con người ở một số khía cạnh'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Sam Altman: 'AI thông minh hơn con người ở một số khía cạnh'",
+          "url": "https://vnexpress.net/sam-altman-ai-thong-minh-hon-con-nguoi-o-mot-so-khia-canh-5160007.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:46:26.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 72,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mình đoán số bạn nghĩ ra\" (NGHIEN-CUU-Y-TUONG.csv #2), độ giống 28%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #2",
+              "note": "Mình đoán số bạn nghĩ ra"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 5
+      }
+    },
+    {
+      "id": "C65",
+      "title": "Cô bé 10 tuổi vượt nghịch cảnh bằng tình yêu âm nhạc",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Cô bé 10 tuổi vượt nghịch cảnh bằng tình yêu âm nhạc",
+          "url": "https://vnexpress.net/co-be-10-tuoi-vuot-nghich-canh-bang-tinh-yeu-am-nhac-5159888.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:33:13.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 66,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao bạn bè của bạn luôn có nhiều bạn hơn bạn? (nghịch lý tình bạn)\" (NGHIEN-CUU-Y-TUONG.csv #16), độ giống 34%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #16",
+              "note": "Vì sao bạn bè của bạn luôn có nhiều bạn hơn bạn? (nghịch lý tình bạn)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C66",
+      "title": "FIFA gỡ án phạt cho Công an Hà Nội",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "FIFA gỡ án phạt cho Công an Hà Nội",
+          "url": "https://vnexpress.net/fifa-go-an-phat-cho-cong-an-ha-noi-5160155.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:28:16.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 76,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 24%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C67",
+      "title": "Thoát khỏi 'cuộc sống địa ngục' nhờ 19 lần bí mật ra dấu cầu cứu với người lạ",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Thoát khỏi 'cuộc sống địa ngục' nhờ 19 lần bí mật ra dấu cầu cứu với người lạ",
+          "url": "https://vnexpress.net/thoat-khoi-cuoc-song-dia-nguc-nho-19-lan-bi-mat-ra-dau-cau-cuu-voi-nguoi-la-5160068.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:21:27.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?\" (QUAN-LY.csv video 71), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 71",
+              "note": "Gấp tờ giấy bao nhiêu lần thì tới Mặt Trăng?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C68",
+      "title": "4 ôtô cùng xuất phát, xe nào sẽ cán đích đầu tiên?",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "4 ôtô cùng xuất phát, xe nào sẽ cán đích đầu tiên?",
+          "url": "https://vnexpress.net/4-oto-cung-xuat-phat-xe-nao-se-can-dich-dau-tien-5159806.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:20:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 78,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Phát minh trong bếp nhà bạn bắt đầu từ túi quần\" (QUAN-LY.csv video 10), độ giống 22%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 10",
+              "note": "Phát minh trong bếp nhà bạn bắt đầu từ túi quần"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C69",
+      "title": "Lộ tội tấn công phụ nữ do khoe thành tích đi bộ lên Strava",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Lộ tội tấn công phụ nữ do khoe thành tích đi bộ lên Strava",
+          "url": "https://vnexpress.net/lo-toi-tan-cong-phu-nu-do-khoe-thanh-tich-di-bo-len-strava-5160145.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:16:11.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 83,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bé biết chờ kẹo sẽ thành công? Thí nghiệm nổi tiếng bị nghi ngờ\" (QUAN-LY.csv video 45), độ giống 17%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 45",
+              "note": "Bé biết chờ kẹo sẽ thành công? Thí nghiệm nổi tiếng bị nghi ngờ"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C70",
+      "title": "Trầm cảm do bị sếp hôn ở tiệc Giáng sinh, nữ nhân viên đòi bồi thường",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Trầm cảm do bị sếp hôn ở tiệc Giáng sinh, nữ nhân viên đòi bồi thường",
+          "url": "https://vnexpress.net/tram-cam-do-bi-sep-hon-o-tiec-giang-sinh-nu-nhan-vien-doi-boi-thuong-5160149.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:13:04.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 81,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Buổi chiếu thu tiền đầu tiên được ghi nhận: 1 franc để xem đời thường ngày 28/12/1895\" (QUAN-LY.csv video 101), độ giống 19%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 101",
+              "note": "Buổi chiếu thu tiền đầu tiên được ghi nhận: 1 franc để xem đời thường ngày 28/12/1895"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C71",
+      "title": "Cựu Bí thư Bình Dương Trần Văn Nam bị cáo buộc 'ưu ái' doanh nghiệp thân quen",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Cựu Bí thư Bình Dương Trần Văn Nam bị cáo buộc 'ưu ái' doanh nghiệp thân quen",
+          "url": "https://vnexpress.net/cuu-bi-thu-binh-duong-tran-van-nam-bi-cao-buoc-uu-ai-doanh-nghiep-than-quen-5160105.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:08:08.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 79,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hạm đội này thua vì quên xem một thứ\" (QUAN-LY.csv video 05), độ giống 21%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 05",
+              "note": "Hạm đội này thua vì quên xem một thứ"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 6
+      }
+    },
+    {
+      "id": "C72",
+      "title": "Gần 31.000 trụ sở dôi dư được đưa vào khai thác",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Gần 31.000 trụ sở dôi dư được đưa vào khai thác",
+          "url": "https://vnexpress.net/gan-31-000-tru-so-doi-du-duoc-dua-vao-khai-thac-5160084.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 82,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao tháng Chạp 2026 chỉ có 29 ngày dù trăng dài gần 30 ngày?\" (QUAN-LY.csv video 90), độ giống 18%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 90",
+              "note": "Vì sao tháng Chạp 2026 chỉ có 29 ngày dù trăng dài gần 30 ngày?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C73",
+      "title": "Vì sao cúm dễ lây lan trong mùa lạnh?",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Vì sao cúm dễ lây lan trong mùa lạnh?",
+          "url": "https://vnexpress.net/vi-sao-cum-de-lay-lan-trong-mua-lanh-5160103.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 63,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Lạnh thì dễ cảm: đúng hay sai?\" (QUAN-LY.csv video 56), độ giống 37%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 56",
+              "note": "Lạnh thì dễ cảm: đúng hay sai?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C74",
+      "title": "Hơn 300.000 mũi vaccine tay chân miệng được tiêm trong ba tháng",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Hơn 300.000 mũi vaccine tay chân miệng được tiêm trong ba tháng",
+          "url": "https://vnexpress.net/hon-300-000-mui-vaccine-tay-chan-mieng-duoc-tiem-trong-ba-thang-5160045.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T06:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 73,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao tay chân bạn lạnh trước?\" (QUAN-LY.csv video 83), độ giống 27%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 83",
+              "note": "Vì sao tay chân bạn lạnh trước?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C75",
+      "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi",
+          "url": "https://vnexpress.net/hinh-tuong-de-trong-bo-tem-tet-dinh-mui-5159400.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:47:24.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 57,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn\" (NGHIEN-CUU-Y-TUONG.csv #71), độ giống 43%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #71",
+              "note": "Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C76",
+      "title": "Phát hiện là nữ sau gần 50 năm sống với ngoại hình nam",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Phát hiện là nữ sau gần 50 năm sống với ngoại hình nam",
+          "url": "https://vnexpress.net/phat-hien-la-nu-sau-gan-50-nam-song-voi-ngoai-hinh-nam-5159990.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:20:03.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 87,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đăng phim giang hồ \"cho vui\" có bị phạt không?\" (QUAN-LY.csv video 82), độ giống 13%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 82",
+              "note": "Đăng phim giang hồ \"cho vui\" có bị phạt không?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C77",
+      "title": "Trường ở TP HCM cho nghỉ Tết 16 ngày",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Trường ở TP HCM cho nghỉ Tết 16 ngày",
+          "url": "https://vnexpress.net/truong-o-tp-hcm-cho-nghi-tet-16-ngay-5160118.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:18:41.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 57,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bảy ngày nghỉ Tết 2027, nhưng chỉ năm ngày là ngày Tết\" (QUAN-LY.csv video 95), độ giống 43%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 95",
+              "note": "Bảy ngày nghỉ Tết 2027, nhưng chỉ năm ngày là ngày Tết"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Lừa đảo, pháp luật",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C78",
+      "title": "Đường dây trộn thuốc giảm đau làm giả 71 loại đông y thu lợi 48 tỷ đồng",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Đường dây trộn thuốc giảm đau làm giả 71 loại đông y thu lợi 48 tỷ đồng",
+          "url": "https://vnexpress.net/duong-day-tron-thuoc-giam-dau-lam-gia-71-loai-dong-y-thu-loi-48-ty-dong-5159677.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:17:15.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 79,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vay 2 tỷ: tháng đầu trả 21 triệu, tháng 25 có thể hơn 30 triệu (ví dụ giả định)\" (QUAN-LY.csv video 89), độ giống 21%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 89",
+              "note": "Vay 2 tỷ: tháng đầu trả 21 triệu, tháng 25 có thể hơn 30 triệu (ví dụ giả định)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 5
+      }
+    },
+    {
+      "id": "C79",
+      "title": "Hưng Thịnh EV Truck khai trương showroom 3S Sany tại TP HCM",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Hưng Thịnh EV Truck khai trương showroom 3S Sany tại TP HCM",
+          "url": "https://vnexpress.net/hung-thinh-ev-truck-khai-truong-showroom-3s-sany-tai-tp-hcm-5160136.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:15:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 90,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Dính mực giữa áo: có thật là cả trường đang nhìn?\" (QUAN-LY.csv video 60), độ giống 10%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 60",
+              "note": "Dính mực giữa áo: có thật là cả trường đang nhìn?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": null
+    },
+    {
+      "id": "C80",
+      "title": "Thuê 13 ôtô tự lái rồi mang đi cầm lấy tiền tiêu xài",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Thuê 13 ôtô tự lái rồi mang đi cầm lấy tiền tiêu xài",
+          "url": "https://vnexpress.net/thue-13-oto-tu-lai-roi-mang-di-cam-lay-tien-tieu-xai-5160102.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:13:58.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 79,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao ngáp lại lây?\" (NGHIEN-CUU-Y-TUONG.csv #9), độ giống 21%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #9",
+              "note": "Vì sao ngáp lại lây?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 3
+      }
+    },
+    {
+      "id": "C81",
+      "title": "Honda Gold Wing 2026 giá 1,259 tỷ đồng",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Honda Gold Wing 2026 giá 1,259 tỷ đồng",
+          "url": "https://vnexpress.net/honda-gold-wing-2026-gia-1-259-ty-dong-5160059.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:13:11.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 80,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao mất 1 triệu buồn hơn được 1 triệu vui? (nhìn giá vàng lên xuống)\" (NGHIEN-CUU-Y-TUONG.csv #42), độ giống 20%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #42",
+              "note": "Vì sao mất 1 triệu buồn hơn được 1 triệu vui? (nhìn giá vàng lên xuống)"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C82",
+      "title": "Iran tuyên bố buộc Mỹ 'phóng tên lửa phá hủy UAV của mình'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Iran tuyên bố buộc Mỹ 'phóng tên lửa phá hủy UAV của mình'",
+          "url": "https://vnexpress.net/iran-tuyen-bo-buoc-my-phong-ten-lua-pha-huy-uav-cua-minh-5160036.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:11:45.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 78,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao bạn nghe thấy tên mình giữa chỗ ồn?\" (QUAN-LY.csv video 30), độ giống 22%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 30",
+              "note": "Vì sao bạn nghe thấy tên mình giữa chỗ ồn?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Tâm lý, hành vi",
+        "shared": 4
+      }
+    },
+    {
+      "id": "C83",
+      "title": "Trăng Lạnh sáng nhất năm trên bầu trời thế giới",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Trăng Lạnh sáng nhất năm trên bầu trời thế giới",
+          "url": "https://vnexpress.net/trang-lanh-sang-nhat-nam-tren-bau-troi-the-gioi-5160134.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:09:13.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 70,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đông chí 22/12 ngắn nhất năm, sao chưa phải ngày lạnh nhất?\" (QUAN-LY.csv video 76), độ giống 30%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 76",
+              "note": "Đông chí 22/12 ngắn nhất năm, sao chưa phải ngày lạnh nhất?"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 6
+      }
+    },
+    {
+      "id": "C84",
+      "title": "Diện váy ngắn trễ vai ở tuổi 50, tôi bị chê 'xúc phạm người nhìn'",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Diện váy ngắn trễ vai ở tuổi 50, tôi bị chê 'xúc phạm người nhìn'",
+          "url": "https://vnexpress.net/dien-vay-ngan-tre-vai-o-tuoi-50-toi-bi-che-xuc-pham-nguoi-nhin-5160079.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 86,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Điện thoại rung... mà không hề rung\" (NGHIEN-CUU-Y-TUONG.csv #31), độ giống 14%.",
+          "evidence": [
+            {
+              "source": "NGHIEN-CUU-Y-TUONG.csv #31",
+              "note": "Điện thoại rung... mà không hề rung"
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 2
+      }
+    },
+    {
+      "id": "C85",
+      "title": "Trung Quốc dọa trả đũa khi ông Trump nói sẽ ký dự luật siết bán chip",
+      "signals": [
+        {
+          "source": "vnexpress-rss",
+          "kind": "news",
+          "title": "Trung Quốc dọa trả đũa khi ông Trump nói sẽ ký dự luật siết bán chip",
+          "url": "https://vnexpress.net/trung-quoc-doa-tra-dua-khi-ong-trump-noi-se-ky-du-luat-siet-ban-chip-5160012.html",
+          "collectedAt": "2026-12-25T12:18:48.592Z",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "metrics": {},
+          "related": []
+        }
+      ],
+      "auto": {
+        "interest": {
+          "score": null,
+          "basis": "missing",
+          "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+          "evidence": []
+        },
+        "novelty": {
+          "score": 83,
+          "basis": "data",
+          "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Hà Nội từng trả tiền để diệt chuột, và cái kết...\" (QUAN-LY.csv video 01), độ giống 17%.",
+          "evidence": [
+            {
+              "source": "QUAN-LY.csv video 01",
+              "note": "Hà Nội từng trả tiền để diệt chuột, và cái kết..."
+            }
+          ]
+        }
+      },
+      "duplicateOf": null,
+      "pillarHint": {
+        "pillar": "Khoa học, thiên văn",
+        "shared": 4
+      }
+    }
+  ],
+  "result": {
+    "rankedAt": "2026-12-25T12:26:41.758Z",
+    "weights": {
+      "_note": "Trọng số chấm điểm (tổng 100). Đổi được; code tự chuẩn hóa nếu tổng khác 100.",
+      "interest": 25,
+      "engagement": 20,
+      "emotion": 15,
+      "novelty": 15,
+      "fit": 15,
+      "production": 10
+    },
+    "ranked": [
+      {
+        "name": "Cưới xong, ai ở nhà nấy",
+        "summary": "Một số cặp vợ chồng Nhật sống riêng sau cưới hoặc chỉ gặp nhau cuối tuần để giữ công việc và thời gian riêng; có dịch vụ mai mối 'Solo Marriage' với khoảng 700 người đăng ký (theo Nikkan SPA, qua VnExpress).",
+        "pillar": "Tâm lý, hành vi",
+        "audience": "Người 18-35 tuổi, đang yêu hoặc mới cưới",
+        "audienceInsight": "Thích bàn chuyện hôn nhân, không gian riêng, 'có nên ở chung không'",
+        "reason": "VnExpress 25/12/2026, mục thăm dò 387 biểu quyết cho thấy độc giả quan tâm; chuyện có thật, có khái niệm LAT",
+        "hook": "Cưới nhau rồi... mỗi người một nhà. Nghe như đùa, nhưng có người làm thật.",
+        "angle": "Không phán xét: vì sao có người chọn 'ở xa để gần', và điều gì khiến nó chạy được với người này mà không chạy với người khác",
+        "format": "Video dọc 2 phút",
+        "platforms": [
+          "TikTok",
+          "Facebook"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [
+          "C47"
+        ],
+        "sources": [
+          {
+            "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy",
+            "url": "https://vnexpress.net/nhung-cap-vo-chong-nhat-cuoi-xong-ai-o-nha-nay-5160127.html",
+            "collectedAt": "2026-12-25T12:18:48.592Z",
+            "source": "vnexpress-rss"
+          },
+          {
+            "title": "Những cặp vợ chồng Nhật cưới xong ai ở nhà nấy - VnExpress",
+            "url": "https://vnexpress.net/nhung-cap-vo-chong-nhat-cuoi-xong-ai-o-nha-nay-5160127.html",
+            "collectedAt": "2026-12-25T12:30:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 70,
+            "basis": "inference",
+            "reason": "Chủ đề dễ tranh luận, hợp gửi cho người yêu hoặc bạn thân",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 62,
+            "basis": "inference",
+            "reason": "Tò mò, đồng cảm với nhu cầu không gian riêng",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 78,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Video này thật hay do AI làm?\" (QUAN-LY.csv video 81), độ giống 22%.",
+            "evidence": [
+              {
+                "source": "QUAN-LY.csv video 81",
+                "note": "Video này thật hay do AI làm?"
+              }
+            ]
+          },
+          "fit": {
+            "score": 68,
+            "basis": "inference",
+            "reason": "Khớp tâm lý, hành vi; cần tránh đùa trên giới tính",
+            "evidence": []
+          },
+          "production": {
+            "score": 75,
+            "basis": "inference",
+            "reason": "Hai căn nhà, hai nhân vật khối, đường tàu nối",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T02",
+        "duplicateOf": null,
+        "score": {
+          "total": 52.7,
+          "range": {
+            "low": 52.7,
+            "high": 77.7
+          },
+          "onScored": 70.3,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 70,
+              "basis": "inference",
+              "reason": "Chủ đề dễ tranh luận, hợp gửi cho người yêu hoặc bạn thân",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 62,
+              "basis": "inference",
+              "reason": "Tò mò, đồng cảm với nhu cầu không gian riêng",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 78,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Video này thật hay do AI làm?\" (QUAN-LY.csv video 81), độ giống 22%.",
+              "evidence": [
+                {
+                  "source": "QUAN-LY.csv video 81",
+                  "note": "Video này thật hay do AI làm?"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 68,
+              "basis": "inference",
+              "reason": "Khớp tâm lý, hành vi; cần tránh đùa trên giới tính",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 75,
+              "basis": "inference",
+              "reason": "Hai căn nhà, hai nhân vật khối, đường tàu nối",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 52.7 đến 77.7."
+        },
+        "excludedBecause": null,
+        "rank": 1
+      },
+      {
+        "name": "Xin vía đầu năm: mỗi nước một kiểu",
+        "summary": "Ăn 12 quả nho theo 12 tiếng chuông (Tây Ban Nha và nhiều nước Mỹ Latinh), 12 loại quả tròn (Philippines), ném quả lựu vào cửa nhà (Hy Lạp). Vietcetera nói nho đang được giới trẻ Việt làm theo.",
+        "pillar": "Đời thường",
+        "audience": "Người 18-35 tuổi",
+        "audienceInsight": "Thích thử nghi thức vui đầu năm, hay rủ bạn làm chung",
+        "reason": "Đúng tuần 31/12-1/1; Vietcetera ghi nghi thức nho đã lan sang giới trẻ Việt",
+        "hook": "Đúng 0 giờ, có nơi người ta không đếm ngược mà... ăn nho.",
+        "angle": "So sánh vui các nghi thức, rồi lật: gần như nước nào cũng chỉ muốn 'đặt gạch trước' cho vận may",
+        "format": "Video dọc 1,5-2 phút (có thể làm tập 2 của Giao thừa)",
+        "platforms": [
+          "TikTok",
+          "Facebook"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [],
+        "sources": [
+          {
+            "title": "Ngày 1/1 dương lịch, thế giới làm gì để đón may mắn? - Vietcetera",
+            "url": "https://vietcetera.com/vn/ngay-11-duong-lich-the-gioi-lam-gi-de-don-nhan-may-man-cho-nam-moi",
+            "collectedAt": "2026-12-25T13:20:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 66,
+            "basis": "inference",
+            "reason": "Dễ gửi cho bạn 'năm nay mình ăn nho nhé'",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 58,
+            "basis": "inference",
+            "reason": "Vui, háo hức đầu năm",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 75,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mưa sao băng đầu năm 2027 mạnh nhất lúc... 10 giờ sáng\" (QUAN-LY.csv video 94), độ giống 25%.",
+            "evidence": [
+              {
+                "source": "QUAN-LY.csv video 94",
+                "note": "Mưa sao băng đầu năm 2027 mạnh nhất lúc... 10 giờ sáng"
+              }
+            ]
+          },
+          "fit": {
+            "score": 70,
+            "basis": "inference",
+            "reason": "Đời thường có kiến thức, không phán xét",
+            "evidence": []
+          },
+          "production": {
+            "score": 80,
+            "basis": "inference",
+            "reason": "Nhiều hình khối quả, chuông",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T04",
+        "duplicateOf": null,
+        "score": {
+          "total": 51.7,
+          "range": {
+            "low": 51.7,
+            "high": 76.7
+          },
+          "onScored": 68.9,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Chưa có dữ liệu hoặc chưa chấm.",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 66,
+              "basis": "inference",
+              "reason": "Dễ gửi cho bạn 'năm nay mình ăn nho nhé'",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 58,
+              "basis": "inference",
+              "reason": "Vui, háo hức đầu năm",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 75,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Mưa sao băng đầu năm 2027 mạnh nhất lúc... 10 giờ sáng\" (QUAN-LY.csv video 94), độ giống 25%.",
+              "evidence": [
+                {
+                  "source": "QUAN-LY.csv video 94",
+                  "note": "Mưa sao băng đầu năm 2027 mạnh nhất lúc... 10 giờ sáng"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 70,
+              "basis": "inference",
+              "reason": "Đời thường có kiến thức, không phán xét",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 80,
+              "basis": "inference",
+              "reason": "Nhiều hình khối quả, chuông",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 51.7 đến 76.7."
+        },
+        "excludedBecause": null,
+        "rank": 2
+      },
+      {
+        "name": "Giao thừa: thừa cái gì mà phải giao?",
+        "summary": "Giao thừa theo Hán Việt từ điển giản yếu (Đào Duy Anh): 'cũ giao lại, mới tiếp lấy', lúc năm cũ qua, năm mới đến. Chơi chữ: 'thừa' trong giao thừa không phải 'dư thừa'.",
+        "pillar": "Lịch sử, dân gian",
+        "audience": "Người 18-44 tuổi quanh dịp giao thừa",
+        "audienceInsight": "Dùng chữ hằng năm mà ít ai hỏi nghĩa",
+        "reason": "Đúng tuần giao thừa dương lịch và gần Tết; nguồn từ điển dẫn qua VOH",
+        "hook": "Giao thừa: thừa cái gì mà phải giao?",
+        "angle": "Hai nghĩa của chữ thừa, rồi lật về nghĩa 'tiếp nhận, kế tiếp'; nối với 'đêm trừ tịch'",
+        "format": "Video dọc 1-1,5 phút",
+        "platforms": [
+          "TikTok",
+          "Facebook",
+          "YouTube Shorts"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [],
+        "sources": [
+          {
+            "title": "Giao thừa là gì? - VOH (10/01/2024), dẫn Hán Việt từ điển giản yếu",
+            "url": "https://voh.com.vn/thuong-thuc/giao-thua-la-gi-511341.html",
+            "collectedAt": "2026-12-25T13:10:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 60,
+            "basis": "inference",
+            "reason": "Chơi chữ ngắn, dễ gửi bạn dịp giao thừa",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 55,
+            "basis": "inference",
+            "reason": "Vui nhẹ, ngộ ra nghĩa quen",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 68,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bước qua cửa là quên mình định làm gì: tại cái cửa?\" (QUAN-LY.csv video 63), độ giống 32%.",
+            "evidence": [
+              {
+                "source": "QUAN-LY.csv video 63",
+                "note": "Bước qua cửa là quên mình định làm gì: tại cái cửa?"
+              }
+            ]
+          },
+          "fit": {
+            "score": 80,
+            "basis": "inference",
+            "reason": "Đúng ý chơi chữ hai nghĩa, không đụng pháp luật",
+            "evidence": []
+          },
+          "production": {
+            "score": 88,
+            "basis": "inference",
+            "reason": "Chỉ cần chữ và hình khối đơn giản",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T03",
+        "duplicateOf": null,
+        "score": {
+          "total": 51.3,
+          "range": {
+            "low": 51.3,
+            "high": 76.3
+          },
+          "onScored": 68.3,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Chưa có dữ liệu hoặc chưa chấm.",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 60,
+              "basis": "inference",
+              "reason": "Chơi chữ ngắn, dễ gửi bạn dịp giao thừa",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 55,
+              "basis": "inference",
+              "reason": "Vui nhẹ, ngộ ra nghĩa quen",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 68,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bước qua cửa là quên mình định làm gì: tại cái cửa?\" (QUAN-LY.csv video 63), độ giống 32%.",
+              "evidence": [
+                {
+                  "source": "QUAN-LY.csv video 63",
+                  "note": "Bước qua cửa là quên mình định làm gì: tại cái cửa?"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 80,
+              "basis": "inference",
+              "reason": "Đúng ý chơi chữ hai nghĩa, không đụng pháp luật",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 88,
+              "basis": "inference",
+              "reason": "Chỉ cần chữ và hình khối đơn giản",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 51.3 đến 76.3."
+        },
+        "excludedBecause": null,
+        "rank": 3
+      },
+      {
+        "name": "Năm Mùi: bộ tem không có... mùi",
+        "summary": "Bộ tem Tết Đinh Mùi dự kiến phát hành 26/12: dê cõng lư hương và cây mùi già; họa sĩ cho biết khó nhất là vẽ được mùi hương của năm mới. Chơi chữ Mùi (con giáp), mùi (cây), mùi (hương).",
+        "pillar": "Lịch sử, dân gian",
+        "audience": "Người 18-44 tuổi quanh Tết",
+        "audienceInsight": "Tết cận kề, hay chia sẻ chuyện Tết vui và hay ho",
+        "reason": "VnExpress 25/12/2026 đưa tin phát hành tem; tên con giáp trùng chữ 'mùi' nên có chơi chữ hai nghĩa thật",
+        "hook": "Năm nay con giáp tên là Mùi. Vậy tem Tết có mùi không?",
+        "angle": "Hai nghĩa của chữ mùi, rồi lật: cây mùi già lần đầu lên tem và bài toán vẽ mùi hương lên giấy",
+        "format": "Video dọc 1-2 phút",
+        "platforms": [
+          "TikTok",
+          "Facebook",
+          "YouTube Shorts"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [
+          "C75"
+        ],
+        "newAngle": "Gần ý 'Năm Mùi dê hay cừu' trong kho (20/1-5/2) nhưng khác: ở đây là tem và chơi chữ mùi, không bàn dê hay cừu",
+        "sources": [
+          {
+            "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi",
+            "url": "https://vnexpress.net/hinh-tuong-de-trong-bo-tem-tet-dinh-mui-5159400.html",
+            "collectedAt": "2026-12-25T12:18:48.592Z",
+            "source": "vnexpress-rss"
+          },
+          {
+            "title": "Hình tượng dê trong bộ tem Tết Đinh Mùi - VnExpress",
+            "url": "https://vnexpress.net/hinh-tuong-de-trong-bo-tem-tet-dinh-mui-5159400.html",
+            "collectedAt": "2026-12-25T12:30:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 62,
+            "basis": "inference",
+            "reason": "Chơi chữ gọn, dễ gửi cho bạn bè dịp Tết; chưa có số đo",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 60,
+            "basis": "inference",
+            "reason": "Vui nhẹ, không khí Tết",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 59,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn\" (NGHIEN-CUU-Y-TUONG.csv #71), độ giống 41%.",
+            "evidence": [
+              {
+                "source": "NGHIEN-CUU-Y-TUONG.csv #71",
+                "note": "Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn"
+              }
+            ]
+          },
+          "fit": {
+            "score": 78,
+            "basis": "inference",
+            "reason": "Khớp mục chơi chữ hai nghĩa CEO muốn, không đụng pháp luật",
+            "evidence": []
+          },
+          "production": {
+            "score": 85,
+            "basis": "inference",
+            "reason": "Hình khối đơn giản: dê, cây mùi, khói",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T01",
+        "duplicateOf": null,
+        "score": {
+          "total": 50.5,
+          "range": {
+            "low": 50.5,
+            "high": 75.5
+          },
+          "onScored": 67.3,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Không có số đo mức quan tâm (chỉ có tin hoặc bài viết, không có lượt tìm hoặc lượt xem).",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 62,
+              "basis": "inference",
+              "reason": "Chơi chữ gọn, dễ gửi cho bạn bè dịp Tết; chưa có số đo",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 60,
+              "basis": "inference",
+              "reason": "Vui nhẹ, không khí Tết",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 59,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn\" (NGHIEN-CUU-Y-TUONG.csv #71), độ giống 41%.",
+              "evidence": [
+                {
+                  "source": "NGHIEN-CUU-Y-TUONG.csv #71",
+                  "note": "Bỏ tem kiểm định kính lái: bỏ tem, không bỏ hạn"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 78,
+              "basis": "inference",
+              "reason": "Khớp mục chơi chữ hai nghĩa CEO muốn, không đụng pháp luật",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 85,
+              "basis": "inference",
+              "reason": "Hình khối đơn giản: dê, cây mùi, khói",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 50.5 đến 75.5."
+        },
+        "excludedBecause": null,
+        "rank": 4
+      },
+      {
+        "name": "Đổi cửa hay giữ cửa? (bài toán Monty Hall)",
+        "summary": "Ba cửa, một cửa có xe. Bạn chọn cửa 1, người dẫn biết đáp án mở một cửa có dê. Theo điều kiện chuẩn, đổi cửa thắng 2/3, giữ cửa thắng 1/3. Gây tranh cãi lớn khi một chuyên mục báo Mỹ trả lời năm 1990.",
+        "pillar": "Khoa học, thiên văn",
+        "audience": "Người 18-35 tuổi thích đố vui",
+        "audienceInsight": "Trực giác nói 50/50 nên hay cãi nhau về đáp án",
+        "reason": "Nguồn Wikipedia (tiếng Anh) đã đọc; kiểu đố vui rủ bạn tranh luận",
+        "hook": "Còn hai cửa. Vậy là 50/50, đúng không?",
+        "angle": "Không giải bằng công thức: cho người xem đoán trước, rồi lật bằng cách tưởng tượng 100 cửa",
+        "format": "Video dọc 2 phút",
+        "platforms": [
+          "TikTok",
+          "Facebook",
+          "YouTube Shorts"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [],
+        "sources": [
+          {
+            "title": "Monty Hall problem - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem",
+            "collectedAt": "2026-12-25T13:25:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 72,
+            "basis": "inference",
+            "reason": "Đáp án gây cãi, rất hợp 'gửi cho bạn thử đoán'",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 58,
+            "basis": "inference",
+            "reason": "Bất ngờ khi trực giác sai",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 53,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Chọn cửa nào? (Monty Hall)\" (NGHIEN-CUU-Y-TUONG.csv #1), độ giống 47%.",
+            "evidence": [
+              {
+                "source": "NGHIEN-CUU-Y-TUONG.csv #1",
+                "note": "Chọn cửa nào? (Monty Hall)"
+              }
+            ]
+          },
+          "fit": {
+            "score": 74,
+            "basis": "inference",
+            "reason": "Đố vui + kiến thức, đúng kiểu 8",
+            "evidence": []
+          },
+          "production": {
+            "score": 82,
+            "basis": "inference",
+            "reason": "Ba cửa, dê, xe: hình khối rất đơn giản",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T05",
+        "duplicateOf": null,
+        "score": {
+          "total": 50.4,
+          "range": {
+            "low": 50.4,
+            "high": 75.4
+          },
+          "onScored": 67.1,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Chưa có dữ liệu hoặc chưa chấm.",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 72,
+              "basis": "inference",
+              "reason": "Đáp án gây cãi, rất hợp 'gửi cho bạn thử đoán'",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 58,
+              "basis": "inference",
+              "reason": "Bất ngờ khi trực giác sai",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 53,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Chọn cửa nào? (Monty Hall)\" (NGHIEN-CUU-Y-TUONG.csv #1), độ giống 47%.",
+              "evidence": [
+                {
+                  "source": "NGHIEN-CUU-Y-TUONG.csv #1",
+                  "note": "Chọn cửa nào? (Monty Hall)"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 74,
+              "basis": "inference",
+              "reason": "Đố vui + kiến thức, đúng kiểu 8",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 82,
+              "basis": "inference",
+              "reason": "Ba cửa, dê, xe: hình khối rất đơn giản",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 50.4 đến 75.4."
+        },
+        "excludedBecause": null,
+        "rank": 5
+      },
+      {
+        "name": "Thám tử Mun 4: cuốn sách không ai đọc được (bản thảo Voynich)",
+        "summary": "Bản thảo viết bằng chữ không ai hiểu, hình cây cỏ và biểu đồ sao. Đại học Arizona định tuổi carbon phóng xạ cho thấy da thuộc có niên đại đầu thế kỷ 15 (thông cáo 2011), cuốn sách hiện thuộc Thư viện Beinecke, Yale. Nội dung vẫn chưa giải mã.",
+        "pillar": "Lịch sử, dân gian",
+        "audience": "Người 18-44 tuổi thích chuyện bí ẩn có thật",
+        "audienceInsight": "Thích giải đố, thích bí ẩn không có nạn nhân",
+        "reason": "Đúng dạng video ngang Thám tử Mun (video 57, 58, 91); không có nạn nhân; nguồn là thông cáo của đại học",
+        "hook": "Có một cuốn sách thật, nằm trong thư viện, mà không ai trên thế giới đọc được.",
+        "angle": "Từng bước loại giả thuyết bằng bằng chứng: tuổi giấy, chữ, hình; kết bằng điều vẫn chưa biết",
+        "format": "Video ngang trên 8 phút 30 (theo quy tắc video ngang)",
+        "platforms": [
+          "YouTube"
+        ],
+        "complexity": "trung bình",
+        "candidateIds": [],
+        "sources": [
+          {
+            "title": "Mysterious Voynich manuscript dates back to early 15th century - ScienceDaily (Univ. of Arizona, 2011)",
+            "url": "https://www.sciencedaily.com/releases/2011/02/110210153016.htm",
+            "collectedAt": "2026-12-25T13:30:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 60,
+            "basis": "inference",
+            "reason": "Bí ẩn có thật kéo xem hết, nhưng video ngang cần nhiều hơn một nguồn",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 64,
+            "basis": "inference",
+            "reason": "Tò mò, kỳ bí",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 74,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đọc màu chữ, đừng đọc chữ: bạn làm được không?\" (QUAN-LY.csv video 23), độ giống 26%.",
+            "evidence": [
+              {
+                "source": "QUAN-LY.csv video 23",
+                "note": "Đọc màu chữ, đừng đọc chữ: bạn làm được không?"
+              }
+            ]
+          },
+          "fit": {
+            "score": 76,
+            "basis": "inference",
+            "reason": "Khớp dòng Thám tử Mun",
+            "evidence": []
+          },
+          "production": {
+            "score": 60,
+            "basis": "inference",
+            "reason": "Video ngang dài, cần thêm nguồn và nhiều cảnh",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T06",
+        "duplicateOf": null,
+        "score": {
+          "total": 50.1,
+          "range": {
+            "low": 50.1,
+            "high": 75.1
+          },
+          "onScored": 66.8,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Chưa có dữ liệu hoặc chưa chấm.",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 60,
+              "basis": "inference",
+              "reason": "Bí ẩn có thật kéo xem hết, nhưng video ngang cần nhiều hơn một nguồn",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 64,
+              "basis": "inference",
+              "reason": "Tò mò, kỳ bí",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 74,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Đọc màu chữ, đừng đọc chữ: bạn làm được không?\" (QUAN-LY.csv video 23), độ giống 26%.",
+              "evidence": [
+                {
+                  "source": "QUAN-LY.csv video 23",
+                  "note": "Đọc màu chữ, đừng đọc chữ: bạn làm được không?"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 76,
+              "basis": "inference",
+              "reason": "Khớp dòng Thám tử Mun",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 60,
+              "basis": "inference",
+              "reason": "Video ngang dài, cần thêm nguồn và nhiều cảnh",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 50.1 đến 75.1."
+        },
+        "excludedBecause": null,
+        "rank": 6
+      },
+      {
+        "name": "Kiệt sức mỗi tuần: có phải chỉ mình bạn?",
+        "summary": "Khảo sát Anphabe 'Xu hướng Người đi làm' (bài đăng 2026) ghi 81,4% người đi làm kiệt sức vì công việc hằng tuần; 15,1% mỗi ngày, 66,3% ít nhất một lần mỗi tuần. Bài không ghi cỡ mẫu trong phần mình đọc; các bài khác nêu số khác (31%).",
+        "pillar": "Tâm lý, hành vi",
+        "audience": "Người 18-44 tuổi đang đi làm",
+        "audienceInsight": "Mệt mà không dám nói; muốn biết có phải mình yếu",
+        "reason": "Số liệu của một công ty nhân sự, hợp nỗi đau nhóm (3) 'làm mãi không hết việc'; nhưng chưa thấy cỡ mẫu, các nguồn lệch số",
+        "hook": "Bạn mệt, và có thể là một trong số rất đông người cùng mệt.",
+        "angle": "Đừng đưa số như chân lý: nói thẳng 'khảo sát của một công ty nhân sự, chưa rõ mẫu', rồi kể về nhịp mệt theo tần suất",
+        "format": "Video dọc 2 phút",
+        "platforms": [
+          "Facebook",
+          "TikTok"
+        ],
+        "complexity": "thấp",
+        "candidateIds": [],
+        "sources": [
+          {
+            "title": "Báo động kiệt sức nơi công sở - Anphabe Insights",
+            "url": "https://www.anphabe.com/p/bao-dong-kiet-suc-noi-cong-so-8-10-nhan-su-dang-chiu-ap-luc-qua-muc",
+            "collectedAt": "2026-12-25T13:15:00Z"
+          }
+        ],
+        "criteria": {
+          "interest": {
+            "score": null,
+            "basis": "missing",
+            "reason": "",
+            "evidence": []
+          },
+          "engagement": {
+            "score": 68,
+            "basis": "inference",
+            "reason": "Chủ đề dễ chia sẻ, nhưng số có thể bị nghi ngờ",
+            "evidence": []
+          },
+          "emotion": {
+            "score": 66,
+            "basis": "inference",
+            "reason": "Đồng cảm mạnh",
+            "evidence": []
+          },
+          "novelty": {
+            "score": 62,
+            "basis": "data",
+            "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao bạn không tự cù được chính mình?\" (QUAN-LY.csv video 22), độ giống 38%.",
+            "evidence": [
+              {
+                "source": "QUAN-LY.csv video 22",
+                "note": "Vì sao bạn không tự cù được chính mình?"
+              }
+            ]
+          },
+          "fit": {
+            "score": 62,
+            "basis": "inference",
+            "reason": "Phải kể rất cẩn thận để không nói số như đại diện",
+            "evidence": []
+          },
+          "production": {
+            "score": 78,
+            "basis": "inference",
+            "reason": "Hình khối ghế, bàn, đồng hồ",
+            "evidence": []
+          }
+        },
+        "id": "20261225-121848-T07",
+        "duplicateOf": null,
+        "score": {
+          "total": 49.9,
+          "range": {
+            "low": 49.9,
+            "high": 74.9
+          },
+          "onScored": 66.5,
+          "coverage": 0.75,
+          "confidence": {
+            "value": 0.45,
+            "label": "thấp"
+          },
+          "rankable": true,
+          "detail": {
+            "interest": {
+              "weight": 25,
+              "score": null,
+              "basis": "missing",
+              "reason": "Chưa có dữ liệu hoặc chưa chấm.",
+              "evidence": []
+            },
+            "engagement": {
+              "weight": 20,
+              "score": 68,
+              "basis": "inference",
+              "reason": "Chủ đề dễ chia sẻ, nhưng số có thể bị nghi ngờ",
+              "evidence": []
+            },
+            "emotion": {
+              "weight": 15,
+              "score": 66,
+              "basis": "inference",
+              "reason": "Đồng cảm mạnh",
+              "evidence": []
+            },
+            "novelty": {
+              "weight": 15,
+              "score": 62,
+              "basis": "data",
+              "reason": "So với kho của kênh (không so với thị trường): giống nhất \"Vì sao bạn không tự cù được chính mình?\" (QUAN-LY.csv video 22), độ giống 38%.",
+              "evidence": [
+                {
+                  "source": "QUAN-LY.csv video 22",
+                  "note": "Vì sao bạn không tự cù được chính mình?"
+                }
+              ]
+            },
+            "fit": {
+              "weight": 15,
+              "score": 62,
+              "basis": "inference",
+              "reason": "Phải kể rất cẩn thận để không nói số như đại diện",
+              "evidence": []
+            },
+            "production": {
+              "weight": 10,
+              "score": 78,
+              "basis": "inference",
+              "reason": "Hình khối ghế, bàn, đồng hồ",
+              "evidence": []
+            }
+          },
+          "missing": [
+            "interest"
+          ],
+          "caveat": "Mới chấm 75% trọng số; tiêu chí chưa có dữ liệu tính 0 khi xếp hạng, điểm có thể từ 49.9 đến 74.9."
+        },
+        "excludedBecause": null,
+        "rank": 7
+      }
+    ],
+    "notRanked": [],
+    "disclaimer": "Điểm dùng để xếp thứ tự đề xuất, không phải cam kết lượt xem hay viral."
+  },
+  "selfCheck": {
+    "dataCompleteness": 0.6,
+    "sourcesOk": [
+      "google-trends",
+      "vnexpress-rss",
+      "wikipedia-pageviews"
+    ],
+    "sourcesFailed": [],
+    "sourcesSkipped": [
+      "youtube-rss: Chưa có kênh đối thủ nào trong config/sources.json (youtube-rss.channels).",
+      "user-data: Chưa có file dữ liệu nào trong research/input/."
+    ],
+    "notCovered": [
+      "TikTok (không có nguồn công khai)",
+      "Facebook (không có nguồn công khai)",
+      "Bình luận khán giả (cần YouTube Data API key)"
+    ],
+    "duplicatesFound": 0,
+    "rankedCount": 7,
+    "notRankedCount": 0,
+    "avgCoverage": 0.75,
+    "avgConfidence": 0.45,
+    "improvements": [
+      "Thiếu số liệu TikTok, Facebook, YouTube thật nên điểm tương tác chỉ là suy luận",
+      "Chưa cấu hình kênh đối thủ cho youtube-rss và chưa có file trong research/input",
+      "Google Trends và Wikipedia lẫn nhiều tên người, chính trị, thể thao; chỉ ~3 trên 85 ứng viên dùng được, nên cần thêm bộ lọc từ khóa người thật còn sống",
+      "Ứng viên từ VnExpress RSS không có số đo quan tâm"
+    ]
+  }
+}

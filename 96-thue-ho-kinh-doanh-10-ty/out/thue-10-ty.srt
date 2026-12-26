@@ -1,0 +1,304 @@
+1
+00:00:00,000 --> 00:00:00,633
+Bạn bán hàng,
+
+2
+00:00:00,900 --> 00:00:02,833
+và doanh thu cả năm của bạn dưới 10 tỷ đồng.
+
+3
+00:00:03,500 --> 00:00:06,200
+Từ năm 2027, chuyện nộp thuế của bạn có
+
+4
+00:00:06,200 --> 00:00:07,267
+thể có thêm một lựa chọn.
+
+5
+00:00:07,900 --> 00:00:08,800
+Nghe giống một tin vui.
+
+6
+00:00:09,233 --> 00:00:10,300
+Nhưng con số 10 tỷ ấy
+
+7
+00:00:10,300 --> 00:00:11,333
+không phải mức được miễn thuế.
+
+8
+00:00:11,933 --> 00:00:12,967
+Nó là một ranh giới khác,
+
+9
+00:00:13,133 --> 00:00:14,300
+và rất dễ bị hiểu nhầm.
+
+10
+00:00:14,967 --> 00:00:17,267
+Ngày 20 tháng 11 năm 2026,
+
+11
+00:00:17,600 --> 00:00:19,333
+Quốc hội thông qua Luật số 33.
+
+12
+00:00:19,933 --> 00:00:21,100
+Đây là luật sửa đổi các
+
+13
+00:00:21,100 --> 00:00:22,433
+luật về thuế thu nhập doanh nghiệp,
+
+14
+00:00:22,800 --> 00:00:23,900
+thuế thu nhập cá nhân và
+
+15
+00:00:23,900 --> 00:00:25,200
+thuế sử dụng đất phi nông nghiệp.
+
+16
+00:00:25,800 --> 00:00:28,667
+Luật có hiệu lực từ ngày 1 tháng 1 năm 2027.
+
+17
+00:00:29,233 --> 00:00:30,533
+Riêng phần về ngưỡng doanh thu,
+
+18
+00:00:30,833 --> 00:00:33,333
+nó áp dụng từ kỳ tính thuế năm 2027.
+
+19
+00:00:33,933 --> 00:00:34,733
+Vậy ngưỡng đó là gì?
+
+20
+00:00:35,367 --> 00:00:36,900
+Trước đây, ngưỡng này là 3 tỷ đồng.
+
+21
+00:00:37,533 --> 00:00:38,933
+Luật nâng nó lên 10 tỷ đồng.
+
+22
+00:00:39,533 --> 00:00:41,400
+Với doanh nghiệp, ai có tổng doanh thu cả
+
+23
+00:00:41,400 --> 00:00:42,567
+năm không quá 10 tỷ đồng,
+
+24
+00:00:42,967 --> 00:00:44,433
+được lựa chọn phương pháp tính thuế.
+
+25
+00:00:45,033 --> 00:00:46,267
+Với cá nhân kinh doanh cũng vậy.
+
+26
+00:00:46,900 --> 00:00:49,000
+Luật ghi: doanh thu năm trên mức không phải nộp thuế,
+
+27
+00:00:49,000 --> 00:00:51,167
+đến 10 tỷ đồng, được lựa chọn nộp thuế.
+
+28
+00:00:51,833 --> 00:00:52,833
+Lựa chọn giữa hai cách.
+
+29
+00:00:53,500 --> 00:00:55,400
+Cách thứ nhất là tính theo thu nhập tính thuế.
+
+30
+00:00:56,000 --> 00:00:58,300
+Nói đơn giản, đó là phần còn lại sau khi
+
+31
+00:00:58,300 --> 00:00:59,667
+trừ các khoản chi phí hợp lệ,
+
+32
+00:01:00,033 --> 00:01:01,000
+rồi nhân với thuế suất.
+
+33
+00:01:01,533 --> 00:01:03,333
+Cách thứ hai là lấy doanh thu tính thuế,
+
+34
+00:01:03,667 --> 00:01:04,900
+nhân với một tỷ lệ thuế suất.
+
+35
+00:01:05,500 --> 00:01:07,467
+Cách này không cần bạn chứng minh từng khoản chi phí.
+
+36
+00:01:08,100 --> 00:01:08,633
+Bạn thấy chưa.
+
+37
+00:01:08,967 --> 00:01:10,633
+Mười tỷ không nói bạn đóng bao nhiêu thuế.
+
+38
+00:01:11,267 --> 00:01:13,267
+Nó chỉ nói bạn được quyền chọn cách tính.
+
+39
+00:01:13,833 --> 00:01:14,967
+Vậy cách nào có lợi hơn?
+
+40
+00:01:15,567 --> 00:01:16,500
+Câu trả lời trung thực là:
+
+41
+00:01:16,833 --> 00:01:18,133
+chưa thể nói chung cho mọi người.
+
+42
+00:01:18,667 --> 00:01:21,133
+Nếu chi phí của bạn lớn, cách tính theo thu nhập
+
+43
+00:01:21,133 --> 00:01:22,267
+có thể phản ánh đúng hơn.
+
+44
+00:01:22,900 --> 00:01:24,533
+Nếu bạn khó ghi chép từng khoản chi,
+
+45
+00:01:24,867 --> 00:01:26,467
+cách tính theo doanh thu đơn giản hơn.
+
+46
+00:01:27,100 --> 00:01:27,933
+Nhưng muốn so sánh,
+
+47
+00:01:28,233 --> 00:01:30,300
+bạn cần biết chi phí thật và tỷ lệ cụ thể.
+
+48
+00:01:30,967 --> 00:01:32,300
+Và có một điều quan trọng nữa.
+
+49
+00:01:32,900 --> 00:01:35,100
+Luật giao Chính phủ quyết định điều chỉnh mức doanh thu
+
+50
+00:01:35,100 --> 00:01:37,267
+và thời gian áp dụng ổn định phương pháp tính thuế.
+
+51
+00:01:37,867 --> 00:01:38,767
+Nghĩa là mức 10 tỷ,
+
+52
+00:01:39,167 --> 00:01:40,867
+hay thời gian phải giữ nguyên một cách tính,
+
+53
+00:01:41,167 --> 00:01:42,667
+có thể được Chính phủ điều chỉnh sau này.
+
+54
+00:01:43,267 --> 00:01:45,167
+Hiện nay, Bộ Tài chính đang hoàn thiện
+
+55
+00:01:45,167 --> 00:01:46,333
+nghị định hướng dẫn chi tiết.
+
+56
+00:01:46,933 --> 00:01:49,000
+Cho nên có những chi tiết bạn chưa thể biết chắc.
+
+57
+00:01:49,567 --> 00:01:51,167
+Ví dụ, nếu bạn đổi cách tính,
+
+58
+00:01:51,167 --> 00:01:52,567
+bạn phải giữ nó trong bao lâu.
+
+59
+00:01:53,167 --> 00:01:54,967
+Mục đích mà cơ quan soạn thảo nêu ra
+
+60
+00:01:54,967 --> 00:01:56,967
+là giảm chi phí tuân thủ cho doanh nghiệp nhỏ.
+
+61
+00:01:57,567 --> 00:01:58,900
+Và đồng bộ ngưỡng của cá nhân
+
+62
+00:01:58,900 --> 00:02:00,200
+kinh doanh với ngưỡng của doanh nghiệp.
+
+63
+00:02:00,800 --> 00:02:01,933
+Vậy bạn nên làm gì bây giờ?
+
+64
+00:02:02,567 --> 00:02:04,167
+Chưa cần vội đổi bất cứ điều gì.
+
+65
+00:02:04,800 --> 00:02:06,167
+Hãy xem lại doanh thu của năm nay,
+
+66
+00:02:06,467 --> 00:02:07,967
+và ghi chép chi phí cho rõ ràng.
+
+67
+00:02:08,567 --> 00:02:09,900
+Rồi chờ nghị định hướng dẫn,
+
+68
+00:02:10,200 --> 00:02:11,733
+hoặc hỏi cơ quan thuế quản lý bạn.
+
+69
+00:02:12,367 --> 00:02:13,133
+Một lưu ý cuối.
+
+70
+00:02:13,467 --> 00:02:14,933
+Video này nói về nội dung của luật,
+
+71
+00:02:15,367 --> 00:02:16,867
+không phải tư vấn thuế cho từng trường hợp.
+
+72
+00:02:17,500 --> 00:02:18,900
+Mức thuế cụ thể của bạn còn phụ
+
+73
+00:02:18,900 --> 00:02:20,467
+thuộc vào ngành nghề và quy định hướng dẫn.
+
+74
+00:02:21,033 --> 00:02:22,467
+Mười tỷ không phải mức miễn thuế.
+
+75
+00:02:23,100 --> 00:02:24,067
+Nó chỉ là ranh giới,
+
+76
+00:02:24,233 --> 00:02:25,767
+từ đó bạn được quyền chọn cách tính.
+
