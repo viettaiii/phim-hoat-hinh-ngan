@@ -41,17 +41,46 @@ add(music, STOP, N / SR - STOP, (s) => (Math.sin(TAU * 55 * s) + .5 * Math.sin(T
 
 // ---------- effects, cued in frames ----------
 const F = f => f / FPS;
-const whoosh = (f, d = .45, amp = .8) => { const n = lp(.12); add(sfx, F(f), d, (s, u) => n() * Math.sin(Math.PI * u) ** 2 * amp * 2.2); };
-const thunk = (f, amp = 1) => { const o = sine(150, 50, .22), n = lp(.3); add(sfx, F(f), .22, (s, u) => (o(u) + n() * .6) * Math.exp(-s * 20) * amp); };
+const whooshSynth = (f, d = .45, amp = .8) => { const n = lp(.12); add(sfx, F(f), d, (s, u) => n() * Math.sin(Math.PI * u) ** 2 * amp * 2.2); };
+const thunkSynth = (f, amp = 1) => { const o = sine(150, 50, .22), n = lp(.3); add(sfx, F(f), .22, (s, u) => (o(u) + n() * .6) * Math.exp(-s * 20) * amp); };
 const ting = (f, freq = 1568, amp = .6) => add(sfx, F(f), .7, s => (Math.sin(TAU * freq * s) + .5 * Math.sin(TAU * freq * 1.5 * s)) * Math.exp(-s * 7) * amp);
 const boing = (f) => { let ph = 0; add(sfx, F(f), .6, (s) => Math.sin(ph += TAU * (260 + 150 * Math.sin(s * 55) * Math.exp(-s * 4) + s * 260) / SR) * Math.exp(-s * 5) * .7); };
 const crunch = (f, amp = .8) => { const n = lp(.55); add(sfx, F(f), .12, s => n() * Math.exp(-s * 30) * (Math.sin(s * 520) > -.2 ? 1 : .2) * amp); };
 const rumble = (f, len, amp = .7) => { const n = lp(.025); add(sfx, F(f), F(len), (s, u) => n() * Math.min(1, s * 5) * Math.min(1, (1 - u) * 5) * (1 + .6 * Math.sin(s * 38)) * amp * 4); };
 
+// ---------- real SFX (Mixkit, see sfx/NGUON-VA-GIAY-PHEP.md): copied next to the video as sfx-lib/ by mk.py ----------
+// Used for whooshes, impacts and the riser + impact on the twist. A missing file or a crowded moment falls back to the synthesized sound.
+const LIB = 'sfx-lib/';
+const load = f => {
+  if (!existsSync(LIB + f)) return null;
+  const r = execFileSync('ffmpeg', ['-v', 'error', '-i', LIB + f, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 27 });
+  const a = new Float32Array(r.length / 4); for (let i = 0; i < a.length; i++) a[i] = r.readFloatLE(i * 4); return a;
+};
+const WH = ['whoosh_fast-transition_mixkit-1490.mp3', 'whoosh_fast-air_mixkit-2607.mp3'].map(load), IM = load('impact_big-cinematic_mixkit-788.mp3'), IM2 = load('impact_epic-movie_mixkit-2901.mp3'), RI = load('riser_cinematic-trailer_mixkit-790.mp3');
+let vs = 12345; const vr = () => ((vs = (vs * 16807) % 2147483647) / 2147483647);   // seeded: the same video always gets the same sounds
+const vary = w => 1 + (vr() * 2 - 1) * w;                                           // +-w, so repeated cues do not sound identical
+const sample = (buf, f, amp, maxDur, endAt = false, rate = 1) => { // linear resample by `rate` (pitch and speed), 150 ms fade-out
+  const len = Math.min(Math.floor(buf.length / rate), Math.round(maxDur * SR)), t0 = Math.round(F(f) * SR) - (endAt ? len : 0);
+  for (let i = 0; i < len; i++) { const j = t0 + i, p = i * rate, k = Math.floor(p), fr = p - k; if (j < 0 || j >= N || k + 1 >= buf.length) continue;
+    sfx[j] += (buf[k] * (1 - fr) + buf[k + 1] * fr) * amp * Math.min(1, (len - i) / (.15 * SR)); }
+};
+let wi = 0, lastImpact = -99;
+const whoosh = (f, d, amp) => { // layered: a main whoosh and a lower, quieter one 2 frames later
+  if (!(WH[0] && WH[1])) return whooshSynth(f, d, amp);
+  const a = Math.floor(vr() * 2); sample(WH[a], f, .8 * vary(.2), 1.2, false, vary(.08)); sample(WH[1 - a], f + 2, .8 * .35, 1.2, false, .8 * vary(.05));
+};
+const thunk = (f, amp = 1) => { // only isolated hits get the layered real impact (impact + a lower copy + a small ting); rapid clacks (drama-sfx.js) keep the short synthesized thump
+  if (IM && F(f) - lastImpact > 1.2) { lastImpact = F(f); const g = .55 * Math.min(1, amp) * vary(.2);
+    sample(IM, f, g, 1.6, false, vary(.06)); sample(IM, f, g * .5, 1.1, false, .55); ting(f + 1, 1568 * vary(.05), .12 * amp); } else thunkSynth(f, amp);
+};
 const squeak = (f, amp = .45, freq = 2100) => add(sfx, F(f), .11, (s, u) => Math.sin(TAU * (freq * s + 2600 * s * s)) * Math.sin(Math.PI * u) * amp);
 const meow = (f, amp = .4, base = 620) => { let ph = 0; add(sfx, F(f), .42, (s, u) => { ph += TAU * base * (1 + .55 * Math.sin(Math.PI * Math.min(1, u * 1.25)) - .25 * u) / SR; return (Math.sin(ph) + .5 * Math.sin(2 * ph) + .25 * Math.sin(3 * ph)) * Math.sin(Math.PI * u) ** 1.5 * amp; }); };
 const hiss = (f, len, amp = .5) => { const n = lp(.9), m = lp(.3); add(sfx, F(f), F(len), (s, u) => (n() - m()) * Math.min(1, s * 20) * Math.min(1, (1 - u) * 6) * amp); };
 __CUES__
+
+if (!SILENT && STOP > 3 && RI && IM2 && IM) { const st = Math.round(STOP * FPS); // twist: riser, then two impacts and a sub tail
+  sample(RI, st, .5, 3, true); sample(IM2, st, .6, 2.2); sample(IM, st, .3, 1.6, false, .7); add(sfx, F(st), 1.2, (t, u) => Math.sin(TAU * 48 * t) * Math.exp(-t * 3) * .5);
+}
 
 // ---------- levels ----------
 function gatedRms(x) {
@@ -64,7 +93,32 @@ function gatedRms(x) {
 const peak = x => x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
 const scale = (x, g) => { for (let i = 0; i < x.length; i++) x[i] *= g; };
 const vRms = SILENT ? .12 : gatedRms(voice), vPeak = SILENT ? .9 : peak(voice);
-scale(music, .5 * vRms / gatedRms(music));
+// Music level, measured where it is heard: phone speakers drop everything under ~250 Hz, and the voice lives in 250-4000 Hz.
+// 1. the 250-4000 Hz part of the music sits MID_GAP under the voice's own 250-4000 Hz part (10 dB was audible on a phone only as a hum; 8 dB is clearly there but still under the words);
+// 2. the rest (bass, kick, highs) is turned down so the whole music stays at 50 % of the voice (-6 dB), same total as before. No compressor, no ducking: two linear gains.
+const MID_GAP = 10 ** (-8 / 20), TOTAL_RATIO = .5;
+function biquad(x, hp, f) { // RBJ 2-pole high/low-pass, Q = 0.7071
+  const w = TAU * f / SR, c = Math.cos(w), a = Math.sin(w) / 1.4142, a0 = 1 + a;
+  const b0 = (hp ? 1 + c : 1 - c) / 2 / a0, b1 = (hp ? -(1 + c) : 1 - c) / a0, b2 = b0, a1 = -2 * c / a0, a2 = (1 - a) / a0;
+  const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) { const v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; }
+  return y;
+}
+const midBand = x => biquad(biquad(x, true, 250), false, 4000);
+const vMid = SILENT ? .12 : gatedRms(midBand(voice));
+{
+  const mid = midBand(music), rest = music.map((v, i) => v - mid[i]), out = new Float32Array(N);
+  const mix = (gm, gr) => { for (let i = 0; i < N; i++) out[i] = mid[i] * gm + rest[i] * gr; };
+  const target = TOTAL_RATIO * vRms, midTarget = MID_GAP * vMid;
+  let gm = midTarget / gatedRms(mid), gr = 0;
+  for (let k = 0; k < 6; k++) { // the bands overlap a little, so settle both gains by measuring the real result
+    let lo = 0, hi = 4 * gm; // total level rises with gr: bisect gr until the whole music is at TOTAL_RATIO of the voice
+    for (let j = 0; j < 14; j++) { gr = (lo + hi) / 2; mix(gm, gr); if (gatedRms(out) > target) hi = gr; else lo = gr; }
+    gr = (lo + hi) / 2; mix(gm, gr); gm *= midTarget / gatedRms(midBand(out));
+  }
+  mix(gm, gr); music.set(out);
+  console.log(`music mid-band vs voice mid-band: ${(20 * Math.log10(gatedRms(midBand(music)) / vMid)).toFixed(1)} dB (bass/kick x${gr.toFixed(2)}, 250-4000 Hz x${gm.toFixed(2)})`);
+}
 scale(sfx, (SILENT ? 1 : .5) * vRms / gatedRms(sfx));
 const cap = .7 * vPeak;
 for (let i = 0; i < N; i++) { // soft knee into the cap; only affects the loudest hits

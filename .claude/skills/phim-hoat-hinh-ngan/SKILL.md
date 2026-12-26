@@ -5,7 +5,7 @@ description: Làm video hoạt hình ngắn dạng dọc bằng tiếng Việt t
 
 # Phim hoạt hình ngắn: ý tưởng → kịch bản → giọng đọc → MP4 hoàn chỉnh
 
-Phong cách: hoạt hình 2D phẳng, nhân vật đầu tròn viền màu mận, vẽ bằng canvas, máy quay phóng/lướt. Đầu ra 1080x1920, 30 fps, dài đúng bằng file giọng đọc. Giọng của người dùng giữ nguyên. Nhạc nền và hiệu ứng âm thanh (SFX) tổng hợp bằng code, ở mức **50 % âm lượng giọng đọc**.
+Phong cách: hoạt hình 2D phẳng, nhân vật đầu tròn viền màu mận, vẽ bằng canvas, máy quay phóng/lướt. Đầu ra 1080x1920, 30 fps, dài đúng bằng file giọng đọc. Giọng của người dùng giữ nguyên. Nhạc nền và hiệu ứng âm thanh (SFX) tổng hợp bằng code, ở mức **50 % âm lượng giọng đọc**; riêng phần nhạc trong dải 250-4000 Hz (dải loa điện thoại phát được và giọng nằm) đặt thấp hơn giọng 8 dB.
 
 Bộ công cụ nằm ở `kit2d/` trong thư mục skill. Chỉ cần Node (có sẵn `WebSocket`), Google Chrome trên macOS, ffmpeg và Python 3; không cài gói nào. Không có thế giới 3D.
 
@@ -43,7 +43,7 @@ Kênh nhiều chủ đề (6 chủ đề cố định ở Bước 0). Không cò
 - **Nội dung pháp luật và cảnh báo lừa đảo (người dùng dặn 16/12/2026):** phải có nguồn chính thống rõ ràng, tránh sai sự thật. Mở và đọc nguồn gốc (công an, bộ ngành, văn bản luật), không dựa vào tóm tắt tìm kiếm hay bài đăng lại; ghi tên nguồn và ngày vào `dang-bai.md`. Không bịa điều khoản, mức phạt, số liệu; chi tiết nào chưa xác minh thì bỏ hoặc nói rõ. Thủ đoạn chỉ có một nguồn thì ghi rõ.
 - **Luôn chèn phụ đề sẵn vào video**, trừ khi người dùng bảo không cần (xem mục "Phụ đề"). Chữ nằm trong cảnh (biển hiệu, chữ khắc) thì được, nhưng phải đúng dấu tiếng Việt và không bị lật ngược.
 - Không cắt, sửa hay đổi tốc độ giọng đọc. Hình phải khớp theo giọng; mỗi phản ứng trên hình xảy ra trước từ tương ứng 0-3 khung hình.
-- **Âm lượng:** nhạc nền bằng 50 % giọng đọc (−6 dB, tính theo gated RMS). SFX bằng 50 % hoặc thấp hơn một chút, đỉnh bị chặn để không tiếng nào át lời. Không dùng ducking hay nén làm đổi tỉ lệ này; toàn bộ bản mix chỉ áp một mức gain tuyến tính và một bộ giới hạn đỉnh.
+- **Âm lượng:** nhạc nền bằng 50 % giọng đọc (−6 dB, tính theo gated RMS) và phần 250-4000 Hz của nhạc thấp hơn phần 250-4000 Hz của giọng 8 dB (từ 24/12/2026; trước đó chỉ cân tổng nên bass chiếm hết mức, qua loa điện thoại nhạc thấp hơn giọng ~11 dB và hầu như không nghe thấy). `sound.mjs` in dòng `music mid-band vs voice mid-band`, phải ra khoảng −8 dB. SFX bằng 50 % hoặc thấp hơn một chút, đỉnh bị chặn để không tiếng nào át lời. Không dùng ducking hay nén làm đổi tỉ lệ này; toàn bộ bản mix chỉ áp một mức gain tuyến tính và một bộ giới hạn đỉnh.
 - Cho người dùng theo dõi tiến độ bằng danh sách công việc. Gửi tấm ảnh tổng hợp các cảnh trước khi render dài.
 
 ## Logo kênh "ỦA, HAY!" (chỉ cho ảnh bài đăng)
@@ -289,7 +289,8 @@ Gửi tấm ảnh cho người dùng kèm một dòng tóm tắt các cảnh, r�
 
 ### 4.7 Render và hoàn thiện
 `node render.mjs frames "0-<N-1>" && node sound.mjs && bash finish.sh` (video dài thì chạy nền).
-- `sound.mjs` giữ nhạc và SFX ở −6 dB so với giọng. `finish.sh` đưa về khoảng −14 LUFS, chặn đỉnh, mã hóa, kiểm tra đứng hình/đen hình và xuất `out/qa_sheet.jpg` (chỉ gồm khoảng 40 giây đầu).
+- Kiểu hình (từ 26/12/2026, CEO chọn D làm mặc định, C làm tùy chọn): `mk.py` đọc `"style"` trong spec. **`d` (mặc định, không cần ghi):** nhân vật tỷ lệ người lớn (đầu nhỏ, thân và tay dài), mặt khô (mí rũ, miệng nhếch một bên), nét viền mỏng một nửa, không má hồng; `web/palette-d.js` đổi mọi màu lúc vẽ về hai họ xanh xám và nâu, một vàng nhấn, đỏ gỉ, mực xanh navy. `web/art-d.js` do `make_art_d.py` sinh từ `art.js`, đổi `art.js` thì chạy lại. **`c` (tùy chọn, tối giản kể cho người lớn):** nền gần đen, màu kem và một màu nhấn cam đỏ, khối lớn, người que và khối, ít chi tiết, hài đến từ ánh mắt và bố cục; viết `film.js` bằng các hàm trong `web/c.js` (`Cbg`, `Cman`, `Ctext`, `Cshop`, `Cqueue`, `Cblock`, `Ccross`...), mẫu ở `web/c-film-mau.js`, phụ đề kem không viền. **`cu`:** kiểu chibi cũ, dùng khi cần dựng lại video cũ giống hệt. Một video chỉ dùng một kiểu. Chưa đo được kiểu nào giữ chân người xem tốt hơn: so thời gian xem và lượt xem sau 7 ngày giữa các video.
+- Hiệu ứng thật (từ 24/12/2026): whoosh, impact và riser dồn trước cú lật dùng 5 file Mixkit trong `kit2d/sfx/` (`mk.py` chép sang `sfx-lib/` của video; nguồn và giấy phép ở `kit2d/sfx/NGUON-VA-GIAY-PHEP.md`). Hiệu ứng được ghép lớp (từ 25/12/2026): whoosh có thêm một whoosh thấp hơn đi sau 2 khung hình; cú nhấn là impact + bản trầm nửa tông + một tiếng ting nhỏ; cú lật là riser, hai impact và đuôi trầm 48 Hz. Mỗi lần phát lệch cao độ ±8 % và âm lượng ±20 % theo seed cố định (cùng video thì cùng âm thanh). Cả lớp SFX vẫn bị cân về −6 dB so với giọng nên ghép lớp chỉ làm dày, không làm to. Thiếu file hoặc các cú nhấn dồn dập (`drama-sfx.js`) thì tự rơi về tiếng tổng hợp. Cú lật (`stop` > 0) tự có riser rồi impact đúng khung hình dừng nhạc. `sound.mjs` giữ nhạc ở −6 dB so với giọng (dải 250-4000 Hz của nhạc −8 dB so với giọng) và SFX ở −6 dB. `finish.sh` đưa về khoảng −14 LUFS, chặn đỉnh, mã hóa, kiểm tra đứng hình/đen hình và xuất `out/qa_sheet.jpg` (chỉ gồm khoảng 40 giây đầu).
 - Sửa một cảnh: chỉ render lại đoạn khung đó rồi chạy `finish.sh`.
 - Gửi MP4 và `.srt` bằng SendUserFile kèm vài dòng mô tả.
 
