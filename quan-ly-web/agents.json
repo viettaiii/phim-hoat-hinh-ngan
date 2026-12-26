@@ -5,12 +5,12 @@
       "id": "ban",
       "name": "Bạn (CEO)",
       "type": "you",
-      "role": "CEO, có mọi quyền: ra lệnh, chọn đề tài, duyệt ở ba cổng, quyết mọi thay đổi về luồng, quy tắc và công cụ.",
+      "role": "CEO, có mọi quyền: ra lệnh, chọn 3-5 đề tài (cổng duyệt duy nhất), đăng bài, quyết mọi thay đổi về luồng, quy tắc và công cụ.",
       "layer": "ceo",
       "icon": "👑",
       "tagline": "Quyết định · Phê duyệt · Chỉ đạo · Kiểm soát",
       "badges": [
-        "Duyệt ba cổng",
+        "Chọn đề tài",
         "Quyền cao nhất"
       ]
     },
@@ -44,7 +44,7 @@
       "id": "video",
       "name": "Video Production Agent",
       "type": "agent",
-      "role": "Viết kịch bản và gói bài đăng song song; tạo giọng và dựng MP4 lần lượt. Giữ số video và là agent duy nhất ghi 3 file CSV theo dõi. Gói bài đăng bản cuối phải kiểm lại khớp kịch bản đã duyệt.",
+      "role": "Viết kịch bản và gói đăng bài, tạo giọng và dựng MP4 lần lượt, không chờ duyệt sau khi CEO chọn đề tài. Dừng và hỏi CEO khi nguồn pháp luật, lừa đảo, số liệu nhạy cảm chưa kiểm gốc hoặc có điều mới giữa chừng. Giữ số video và là agent duy nhất ghi 3 file CSV theo dõi.",
       "layer": "worker",
       "icon": "🎬",
       "tagline": "Kịch bản, bài đăng, giọng, video và CSV",
@@ -85,20 +85,20 @@
       "lines": [
         "Tìm và kiểm",
         "nguồn, đề xuất",
-        "5-8 đề tài"
+        "10-12 đề tài"
       ],
-      "text": "Dùng skill tim-de-tai-video. Chỉ tìm, kiểm nguồn, đề xuất 5-8 đề tài. Không viết kịch bản, không dựng."
+      "text": "Dùng skill tim-de-tai-video. Chỉ tìm, kiểm nguồn, đề xuất 10-12 đề tài chia theo nhóm (pháp luật và lừa đảo tối đa 1-2). Không viết kịch bản, không dựng."
     },
     {
       "id": "chon",
       "agent": "ban",
-      "title": "Chọn 2-3 đề tài",
+      "title": "Chọn 3-5 đề tài",
       "lines": [
-        "Chọn 2-3",
+        "Chọn 3-5",
         "đề tài"
       ],
       "gate": true,
-      "text": "Cổng duyệt 1. Chưa chọn thì chưa có video nào được làm."
+      "text": "Cổng duyệt duy nhất. Chọn xong là Video Production Agent làm tới video thành phẩm, không còn cổng duyệt kịch bản hay video."
     },
     {
       "id": "brief",
@@ -113,45 +113,22 @@
     {
       "id": "kichban",
       "agent": "video",
-      "title": "Phần nhẹ: kịch bản và gói đăng bài",
+      "title": "Kịch bản và gói đăng bài",
       "lines": [
         "Kịch bản + gói",
-        "đăng bài",
-        "(song song)"
+        "đăng bài"
       ],
-      "text": "Chạy song song cho cả lô 2-3 đề tài. Chưa tạo giọng, chưa dựng."
-    },
-    {
-      "id": "duyet-kb",
-      "agent": "ban",
-      "title": "Duyệt cả lô kịch bản",
-      "lines": [
-        "Duyệt cả lô",
-        "kịch bản"
-      ],
-      "gate": true,
-      "text": "Cổng duyệt 2. Duyệt trước khi tạo giọng để khỏi tạo lại, hao hạn mức."
+      "text": "Viết cho cả lô 3-5 đề tài. Đề tài pháp luật, lừa đảo, số liệu nhạy cảm phải có Kiểm nguồn \"Đã đọc\" ở nguồn gốc trước khi tạo giọng; chưa đạt hoặc có điều mới giữa chừng thì dừng và hỏi CEO."
     },
     {
       "id": "dung",
       "agent": "video",
-      "title": "Phần nặng: giọng và dựng",
+      "title": "Giọng và dựng",
       "lines": [
         "Giọng + dựng",
         "(lần lượt)"
       ],
-      "text": "Chạy lần lượt từng video vì dựng tốn ổ đĩa (4-5 GB mỗi video). Xong cái nào báo cái đó."
-    },
-    {
-      "id": "duyet-vd",
-      "agent": "ban",
-      "title": "Duyệt video thành phẩm",
-      "lines": [
-        "Duyệt video",
-        "thành phẩm"
-      ],
-      "gate": true,
-      "text": "Cổng duyệt 3. Xem video rồi mới cho đăng."
+      "text": "Tạo giọng rồi dựng ngay, không chờ duyệt. Chạy lần lượt từng video vì dựng tốn ổ đĩa (4-5 GB mỗi video). Xem video đã dựng trên web, bạn là người bấm đăng."
     },
     {
       "id": "cap-nhat",
@@ -167,7 +144,7 @@
   "authority": {
     "ceo_to_manager": "Ra lệnh",
     "manager_to_workers": "Chuyển lệnh · báo trạng thái",
-    "gates": "CEO duyệt trực tiếp ở phiên từng agent: cổng 1 đề tài · cổng 2 kịch bản · cổng 3 video",
+    "gates": "CEO chọn 3-5 đề tài ở phiên Topic Research Agent (cổng duyệt duy nhất); sau đó Video Production Agent làm tới video thành phẩm, dừng hỏi CEO khi nguồn nhạy cảm chưa kiểm gốc",
     "outside": "Chỉ nâng cấp công cụ sau khi CEO duyệt. Không nằm trong luồng sản xuất video."
   }
 }

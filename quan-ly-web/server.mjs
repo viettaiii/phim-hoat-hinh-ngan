@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, lstatSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FOLDER, load as loadFrom, parse, plan as cleanPlan, clean, DAYS } from './don.mjs';
@@ -147,6 +147,7 @@ function packageOf(res, stt) {
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
+const REPORT = /^\d{4}-\d{2}-\d{2}\.md$/;
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 
 createServer((req, res) => {
@@ -170,6 +171,20 @@ createServer((req, res) => {
       const dir = join(HERE, 'trang-thai'), out = {};
       if (existsSync(dir)) for (const f of readdirSync(dir)) if (/^[a-z0-9-]+\.json$/.test(f)) { try { out[f.slice(0, -5)] = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { out[f.slice(0, -5)] = { state: 'error', task: 'File trạng thái sai định dạng JSON' }; } }
       return json(res, 200, out);
+    }
+    // Daily reports written by the Manager into bao-cao/YYYY-MM-DD.md: read-only, strict names, regular files only (no symlinks, no other paths).
+    if (req.method === 'GET' && url.pathname === '/api/bao-cao') {
+      const dir = join(ROOT, 'bao-cao');
+      const days = existsSync(dir) ? readdirSync(dir).filter(n => REPORT.test(n) && lstatSync(join(dir, n)).isFile()).map(n => n.slice(0, -3)).sort().reverse() : [];
+      return json(res, 200, { days });
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/api/bao-cao/')) {
+      let name = ''; try { name = decodeURIComponent(url.pathname.slice('/api/bao-cao/'.length)); } catch { return json(res, 400, { error: 'tên không hợp lệ' }); }
+      if (!name.endsWith('.md')) name += '.md';
+      if (!REPORT.test(name)) return json(res, 400, { error: 'tên không hợp lệ' });
+      const file = join(ROOT, 'bao-cao', name);
+      if (!existsSync(file) || !lstatSync(file).isFile()) return json(res, 404, { error: 'Chưa có báo cáo' });
+      return json(res, 200, { ngay: name.slice(0, -3), noiDung: readFileSync(file, 'utf8') });
     }
     if (req.method === 'GET' && url.pathname === '/api/videos') return json(res, 200, load().rows.map(details));
     // Disk clean-up (don.mjs): GET lists what would go, POST deletes it. mp4=0 keeps the finished videos.

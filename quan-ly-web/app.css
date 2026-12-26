@@ -415,3 +415,15 @@ button.btnchip:hover { background: var(--ok-bg); border-color: var(--ok-line); c
 .dlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .dlrow .linklike { all: unset; cursor: pointer; color: var(--brand); text-decoration: underline; }
 .dlrow .chip.new { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.bchead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.bchead select { width: auto; margin: 0; min-width: 180px; }
+.md { padding: 14px 20px; max-width: 920px; line-height: 1.55; }
+.md h2 { font-size: 20px; margin: 4px 0 10px; } .md h3 { font-size: 16px; margin: 18px 0 6px; } .md h4, .md h5, .md h6 { font-size: 14px; margin: 14px 0 4px; }
+.md p { margin: 6px 0; } .md ul, .md ol { margin: 6px 0 10px; padding-left: 22px; } .md li { margin: 2px 0; } .md li.lv1 { margin-left: 18px; } .md li.lv2 { margin-left: 36px; } .md li.lv3 { margin-left: 54px; }
+.md blockquote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid var(--line); color: var(--muted); }
+.md code { font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: var(--soft); }
+.md pre { margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--soft); overflow-x: auto; } .md pre code { padding: 0; background: none; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.md a { color: var(--brand); }
+.mdtable { overflow-x: auto; margin: 8px 0; } .md table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; } .md th { background: var(--soft); }
