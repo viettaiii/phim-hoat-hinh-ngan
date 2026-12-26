@@ -5,7 +5,7 @@ description: Làm video hoạt hình ngắn dạng dọc bằng tiếng Việt t
 
 # Phim hoạt hình ngắn: ý tưởng → kịch bản → giọng đọc → MP4 hoàn chỉnh
 
-Phong cách: hoạt hình 2D phẳng, nhân vật đầu tròn viền màu mận, vẽ bằng canvas, máy quay phóng/lướt. Đầu ra 1080x1920, 30 fps, dài đúng bằng file giọng đọc. Giọng của người dùng giữ nguyên. Nhạc nền và hiệu ứng âm thanh (SFX) tổng hợp bằng code, ở mức **50 % âm lượng giọng đọc**; riêng phần nhạc trong dải 250-4000 Hz (dải loa điện thoại phát được và giọng nằm) đặt thấp hơn giọng 8 dB.
+Phong cách (kiểu D, mặc định từ 26/12/2026): hoạt hình 2D phẳng vẽ bằng canvas, nhân vật tỷ lệ người lớn (đầu nhỏ, thân và tay dài), mặt khô (mí rũ, miệng nhếch một bên), viền mỏng, bảng màu trầm xanh xám và nâu với một vàng nhấn; máy quay phóng/lướt. Kiểu cũ (đầu to, má hồng, màu rực, viền mận dày) chỉ còn khi ghi `"style": "cu"`; kiểu tối giản C là tùy chọn, xem mục kiểu hình. Đầu ra 1080x1920, 30 fps, dài đúng bằng file giọng đọc. Giọng của người dùng giữ nguyên. Nhạc nền và hiệu ứng âm thanh (SFX) tổng hợp bằng code, ở mức **50 % âm lượng giọng đọc**; riêng phần nhạc trong dải 250-4000 Hz (dải loa điện thoại phát được và giọng nằm) đặt thấp hơn giọng 8 dB.
 
 Bộ công cụ nằm ở `kit2d/` trong thư mục skill. Chỉ cần Node (có sẵn `WebSocket`), Google Chrome trên macOS, ffmpeg và Python 3; không cài gói nào. Không có thế giới 3D.
 
@@ -33,7 +33,7 @@ Chỉ làm khi người dùng chọn dạng này hoặc yêu cầu cảnh cần 
 ## Hướng nội dung
 Kênh nhiều chủ đề (6 chủ đề cố định ở Bước 0). Không còn "hướng mặc định" là đời thường hài hước: chủ đề do người dùng chọn hoặc do ý tưởng được duyệt quyết định.
 
-- **Nhân vật không mặc định.** `TI` (áo cam, một chỏm tóc dựng) và `NA` (áo hồng, tóc ngắn cài nơ) vẫn có trong `props.js` nhưng chỉ dùng khi ý tưởng hợp (tình huống đời thường có hai người). Mỗi video tự đề xuất nhân vật, hoặc không nhân vật, hoặc đồ vật/cảnh làm chủ thể; ghi lựa chọn trong ý tưởng để người dùng duyệt. Đừng mặc nhiên vẽ Tí và Na.
+- **Nhân vật không mặc định.** `TI` (áo cam, một chỏm tóc dựng) và `NA` (áo hồng, tóc ngắn cài nơ; dưới kiểu D áo và màu da được bảng màu trầm đổi lúc vẽ, dáng người lớn) vẫn có trong `props.js` nhưng chỉ dùng khi ý tưởng hợp (tình huống đời thường có hai người). Mỗi video tự đề xuất nhân vật, hoặc không nhân vật, hoặc đồ vật/cảnh làm chủ thể; ghi lựa chọn trong ý tưởng để người dùng duyệt. Đừng mặc nhiên vẽ Tí và Na.
 - Chưa có số liệu so sánh giữa các hướng: sau 3-5 video mỗi nhóm, so lượt xem 7 ngày, bình luận, chia sẻ rồi báo người dùng.
 
 ## Quy tắc
@@ -296,7 +296,7 @@ Gửi tấm ảnh cho người dùng kèm một dòng tóm tắt các cảnh, r�
 
 ### Phụ đề
 - Lấy chữ từ kịch bản cuối, mốc từ bước canh thời gian. Năm và số hiện bằng chữ số.
-- Chữ trắng đậm viền mận quanh y = 1560, tối đa hai dòng. Không che mặt nhân vật hay chữ trong cảnh.
+- Chữ trắng đậm viền tối quanh y = 1560 (kiểu D viền mực xanh navy, kiểu cũ `cu` viền mận, kiểu C chữ kem không viền), tối đa hai dòng. Không che mặt nhân vật hay chữ trong cảnh.
 - Người dùng cần bản không phụ đề (tự chỉnh chữ trong CapCut) thì render thêm một bản.
 - **Khóa `numbers` (bài học 22/12/2026, video 87 và 88):** `build.py` thay số theo TỪNG cụm trong `work/phrases.json` rồi mới ghép, và phân biệt hoa thường. Hệ quả: (1) khóa như "hai nghìn không trăm hai mươi sáu" bị cắt đôi nếu hai cụm khác nhau; (2) chữ đầu câu viết hoa ("Mười triệu") không khớp khóa viết thường, phải khai cả hai; (3) khóa thay bằng chuỗi rỗng để lại khoảng trắng thừa ("2026  một") hoặc mất dấu phẩy. Cách xử lý đã chạy: sao lưu `work/phrases.truoc-gop.json`, gộp các cụm liền kề để khóa nằm trọn trong một cụm (shots.js vẫn bám bản cũ nên hình không lệch), khóa có cả dấu phẩy ("hai nghìn không trăm hai mươi sáu," -> "2026,"), rồi `grep "  " out/*.srt` phải ra 0 và `grep -E "mươi|trăm|nghìn" out/*.srt` phải ra 0. Sửa xong chỉ render lại đoạn khung có phụ đề đó rồi chạy `finish.sh`. Chưa sửa ở gốc: `build.py` nên áp `numbers` không phân biệt hoa thường, xuyên cụm liền kề và tự gộp khoảng trắng đôi.
 
