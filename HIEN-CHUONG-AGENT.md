@@ -18,6 +18,7 @@ Giữ 5 vai trò, chưa thêm agent.
 | Tìm và đề xuất đề tài | yêu cầu | chuyển lệnh | **làm** | không | không |
 | Viết kịch bản, giọng, dựng | yêu cầu | chuyển lệnh | không | **làm** | không |
 | Ghi 3 file CSV theo dõi | quyết định | không | không | **duy nhất** | không |
+| Ghi SAN-PHAM-LIEN-KET.csv (gợi ý sản phẩm Shopee) | quyết định, tự sửa link/trạng thái trên web | không | **làm** | không | không |
 | Giữ số video | quyết định | không | không | **làm** | không |
 | Chọn đề tài (cổng duyệt duy nhất) | **duy nhất** | không | không | không | không |
 | Đăng bài, xóa file, chạy lại việc đã xong | **quyết định** | không | không | không | không |

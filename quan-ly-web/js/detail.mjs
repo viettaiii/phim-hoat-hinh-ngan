@@ -4,6 +4,7 @@ import { progressOf, sourceState, SOURCE_TEXT } from './logic.mjs';
 import { ideaOf } from './ideas.mjs';
 import { METRICS, KINDS, WIDE_KIND, TOPICS } from './config.mjs';
 import { wideTools } from './wide.mjs';
+import { sanPham } from './sanpham.mjs';
 
 function field(video, key, rows, label = key, copyable = false) {
   const input = el(rows ? 'textarea' : 'input', { value: video[key] || '' });
@@ -117,7 +118,7 @@ function files(video) {
 }
 
 // First tab is the script; "Số liệu" only appears once something is actually out.
-const TABS = [['script', 'Kịch bản', files], ['posting', 'Đăng bài', posting], ['wide', 'Video ngang', wideTools, v => kindOf(v) === WIDE_KIND], ['content', 'Sửa nội dung', content], ['numbers', 'Số liệu', numbers, posted]];
+const TABS = [['script', 'Kịch bản', files], ['posting', 'Đăng bài', posting], ['wide', 'Video ngang', wideTools, v => kindOf(v) === WIDE_KIND], ['content', 'Sửa nội dung', content], ['affiliate', 'Sản phẩm liên kết', sanPham], ['numbers', 'Số liệu', numbers, posted]];
 const progressBar = video => el('ol', { className: 'progress', 'aria-label': 'Tiến trình của video' }, ...progressOf(video).map(s => el('li', { className: 'p-' + s.state }, el('span', { className: 'pdot', textContent: s.state === 'done' ? '✓' : '' }), s.label)));
 export function detail(video) {
   const box = el('section', { className: 'panel detail' }), editing = new Set();

@@ -9,6 +9,7 @@ import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FOLDER, load as loadFrom, parse, plan as cleanPlan, clean, DAYS } from './don.mjs';
 import { EDITABLE, KINDS } from './js/config.mjs';
+import { AFF_FILE, AFF_COLS, AFF_STATUS, checkChanges } from './js/affiliate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(process.env.DATA_DIR || join(HERE, '..'));
@@ -21,6 +22,7 @@ const VOICE_EXT = ['mp3', 'wav', 'm4a'];
 const SHEETS = {
   ideas: { file: 'NGHIEN-CUU-Y-TUONG.csv', cols: ['ID', 'Ý tưởng', 'Dạng', 'Nguồn', 'Trạng thái', 'Video', 'Ghi chú', 'Chủ đề', 'Loại', 'Đăng từ', 'Đăng đến', 'Kiểm nguồn'] },
   posts: { file: 'BAI-DANG-FB.csv', cols: ['ID', 'Loại', 'Tiêu đề', 'Nội dung', 'Ảnh', 'Ngày đăng', 'Trạng thái', 'Ghi chú', 'Nền tảng', 'Xem 7 ngày', 'Chia sẻ 7 ngày', 'Lưu 7 ngày', 'Bình luận 7 ngày'] },
+  affiliate: { file: AFF_FILE, cols: AFF_COLS },   // written only through /api/san-pham (checked input), never through /api/research
   channels: { file: 'NGHIEN-CUU-KENH.csv', cols: ['ID', 'Tên', 'Nền tảng', 'Link', 'Vì sao hút'] },
 };
 function readSheet(name) {
@@ -212,7 +214,7 @@ createServer((req, res) => {
             const all = readSheet('ideas'), ids = Array.isArray(id) ? id : all.filter(r => r['Trạng thái'] === 'Mới').map(r => r.ID);
             return json(res, 200, { ok: true, ...approve(ids) });
           }
-          if (!SHEETS[sheet]) return json(res, 400, { error: 'Bảng không hợp lệ' });
+          if (!SHEETS[sheet] || sheet === 'affiliate') return json(res, 400, { error: 'Bảng không hợp lệ' });
           const rows = readSheet(sheet), cols = SHEETS[sheet].cols;
           const pick = o => Object.fromEntries(cols.slice(1).filter(c => c in o).map(c => [c, String(o[c]).slice(0, 2000)]));
           if (op === 'add') {
@@ -231,6 +233,29 @@ createServer((req, res) => {
           writeSheet(sheet, rows, op + ' ' + (id ?? ''));
           json(res, 200, { ok: true });
         } catch (e) { json(res, 500, { error: e.message }); }
+      });
+    }
+    // Affiliate products (SAN-PHAM-LIEN-KET.csv): GET lists the rows; POST changes only Link, Sản phẩm and Trạng thái of one video, after checking them.
+    if (req.method === 'GET' && url.pathname === '/api/san-pham') return json(res, 200, { rows: readSheet('affiliate'), trangThai: AFF_STATUS });
+    if (req.method === 'POST' && url.pathname === '/api/san-pham') {
+      if (req.headers.origin !== `http://${host}` || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, { error: 'forbidden' });
+      const chunks = []; let size = 0;
+      req.on('data', d => { size += d.length; if (size > 1e4) req.destroy(); else chunks.push(d); });
+      return req.on('end', () => {
+        try {
+          const { stt, changes } = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          if (typeof stt !== 'string' || !/^\d{1,4}$/.test(stt) || !load().rows.some(r => r['STT'] === stt)) return json(res, 400, { error: 'Số video không hợp lệ' });
+          if (!changes || typeof changes !== 'object' || Array.isArray(changes) || !Object.keys(changes).length) return json(res, 400, { error: 'Không có gì để lưu' });
+          const checked = checkChanges(changes);
+          if (!checked.ok) return json(res, 400, { error: checked.error });
+          const rows = readSheet('affiliate');
+          let row = rows.find(r => r['Số video'] === stt);
+          if (!row) { row = { 'Số video': stt, 'Trạng thái': 'chưa có' }; rows.push(row); }
+          Object.assign(row, checked.value);
+          if (!row['Trạng thái']) row['Trạng thái'] = 'chưa có';
+          writeSheet('affiliate', rows, 'san-pham ' + stt);
+          json(res, 200, { ok: true, row });
+        } catch (e) { json(res, e instanceof SyntaxError ? 400 : 500, { error: e instanceof SyntaxError ? 'JSON không hợp lệ' : e.message }); }
       });
     }
     if (req.method === 'POST' && url.pathname === '/api/voice') {

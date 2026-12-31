@@ -427,3 +427,6 @@ button.btnchip:hover { background: var(--ok-bg); border-color: var(--ok-line); c
 .md a { color: var(--brand); }
 .mdtable { overflow-x: auto; margin: 8px 0; } .md table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; } .md th { background: var(--soft); }
+.kws { display: flex; flex-wrap: wrap; gap: 6px; } .kw { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); }
+.kw a { color: var(--ink); text-decoration: none; } .kw button { margin: 0; padding: 0 8px; font-size: 12px; }
+.field .small.bad { color: var(--bad); }
