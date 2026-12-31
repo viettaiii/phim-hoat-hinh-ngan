@@ -1,0 +1,31 @@
+Có một trò chơi mà thông minh một chút thì thắng, thông minh quá thì thua.
+Luật chơi rất đơn giản.
+Mỗi người chọn một số bất kỳ từ không đến một trăm.
+Rồi lấy trung bình tất cả các số.
+Ai chọn gần hai phần ba của số trung bình đó nhất thì thắng.
+Theo Wikipedia, trò này tên là "đoán hai phần ba của trung bình".
+Giờ bạn thử chơi nhé.
+Bạn nghĩ mọi người chọn bừa, nên trung bình khoảng năm mươi.
+Hai phần ba của năm mươi là khoảng ba mươi ba.
+Nhưng nếu mọi người cũng nghĩ như bạn, họ sẽ chọn ba mươi ba.
+Thì hai phần ba của ba mươi ba là khoảng hai mươi hai.
+Rồi mười lăm, rồi mười, rồi bảy.
+Con số cứ nhỏ dần, như bạn đi xuống cầu thang không có đáy.
+Wikipedia giải thích bằng cách loại dần.
+Dù tất cả chọn một trăm, hai phần ba trung bình cũng chỉ là sáu mươi sáu phẩy bảy.
+Vì vậy chọn số lớn hơn đó chắc chắn thua.
+Loại số đó đi, thì mức cao nhất còn lại là bốn mươi bốn phẩy bốn.
+Cứ loại tiếp, cuối cùng chỉ còn lại số không.
+Số không chính là điểm cân bằng của trò chơi.
+Nhưng có một điều kiện lớn.
+Ai cũng phải nghĩ sâu tới mức đó, và tin rằng người khác cũng nghĩ sâu như vậy.
+Nếu đám đông không nghĩ tới bậc cuối cùng, chọn số không sẽ thua.
+Đó là chỗ trò chơi này thú vị.
+Bạn không chơi với một con số, bạn chơi với những người đang đoán bạn nghĩ gì.
+Wikipedia ghi rằng Alain Ledoux là người đặt nền cho trò này.
+Năm một nghìn chín trăm tám mươi mốt, ông dùng nó để phân thắng thua trên một tạp chí trò chơi của Pháp, với khoảng bốn nghìn độc giả.
+Về sau, nhà nghiên cứu Rosemarie Nagel dùng nó để đo "độ sâu lập luận" của người chơi.
+Và nếu chỉ được chọn số nguyên, mọi số khác dần biến mất, chỉ còn không hoặc một.
+Chọn không có lợi khi bạn đoán ít nhất một phần tư số người chơi cũng chọn không.
+Còn không thì chọn một.
+Vậy bạn chọn số mấy?

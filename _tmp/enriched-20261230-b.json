@@ -1,0 +1,483 @@
+{
+ "request": "Lô 10 đề tài thứ tư ngày 30/12/2026, đăng 30/12/2026 đến đầu tháng 2/2027, tất cả kiểu mix (skill 2.2)",
+ "improvements": [
+  "Kiểu mix 'tất cả 19 kiểu', không hỏi lại",
+  "Collect 20261230-050415: ứng viên toàn tin báo, nhiễu, không đề nào dùng được",
+  "Chưa tìm được tin pháp luật hoặc lừa đảo mới đáng đề xuất; nhóm này để trống lô tư",
+  "Pitch drop: chỉ có số liệu UQ đến 2014, thiếu tình trạng hiện nay",
+  "Metropolis: mới đọc trang của thành phố Wiesbaden, chưa có bài phim học",
+  "Thiếu số đo quan tâm thật cho đề tài ngoài Việt Nam"
+ ],
+ "topics": [
+  {
+   "name": "Thí nghiệm nhựa đường nhỏ giọt: 100 năm chờ mà chưa ai thấy giọt nào rơi",
+   "summary": "UQ (10/11/2014): Giáo sư Thomas Parnell dựng thí nghiệm năm 1927, bắt đầu chảy tháng 10/1930; giọt 1 rơi sau 8 năm, giọt 7 tháng 7/1988, giọt 8 hơn 12 năm; Guinness công nhận là thí nghiệm phòng lab chạy lâu nhất; chưa ai chứng kiến một giọt rơi. Mốc 100 năm theo Prime Curios (2027). Tình trạng sau 2014 chưa kiểm.",
+   "pillar": "Chuyện lạ và kỷ lục",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Chờ lâu mà không thấy gì, rất đời",
+   "reason": "Mốc 100 năm 2027; kho chưa có chuyện thí nghiệm",
+   "hook": "Có một thí nghiệm bắt đầu từ 1927 và đến nay vẫn chưa ai nhìn thấy kết quả.",
+   "angle": "Chơi chữ 'chờ' (chờ giọt rơi, chờ ai đó trả lời) rồi lật về chuyện camera bắt hình năm 2012; chỉ dùng số liệu của UQ đến 2014, không nói tình trạng hiện nay",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Explainer: the pitch drop experiment - UQ",
+     "url": "https://news.uq.edu.au/2014-11-10-explainer-pitch-drop-experiment",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Chuyện lạ, dễ chia sẻ"
+    },
+    "emotion": {
+     "score": 64,
+     "basis": "inference",
+     "reason": "Tò mò, bật cười"
+    },
+    "fit": {
+     "score": 76,
+     "basis": "inference",
+     "reason": "Một cái phễu và giọt nhựa, hợp hình khối"
+    },
+    "production": {
+     "score": 90,
+     "basis": "inference",
+     "reason": "Rất ít hình"
+    }
+   }
+  },
+  {
+   "name": "2027 là số nguyên tố: năm chỉ chia hết cho 1 và chính nó",
+   "summary": "Prime Curios (t5k.org): 2027 là số nguyên tố, là năm đầu tiên của thế kỷ 21 là 'số nguyên tố an toàn', cặp sinh đôi nguyên tố với 2029. Lịch: 1/1/2027 là thứ Sáu, năm không nhuận theo nhiều nguồn tìm kiếm.",
+   "pillar": "Đố vui và 'bạn chọn gì'",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích chơi chữ con số đầu năm",
+   "reason": "Đầu năm, ai cũng gửi 'chúc năm mới' nhưng ít ai thử chia 2027",
+   "hook": "Năm 2027 chỉ chia hết cho 1 và chính nó. Bạn thử chia xem.",
+   "angle": "Đố vui: thử chia 2027 cho 3, 7, 11; chơi chữ 'năm không chia sẻ được cho ai'; nguồn là trang cộng đồng, không dùng khẳng định ngoài tính toán kiểm được",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Prime Curios! 2027",
+     "url": "https://t5k.org/curios/page.php/2027.html",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Trò thử đầu năm"
+    },
+    "emotion": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Vui nhẹ"
+    },
+    "fit": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Kiểu đố vui"
+    },
+    "production": {
+     "score": 92,
+     "basis": "inference",
+     "reason": "Con số lớn trên hình khối"
+    }
+   }
+  },
+  {
+   "name": "Lễ trưởng thành ở Nhật: 18 tuổi thành người lớn, nhưng vẫn chờ đến 20 mới được uống",
+   "summary": "Nippon.com (10/1/2026): Coming of Age Day là thứ Hai thứ hai của tháng 1 (11/1/2027); từ 1/4/2022 tuổi trưởng thành là 18 (kết hôn không cần cha mẹ, ký hợp đồng) nhưng uống rượu, hút thuốc và cá cược công vẫn từ 20; nhiều nơi vẫn tổ chức lễ cho người 20 tuổi.",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Khán giả 18+ tò mò: ở tuổi nào mình được gọi là người lớn",
+   "reason": "Dịp 11/1; kho chưa có chuyện tuổi trưởng thành",
+   "hook": "18 tuổi ở Nhật là người lớn nhưng chưa được uống một ly.",
+   "angle": "Chơi chữ 'người lớn' hai nghĩa rồi lật về ranh giới pháp lý; không so Việt Nam nếu chưa có nguồn",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Coming of Age Day - Nippon.com",
+     "url": "https://www.nippon.com/en/articles/-/16806",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Gợi so với tuổi mình"
+    },
+    "emotion": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Bất ngờ nhẹ"
+    },
+    "fit": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Kiểu văn hóa thế giới"
+    },
+    "production": {
+     "score": 82,
+     "basis": "inference",
+     "reason": "Kimono và số 18, 20 hình khối"
+    }
+   }
+  },
+  {
+   "name": "Tuổi Hàn Quốc: một đêm giao thừa bỗng nhỏ đi một đến hai tuổi",
+   "summary": "Al Jazeera (28/6/2023): theo 'tuổi Hàn' bé mới sinh một tuổi và mỗi 1/1 cộng thêm một tuổi, nên bé sinh ngày 31/12 sang 1/1 là hai tuổi; luật có hiệu lực 28/6/2023 chuyển sang tuổi quốc tế cho hành chính; nhiều quy định như nghĩa vụ quân sự, học đường giữ cách tính hỗn hợp; ngoài đời nhiều người vẫn dùng cách cũ.",
+   "pillar": "Ngôn ngữ, tiếng lóng",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Sang năm mới ai cũng ngại thêm một tuổi",
+   "reason": "Mốc 1/1; dịp ngại thêm tuổi",
+   "hook": "Ở một nước, sáng 1/1 bạn già thêm một tuổi dù sinh nhật còn xa.",
+   "angle": "Chơi chữ 'thêm tuổi' rồi lật về luật 2023; ghi rõ chỉ là cách tính chính thức, không nói người Hàn hết dùng; không so với 'tuổi mụ' Việt Nam khi chưa có nguồn",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Why are South Koreans suddenly younger? - Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2023/6/28/why-are-south-koreans-one-year-younger-today",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Đúng nỗi ngại tuổi đầu năm"
+    },
+    "emotion": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Bất ngờ, hài"
+    },
+    "fit": {
+     "score": 74,
+     "basis": "inference",
+     "reason": "Kiểu ngôn ngữ và hai nghĩa"
+    },
+    "production": {
+     "score": 86,
+     "basis": "inference",
+     "reason": "Hai chiếc bánh sinh nhật"
+    }
+   }
+  },
+  {
+   "name": "CES 60 tuổi: lần đầu năm 1967 có 117 gian hàng và toàn TV màu",
+   "summary": "CTA (26/6/2017): CES đầu tiên 25-28/6/1967 ở New York, khoảng 17.500 người, 117 gian hàng, hơn 10.000 sản phẩm; ngành điện tử tiêu dùng 8 tỷ USD/năm; TV màu là sản phẩm chính. Số gian hàng khác nhau giữa nguồn (200, 250). CES 2027 diễn ra 6-9/1/2027 ở Las Vegas theo CTA.",
+   "pillar": "Công nghệ và AI đời thường",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích so đồ công nghệ xưa nay",
+   "reason": "Mốc 60 năm; CES 6-9/1/2027",
+   "hook": "Hồi 1967, thứ mọi người chen nhau xem là cái TV có màu.",
+   "angle": "Chơi chữ 'màu' rồi lật về robot ở CES nay; ghi 'theo CTA 117 gian hàng', nguồn khác ghi khác",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Happy Birthday CES! - CTA",
+     "url": "https://www.cta.tech/articles/happy-birthday-ces/",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 64,
+     "basis": "inference",
+     "reason": "Mốc công nghệ"
+    },
+    "emotion": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Hoài niệm"
+    },
+    "fit": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Kiểu công nghệ xưa nay"
+    },
+    "production": {
+     "score": 84,
+     "basis": "inference",
+     "reason": "TV hình khối"
+    }
+   }
+  },
+  {
+   "name": "Metropolis 100 tuổi: bộ phim câm có thành phố tương lai ra mắt 10/1/1927",
+   "summary": "Wiesbaden (thành phố): ngày 10/1/1927 phim câm Metropolis của Fritz Lang công chiếu ở Berlin; được coi là cột mốc của phim khoa học viễn tưởng; năm 2027 có nhiều sự kiện kỷ niệm, bản phục chế 4K. Kết quả tìm kiếm nói phim bị cắt ngắn ba tuần sau (chưa mở nguồn).",
+   "pillar": "Phim, game, âm nhạc",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích chuyện phim cũ có ảnh hưởng đến phim nay",
+   "reason": "Mốc 100 năm 10/1/2027",
+   "hook": "Năm 1927 có người vẽ một thành phố tương lai, và nó giống thành phố bạn đang ở.",
+   "angle": "Chỉ dùng sự kiện, không dùng hình hay clip phim; không đánh giá, chỉ kể chuyện ra mắt",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "100 Years of Metropolis - Wiesbaden",
+     "url": "https://www.wiesbaden.de/en/kultur/kultur-erleben/film/100-jahre-metropolis",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 58,
+     "basis": "inference",
+     "reason": "Mốc kỷ niệm"
+    },
+    "emotion": {
+     "score": 54,
+     "basis": "inference",
+     "reason": "Tò mò"
+    },
+    "fit": {
+     "score": 60,
+     "basis": "inference",
+     "reason": "Không dùng hình phim nên hơi khó kể"
+    },
+    "production": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Cần vẽ thành phố hình khối"
+    }
+   }
+  },
+  {
+   "name": "Nghịch lý kỳ nghỉ: đi chơi thấy trôi nhanh, nhớ lại thì dài",
+   "summary": "The Marginalian (2013) tóm tắt sách Time Warped của Claudia Hammond: 'Holiday Paradox', nghỉ tốt trôi qua nhanh nhưng nhớ lại dài vì thời gian được nhìn theo hai cách (tiến tới và nhìn lại); mới lạ làm hai cách này lệch nhau. Tóm tắt từ sách, chưa mở nghiên cứu gốc.",
+   "pillar": "Tâm lý hài",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Kỳ nghỉ Tết trôi nhanh, ai cũng than",
+   "reason": "Dịp nghỉ Tết (4-10/2/2027); khác video 78",
+   "hook": "Kỳ nghỉ vừa trôi nhanh vừa dài. Cả hai đều đúng.",
+   "angle": "Chơi chữ 'ngắn mà dài' rồi giải bằng hai đồng hồ trong đầu; không khẳng định số '6-9 điều mỗi ngày' khi chưa mở nguồn",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Why Time Slows Down... - The Marginalian",
+     "url": "https://www.themarginalian.org/2013/07/15/time-warped-claudia-hammond/",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 74,
+     "basis": "inference",
+     "reason": "Đúng cảm giác Tết"
+    },
+    "emotion": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Đồng cảm"
+    },
+    "fit": {
+     "score": 78,
+     "basis": "inference",
+     "reason": "Kiểu tâm lý hài"
+    },
+    "production": {
+     "score": 86,
+     "basis": "inference",
+     "reason": "Hai đồng hồ"
+    }
+   }
+  },
+  {
+   "name": "Auld Lang Syne: bài hát chia tay lại là bài về hội ngộ",
+   "summary": "OUPblog (25/1/2016, Robert P. Irvine): 'Auld Lang Syne' dịch gần là 'những ngày đã qua'; bài hát thường được hát giao thừa, Burns Night và đám cưới; đầy đủ lời bài là về hội ngộ chứ không phải chia tay; Burns có bài chia tay khác. Ngày giao thừa dương lịch 31/12.",
+   "pillar": "Lịch sử kể hài",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Ai cũng hát mà không hiểu lời",
+   "reason": "Giao thừa dương lịch; nối tiếp video 120 (Burns Night)",
+   "hook": "Cả thế giới hát bài này để chia tay. Nhưng lời bài là hẹn gặp lại.",
+   "angle": "Cú lật 'chia tay hay gặp lại'; dùng đoạn dịch tự viết, không trích lời bài hát có bản quyền hay bản thu",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "The truth about Auld Lang Syne - OUPblog",
+     "url": "https://blog.oup.com/2016/01/auld-lang-syne-meaning/",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 64,
+     "basis": "inference",
+     "reason": "Hợp giao thừa"
+    },
+    "emotion": {
+     "score": 66,
+     "basis": "inference",
+     "reason": "Dịu và bất ngờ"
+    },
+    "fit": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Kiểu lịch sử và ngôn ngữ"
+    },
+    "production": {
+     "score": 80,
+     "basis": "inference",
+     "reason": "Hình khối vòng tròn nắm tay"
+    }
+   }
+  },
+  {
+   "name": "Xông đất: người đầu tiên bước vào nhà là ai? Có nhà tự ra khỏi cửa rồi vào lại",
+   "summary": "Tuổi Trẻ (17/2/2026): xông đất là phong tục lâu đời, quan niệm người đầu tiên vào nhà sau giao thừa mang vía cả năm; nhiều nhà giản lược: chủ nhà ra khỏi cửa trước giao thừa rồi vào lại, hoặc mở cửa cho trẻ nhỏ; có nhà chọn tuổi hợp, có nhà chỉ cần người mình quý. Chỉ một bài báo, không có nguồn gốc lịch sử.",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Tết về, ai cũng có chuyện xông đất",
+   "reason": "Giao thừa 5/2 và mùng 1 6/2/2027; khác video 104 và 105",
+   "hook": "Có nhà chọn người xông đất kỹ hơn chọn người yêu. Có nhà thì tự ra cửa rồi vào lại.",
+   "angle": "Hài về chọn người 'bước chân đầu năm'; không dẫn lời người trong bài, không nói tuổi nào hợp; ghi là quan niệm dân gian",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Xông đất, khi một bước chân mở lối - Tuổi Trẻ",
+     "url": "https://tuoitre.vn/xong-dat-khi-mot-buoc-chan-mo-loi-cho-ca-nam-dai-20260128111141914.htm",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 72,
+     "basis": "inference",
+     "reason": "Gần gũi, dễ chia sẻ ngay Tết"
+    },
+    "emotion": {
+     "score": 68,
+     "basis": "inference",
+     "reason": "Vui"
+    },
+    "fit": {
+     "score": 74,
+     "basis": "inference",
+     "reason": "Kiểu văn hóa, không tử vi"
+    },
+    "production": {
+     "score": 88,
+     "basis": "inference",
+     "reason": "Cái cổng và bước chân"
+    }
+   }
+  },
+  {
+   "name": "Trăng sói 22/1: trăng tròn gần nhất năm 2027, mọc lúc bảy giờ tối giờ Việt Nam",
+   "summary": "Star Walk (30/11/2026): trăng tròn tháng 1/2027 vào 22/1 lúc 12:17 UTC (19:17 giờ Việt Nam), là trăng tròn gần nhất năm và là siêu trăng đầu tiên trong hai lần; gần Sao Hỏa, Sao Mộc, sao Regulus và Pollux. Tên Wolf Moon theo truyền thống phương Tây.",
+   "pillar": "Khoa học và sức khỏe",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Ngắm trăng là thú chung, hợp đăng trước Tết",
+   "reason": "Dịp 22/1; tiếp nối video 75 (siêu trăng 24/12) và 109 (Galileo)",
+   "hook": "Tháng này trăng tròn gần Trái Đất nhất cả năm, và nó mọc ngay giờ tan ca.",
+   "angle": "Hook 'trăng sói' và mẹo ngắm lúc mọc; không hứa 'trăng to gấp bao nhiêu' nếu chưa có số từ nguồn gốc; ghi 12:17 UTC đổi sang giờ Việt Nam",
+   "format": "Video dọc 2 phút",
+   "platforms": [
+    "TikTok",
+    "Facebook",
+    "YouTube Shorts"
+   ],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {
+     "title": "Full Moon in January 2027: Wolf Supermoon - Star Walk",
+     "url": "https://starwalk.space/en/news/full-moon-january",
+     "collectedAt": "2026-12-30T06:00:00Z"
+    }
+   ],
+   "criteria": {
+    "engagement": {
+     "score": 64,
+     "basis": "inference",
+     "reason": "Hợp dịp, nhưng gần video 75"
+    },
+    "emotion": {
+     "score": 62,
+     "basis": "inference",
+     "reason": "Đẹp"
+    },
+    "fit": {
+     "score": 70,
+     "basis": "inference",
+     "reason": "Kiểu thiên văn đời thường"
+    },
+    "production": {
+     "score": 88,
+     "basis": "inference",
+     "reason": "Mặt trăng hình tròn"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+Năm hai nghìn không trăm hai mươi bảy là một số nguyên tố.
+Nghĩa là nó không chia hết cho số nào, ngoài một và chính nó.
+Nghe hơi cô đơn, nhưng đừng lo, nó có bạn đồng hành.
+Chút nữa mình sẽ kể.
+Trước hết, làm sao biết chắc?
+Bạn thử chia xem.
+Hai nghìn không trăm hai mươi bảy chia cho hai thì dư một, vì nó là số lẻ.
+Chia cho ba thì dư hai.
+Chia cho năm thì dư hai.
+Chia cho bảy thì dư bốn.
+Chia cho mười một thì dư ba.
+Chia cho mười ba thì dư mười hai.
+Chưa ra số nào chia hết cả.
+Vậy phải thử đến bao giờ mới dừng?
+Mẹo là thế này.
+Bốn mươi lăm nhân bốn mươi lăm bằng hai nghìn không trăm hai mươi lăm, còn bốn mươi sáu nhân bốn mươi sáu là hơn hai nghìn.
+Nếu một số lớn hơn bị phá ra thành hai thừa số, ít nhất một thừa số phải nhỏ hơn hoặc bằng bốn mươi lăm.
+Nên chỉ cần thử các số nguyên tố đến bốn mươi ba.
+Thử hết, không có số nào chia hết.
+Vậy là nó nguyên tố, và bạn vừa tự kiểm tra bằng tay.
+Lần gần nhất có năm nguyên tố là năm hai nghìn không trăm mười bảy.
+Năm nguyên tố kế tiếp sau đó là hai nghìn không trăm hai mươi chín.
+Hai số nguyên tố chỉ cách nhau hai đơn vị gọi là cặp sinh đôi nguyên tố.
+Hai nghìn không trăm hai mươi bảy và hai nghìn không trăm hai mươi chín là một cặp như thế.
+Vậy là nó không cô đơn như mình nói ban đầu.
+Còn một đặc điểm nữa.
+Nếu lấy hai nghìn không trăm hai mươi bảy trừ một rồi chia đôi, ra một nghìn không trăm mười ba, và đó cũng là số nguyên tố.
+Số có tính chất đó gọi là số nguyên tố an toàn.
+Theo trang Prime Curios, đây là số nguyên tố an toàn đầu tiên của thế kỷ hai mươi mốt, và mình đã tự kiểm lại.
+Vậy theo bạn, đến năm nào bạn mới lại thấy một năm nguyên tố, và còn đủ kiên nhẫn để thử chia không?

@@ -69,3 +69,89 @@ Hài, tò mò. Hình: chiếc xe nhìn ngang với 4 bánh chính và một lố
 
 ## 114-blue-monday-ngay-buon-nhat-do-cong-ty-du-lich-bia (key 0.8, slug blue-monday)
 Giải ảo nhẹ nhàng, không thuyết giáo. Hình: tờ lịch tháng Một khoanh thứ Hai thứ ba (18), máy tính công thức với các mục (thời tiết, nợ, lương, động lực...), vé máy bay/va li cách điệu cho công ty du lịch (không logo), dấu "?" khi nói đo cả hành tinh, biểu đồ tuần với điểm thấp giữa tuần (không số liệu), ánh sáng ngắn ngày tháng Một, kết cảnh nhắn tin cho một người. KHÔNG nêu tên người/công ty/bác sĩ, không cảnh bệnh, không kết luận y khoa. Nhãn "Medical News Today" cỡ >= 50. Thumbnail: "NGÀY BUỒN NHẤT?".
+
+# Bổ sung (27/12, đợt 115-124): KIỂU HÌNH D bắt buộc như đoạn "Bổ sung (26/12...)". Mỗi video chỉ dùng số/ngày có trong script.txt; nhãn nguồn cỡ >= 50; không logo, không thương hiệu, không người thật.
+## 115-2016-noi-chuyen-voi-2026 (key 0.9, slug hai-chiec-ghe)
+Hoài niệm + hài. Hình: hai chiếc ghế đối diện (trái "2016", phải "2026"), hai Tí (một Tí có thể đổi màu áo/tóc dày hơn để phân biệt), ba thẻ chủ đề (CÔNG VIỆC, TÌNH YÊU, GIA ĐÌNH), bong bóng hỏi/đáp, camera điện thoại quay, cuốn lịch 2016→2026; câu "ví dụ do mình tự nghĩ" hiện nhỏ (>=50). Nhãn "báo Tuổi Trẻ". Kết: một ghế trống thứ ba hoặc hai Tí nhìn nhau. Thumbnail: "2016 HỎI 2026".
+## 116-dich-cabin-cau-noi-vong-cua-sep (key 1.1, slug dich-cabin)
+Hài công sở. Hình: buồng kính phiên dịch (cabin) có tai nghe, khung chat nhóm với bong bóng thoại, ba câu nói công sở mỗi câu một thẻ hai nghĩa (nghĩa thường / nghĩa dịch cabin), "DỰ ÁN MA" bằng bóng mờ, "Ủ TÊ" bằng cốc đá/bình chườm. Không mặt sếp (bóng người). Ghi "ví dụ" cho ba câu. Nhãn "báo Tuổi Trẻ". Thumbnail: "DỊCH CABIN".
+## 117-muc-tieu-nam-moi-thich-moi-giu-lau (key 0.8, slug muc-tieu-vui)
+Tâm lý nhẹ, giải thích. Hình: tờ lịch năm mới, hai mục tiêu (cái "QUAN TRỌNG" nặng như tảng đá, cái "THÚ VỊ" nhẹ như bóng bay), 2.000 người (hình khối), biểu đồ cột 2 nhóm không số, thí nghiệm ứng dụng bằng điện thoại (hai nhóm), đường chạy với quán cà phê cuối đường. Nhãn "Đại học Cornell". KHÔNG nêu tỷ lệ 80%. Thumbnail: "VUI HAY QUAN TRỌNG?".
+## 118-nguoi-keo-xa-12345-lan-trong-24-gio (key 1.0, slug keo-xa)
+Ngạc nhiên, ngưỡng mộ. Hình: thanh xà, bộ đếm "12.345", đồng hồ 24 giờ, Tí kéo xà mười cái (nhỏ) so với cột đếm khổng lồ, ba thẻ "KỶ LUẬT / NIỀM TIN / MỘT ĐỘI", nhóm người đứng sau (hình khối). Không nêu tên người, không logo Guinness: chỉ ghi chữ "Guinness World Records" (nhãn nguồn). Không khuyên tập, không cơ bắp phóng đại. Thumbnail: "12.345 LẦN".
+## 119-ong-cong-ong-tao-ca-chep-cho-ai-len-troi (key 0.9, slug ong-cong-ong-tao)
+Dân gian, ấm. Hình: ba vị (một bà hai ông) cách điệu bằng hình khối, bếp lửa, đất (thổ công), cá chép đỏ chở người nhỏ bay lên mây, tờ lịch "30/1/2027", cuốn sổ ghi việc thiện ác, mâm cúng đơn giản (trà, hoa quả, bánh kẹo). Không chữ "giờ đẹp". Nhãn "Báo Đầu tư". Thumbnail: "CÁ CHÉP CHỞ AI?".
+## 120-burns-night-bua-tiec-tho-va-mon-ruot-cuu (key 1.1, slug burns-night)
+Văn hóa, hài. Hình: bàn tiệc, đĩa bạc có món haggis (hình khối nâu tròn), tờ thơ đọc cho món ăn, dao nghi lễ, người thổi kèn túi (hình khối), chín người bạn quanh bàn, nhà tranh Alloway, tờ lịch 25 tháng Một. Không hình rượu/ly. Nhãn "Đại học Stirling". Thumbnail: "ĐỌC THƠ CHO MÓN ĂN".
+## 121-wikipedia-25-tuoi-phuong-an-du-phong (key 1.0, slug wikipedia-25)
+Hình: cuốn bách khoa dày duyệt bởi chuyên gia (Nupedia) và cuốn nhỏ "dự án phụ" lớn dần thành chồng sách khổng lồ; số 25 và "15/1/2001"; hình quả địa cầu ghép mảnh. Không logo Wikipedia thật (vẽ quả cầu ghép mảnh chung chung). Nhãn "theo chính trang Wikipedia". Thumbnail: "PHƯƠNG ÁN DỰ PHÒNG".
+## 122-79-hay-51-hai-khao-sat-chi-tieu-tet (key 0.9, slug hai-khao-sat)
+Hình: hai nhóm người hai bên, hai thanh 79% và 51% (không vẽ thành "so sánh bằng nhau"), cỡ mẫu 2.938 và 1.319 bằng thẻ, bao lì xì/giỏ quà Tết, chữ "KHÔNG ĐẠI DIỆN", "KHÔNG SO TRỰC TIẾP". Nhãn "Tạp chí Tiếp thị & Gia đình". Không số 148.200 tỷ. Thumbnail: "79% HAY 51%?".
+## 123-mung-1-tet-nhat-thuc-hinh-khuyen-nam-my (key 0.8, slug nhat-thuc-tet)
+Hình: Trái Đất (nửa sáng nửa tối), Mặt Trời, Mặt Trăng che gần hết thành vòng khuyên, bóng đi qua nam Thái Bình Dương và nam Nam Mỹ (bản đồ cách điệu bằng khối), Việt Nam đánh dấu ở nửa tối, tờ lịch mùng 1 Tết. Nhãn "NASA". Chỉ dùng số trong script. Thumbnail: "MẶT TRỜI ĐEO NHẪN".
+## 124-con-tau-cua-theseus-doi-het-van-con-la-tau-cu (key 0.9, slug tau-theseus)
+Hình: hai con tàu cạnh nhau (một tàu thay ván dần, một tàu dựng từ ván cũ), ván mới ván cũ đổi màu, hai nút chọn trái phải, Tí và thói quen cũ đổi dần. Không có đáp án; kết bằng câu hỏi. Nhãn "Plutarch" khi script nhắc. Thumbnail: "TÀU NÀO LÀ THẬT?".
+
+# Bổ sung (30/12, đợt 125-134): KIỂU HÌNH D bắt buộc như đoạn "Bổ sung (26/12...)". Mỗi video chỉ dùng số/ngày có trong script.txt; nhãn nguồn cỡ >= 50; không logo, không thương hiệu, không người thật. Kịch bản đã duyệt, giọng đã tạo (đừng tạo lại, đừng sửa lời). Mỗi chữ số phụ đề dùng "numbers" trong video.json; thêm "stop".
+## 125-banh-vua-6-1-cat-trung-hat-dau-la-may (key 1.0, slug banh-vua)
+Văn hóa, hài nhẹ. Hình: chiếc bánh tròn ngàn lớp cắt miếng, vật nhỏ (hạt đậu/tượng sứ) lộ ra, vương miện giấy, đứa nhỏ chui gầm bàn gọi tên miếng, hai chiếc bánh (ngàn lớp và vương miện trái cây ở miền nam), chiếc cốc "một vòng đồ uống" khi vua đãi cả bàn, tờ lịch 6/1, răng đau (vui). Không hình tôn giáo chi tiết. Nhãn "Wikipedia", "trang ẩm thực Paris". Thumbnail: "CẮN TRÚNG LÀ MAY?".
+## 126-meo-donut-diec-ma-keu-to-nhat-the-gioi (key 1.1, slug meo-donut)
+Chuyện lạ, hài. Hình: mèo Siberia (hình khối) há miệng kêu, máy hút bụi để so sánh, thanh đo decibel với vạch 80 và 82,7, tai mèo có vạch gạch (không vẽ khuyết tật như trò đùa), cảnh người đo ra về rồi chủ thu âm, bàn giám khảo. Không tên chủ, không logo Guinness: chỉ chữ "Guinness" làm nhãn nguồn. Nhãn "VnExpress (theo BBC)". Thumbnail: "ĐIẾC MÀ KÊU TO NHẤT".
+## 127-li-xi-truyen-thuyet-quy-sui (key 0.85, slug quy-sui)
+Dân gian, hơi kể chuyện. Hình: quỷ hoạt hình dễ thương nhưng đủ sợ (sừng, vảy, mắt xanh), trẻ nhỏ ngủ, phụ huynh canh thức, bao đỏ có đồng tiền, ánh trăng phản chiếu vào mắt quỷ, tám vị tiên hóa thành đồng tiền, cầu "áp tuế tiền". Không máu, không tả trẻ bị tổn thương nặng. Nói "truyền thuyết" ở nhãn. Nhãn "Truyện dân gian (UCSD)". Thumbnail: "QUỶ TÊN LÀ NĂM".
+## 128-nam-mui-viet-nam-goi-de-nhat-goi-cuu (key 1.15, slug nam-mui)
+Ngôn ngữ, hài. Hình: một chữ hán 羊 lớn ở giữa, hai con vật (dê và cừu) cùng đứng sau chữ, bản đồ cách điệu bốn nước (Việt, Nhật, Hàn, Mông Cổ) mỗi nước một con, đường chia nam bắc Trung Quốc (dê/cừu), tấm thiệp Tết. Không nói tính cách, không số. Nhãn "Wikipedia". Thumbnail: "DÊ HAY CỪU?".
+## 129-sao-moc-sang-nhat-dem-10-va-11-2 (key 0.95, slug sao-moc)
+Thiên văn, giải thích. Hình: Mặt Trời, Trái Đất, sao Mộc trên một đường thẳng, hai xe máy (Trái Đất vượt sao Mộc, "tụt lại"), mũi tên đi lùi giữa các sao, chòm sư tử cách điệu, ống nhòm với đĩa sáng và vệ tinh nhỏ, lịch 10/2 và 11/2 (mùng 5, mùng 6). Không nói giờ phút. Nhãn "in-the-sky.org". Thumbnail: "HÀNH TINH ĐI LÙI?".
+## 130-valentine-14-2-ba-ong-thanh-cung-ten (key 1.2, slug valentine)
+Văn hóa, hài nhẹ. Hình: ba tấm thẻ tên cùng "VALENTINE", ba cô lớp học tên Minh, thư trong tù (cửa sổ có song nhỏ, không bạo lực), lá thư ký "Từ Valentine của bạn", lịch 14/2 và 15/2, hai ô giả thuyết, dấu hỏi lớn. Không cảnh xử tử, không đùa việc bị xử tử. Nhãn "History.com". Thumbnail: "BA ÔNG, MỘT TÊN".
+## 131-14-2-1876-hai-nguoi-nop-giay-cho-cai-dien-thoai (key 0.8, slug hai-to-giay)
+Lịch sử, kịch tính nhẹ. Hình: văn phòng sáng chế (quầy, dấu đóng), hai tờ giấy (một ghi "CAVEAT = GIỮ CHỖ", một "ĐƠN SÁNG CHẾ"), lịch 11/2, 14/2, 19/2, 7/3, 10/3, đồng hồ "hai giờ" có dấu hỏi, sơ đồ điện thoại cách điệu, hai nhân vật bóng người (không chân dung thật). Ghi "còn tranh cãi". Nhãn "Wikipedia". Thumbnail: "HAI TỜ GIẤY, MỘT NGÀY".
+## 132-di-lam-lai-sau-tet-ky-nghi-nap-pin-giu-duoc-bao-lau (key 1.05, slug pin-ky-nghi)
+Tâm lý nhẹ, hài. Hình: cục pin lớn đầy, tụt dần theo từng ngày, tờ lịch nghỉ Tết (4-10/2, đi làm lại 11/2), chiếc điện thoại sạc, ba thẻ giới hạn (không có đối chứng, nhiều người bỏ cuộc, kỳ nghỉ hè), ba gợi ý. Không số phần trăm. Nhãn "Scientific American (2013)". Thumbnail: "PIN TỤT SAU TẾT".
+## 133-doan-so-bang-2-3-trung-binh (key 1.25, slug hai-phan-ba)
+Đố vui, tự nhiên. Hình: thanh số 0-100, bậc thang đi xuống 50→33→22→15→10→7 và dấu "0" ở đáy, đám đông nhỏ hình khối đoán, công thức hai phần ba, hai thẻ "NGHĨ SÂU" và "NGHĨ NÔNG", câu "chọn 0 thua?" . Nhãn "Wikipedia". Thumbnail: "CHỌN SỐ MẤY?". Giữ số ví dụ là chữ số trên hình nếu có trong script.
+## 134-than-lan-bom-uc-ngu-300-giac-moi-dem (key 0.9, slug than-lan-bom)
+Khoa học, hài. Hình: thằn lằn bờm (hình khối, bờm gai) nằm ngủ, thanh sóng não hai kiểu (sóng chậm / giống lúc thức), bộ đếm 300 so với 5-6, đồng hồ hai phút, bình melatonin trừu tượng (không hình thuốc), hai công tắc "NẰM XUỐNG" và "NÃO NGỦ". Không phẫu thuật, không lời khuyên. Nhãn "Viện Max Planck". Thumbnail: "300 GIẤC MỖI ĐÊM".
+
+# Bổ sung (30/12, đợt 135-154, lô 3 và lô 4): KIỂU HÌNH D bắt buộc như đoạn "Bổ sung (26/12...)". Mỗi video chỉ dùng số/ngày có trong script.txt; nhãn nguồn cỡ >= 50; không logo, không thương hiệu, không người thật (kể cả tranh, ảnh, chân dung, hình hay clip phim, nhạc, lời bài hát có bản quyền). Kịch bản đã duyệt, giọng đã tạo (đừng tạo lại, đừng sửa lời). Mỗi chữ số phụ đề dùng "numbers" trong video.json; thêm "stop". Chỉ vẽ cái script nói; không thêm số liệu, tên hay dữ kiện mới lên hình.
+## 135-auld-lang-syne-bai-chia-tay-la-bai-hen-gap-lai (key 0.95, slug auld-lang-syne)
+Văn hóa, ấm áp. Hình: vòng tròn người hình khối nắm tay, bắt chéo tay, đồng hồ đếm ngược giao thừa, bài hát năm đoạn (năm tờ giấy, hai tờ hay bị bỏ), cốc nâng ở quầy, hai người bạn cũ trên sườn đồi hái hoa cúc, tờ "CHÚC NGỦ NGON" (bài chia tay thật), người cầm bút lông (không chân dung). Không trích lời bài hát bằng chữ. Nhãn "Blog Oxford University Press". Thumbnail: "BÀI CHIA TAY HAY BÀI HẸN?".
+## 136-trai-dat-gan-mat-troi-nhat-giua-mua-dong (key 1.05, slug can-nhat)
+Thiên văn, giải thích. Hình: Mặt Trời, Trái Đất trên quỹ đạo gần tròn, mũi tên "3/1 · 09:33", người mặc áo ấm trước lò sưởi, Trái Đất nghiêng với hai bán cầu (Bắc lạnh, Nam hè đồ bơi), tia nắng chếch vs thẳng, lịch 5/7 (xa nhất). Không số km. Nhãn "Space.com", "Đài thiên văn Hải quân Hoa Kỳ". Thumbnail: "GẦN NHẤT MÀ VẪN LẠNH".
+## 137-tuoi-han-quoc-sang-1-1-ban-gia-them-mot-tuoi (key 0.9, slug tuoi-han)
+Văn hóa, hài nhẹ. Hình: em bé "1 TUỔI" ngay khi sinh, tờ lịch 31/12 sang 1/1 (bé thành hai tuổi), ba bảng tuổi (quốc tế / pha trộn / truyền thống: 19 / 20 / 21), giấy tờ hành chính đóng dấu, hai bạn học cùng lớp không dùng kính ngữ. Không cờ, không người thật. Nhãn "Al Jazeera". Thumbnail: "SÁNG 1/1 GIÀ THÊM TUỔI".
+## 138-nam-2027-la-so-nguyen-to-tu-thu-chia-la-biet (key 1.2, slug nguyen-to)
+Đố vui toán, tự nhiên. Hình: chữ 2027 lớn, các phép chia với số dư (3 dư 2, 5 dư 2, 7 dư 4, 11 dư 3, 13 dư 12), ô vuông 45x45=2025 và 46x46 vượt, dãy năm nguyên tố 2017, 2027, 2029 (cặp sinh đôi), 1013 nhân đôi cộng một ra 2027, lịch năm. Đúng các số trong script. Nhãn "Prime Curios". Thumbnail: "2027 CHIA HẾT CHO AI?".
+## 139-cuoc-goi-xuyen-dai-tay-duong-tron-mot-tram-nam (key 1.1, slug goi-dai-tay-duong)
+Lịch sử công nghệ. Hình: bản đồ cách điệu hai bờ Đại Tây Dương, tàu rải cáp điện báo (1866), ống nghe điện thoại cổ hình khối, sóng vô tuyến bay qua biển, cáp dưới đáy biển (1956), bảng "36 kênh", bảng đếm 588 và 119, lịch 7/1. Hai nhân vật bóng người đóng vai chức danh (không tên, không chân dung). Nhãn "History", "Wikipedia". Thumbnail: "MỘT TRĂM NĂM TRƯỚC, MỘT CUỘC GỌI".
+## 140-ces-60-tuoi-nam-1967-thu-nong-nhat-la-tivi-co-mau (key 1.0, slug ces-1967)
+Lịch sử công nghệ, hài nhẹ. Hình: gian hàng triển lãm, tivi lớn hình khối chuyển từ đen trắng sang màu, tivi xách tay có quai (nhân vật xách nặng), bảng 117 gian hàng, 17.500 người, máy ghi băng cuộn, đầu quay đĩa. Không logo hãng. Nhãn "Hiệp hội Công nghệ Tiêu dùng". Thumbnail: "TIVI CÓ MÀU LÀ MỚI".
+## 141-tu-cua-nam-2026-tu-dien-cung-lo-ve-ai (key 0.85, slug tu-cua-nam)
+Ngôn ngữ, hài. Hình: bốn cuốn từ điển hình khối với bốn từ (SLOPAGANDA, MOGGING, MAXXING, HUMAN), máy phát ra giấy rác, hai nhân vật bóng so vóc dáng (mogging, không đùa giới tính), thanh "tối đa hóa" kéo dài, cốc ấm cúng thứ Sáu. Nhãn "Smithsonian". Thumbnail: "TỪ CỦA NĂM 2026".
+## 142-thuc-khuya-tra-thu-ban-dang-doi-lai-ngay-hom-nay (key 1.15, slug thuc-khuya)
+Tâm lý, hài nhẹ. Hình: đồng hồ khuya, nhân vật nằm giường với màn hình sáng, "NGÀY HÔM NAY" bị kéo đi (công việc, gia đình), hai cột giờ ngủ (ít hơn 50-60 phút), cuối tuần dậy muộn rồi tối chủ nhật không ngủ được, thẻ "280 người, 79% là nữ". Không chẩn đoán, không đùa trên người bệnh. Nhãn "Harvard Health". Thumbnail: "ĐÒI LẠI NGÀY HÔM NAY".
+## 143-chiec-dien-thoai-cam-ung-20-tuoi-di-truoc-nam-nam (key 1.25, slug dien-thoai-2007)
+Lịch sử công nghệ, hài nhẹ. Hình: sân khấu với chiếc điện thoại hình khối chữ nhật bo góc (KHÔNG giống mẫu có thương hiệu, không quả táo), hàng người xếp trước cửa hàng, bảng giá 499 và 599, "4 GB" và ảnh bữa sáng, mốc 2007, 2008, 2012. Không người thật, không logo. Nhãn "History". Thumbnail: "ĐI TRƯỚC NĂM NĂM?".
+## 144-o-nhat-ban-co-the-la-nguoi-lon-ma-chua-duoc-uong-bia (key 0.8, slug thanh-nhan)
+Văn hóa, hài. Hình: thẻ "18" (ký hợp đồng, vay) và thẻ "20" (cốc bia, thuốc lá bị gạch), kimono và vest, vùng tuyết (nhân vật mặc kimono lội tuyết), lịch thứ Hai 11/1. Không nhắc nơi giải trí cụ thể. Nhãn "Nippon.com". Thumbnail: "18 NHƯNG CHƯA UỐNG BIA".
+## 145-metropolis-100-tuoi-bo-phim-tung-mat-mot-phan-tu (key 1.05, slug metropolis)
+Lịch sử điện ảnh. Hình: thành phố tương lai vẽ mới (tháp chồng nhiều tầng, bánh răng, hai tầng cách biệt), cuộn phim cắt mất một phần tư, ba âm bản (hai bị gạch), màn hình rạp phim câm (khung đen trắng tự vẽ, không dùng lại hình cảnh phim), mốc 10/1/1927, bản phục chế 4K. Không hình nhân vật trong phim. Nhãn "Wiesbaden", "Wikipedia". Thumbnail: "MẤT MỘT PHẦN TƯ".
+## 146-dai-han-20-1-tiet-ret-lon-do-mat-troi-dat-ten (key 0.95, slug dai-han)
+Văn hóa/thiên văn. Hình: vòng 24 tiết khí cách điệu, Mặt Trời trên đường hoàng đạo ở 300 độ và 315 độ (Lập xuân), tờ lịch 20/1 (13 tháng Chạp) và 3/2, 4/2, gió rét, người quấn áo, dọn nhà trước Tết. Không dự báo thời tiết, không số độ C. Nhãn "VTC News". Thumbnail: "RÉT LỚN DO MẶT TRỜI".
+## 147-trang-soi-22-1-tron-dung-ram-thang-chap (key 1.1, slug trang-soi)
+Thiên văn, nhẹ nhàng. Hình: trăng tròn lớn trên bầu trời đêm, bầy sói hình khối tru (nhưng chú thích "TRĂNG KHÔNG LÀM SÓI TRU"), tờ lịch 22/1, đồng hồ 19:17, chòm Cự Giải cách điệu, ba cái tên khác (Ở nhà, Lạnh, Săn gấu). Không số phần trăm to/sáng. Nhãn "Star Walk". Thumbnail: "TRĂNG SÓI TRÒN ĐÚNG RẰM".
+## 148-bertha-benz-chuyen-di-xa-dau-tien-cua-o-to-khong-bao-chong (key 1.0, slug bertha-benz)
+Lịch sử, hài nhẹ. Hình: chiếc xe ba bánh nan hoa dây thép (hình khối, không logo, không ngôi sao), động cơ ba phần tư mã lực vs một con ngựa, tờ bằng sáng chế số 37435, bản đồ cách điệu Mannheim-Pforzheim (180 km cả đi lẫn về), người phụ nữ và hai cậu con trai (hình khối, không chân dung), tờ giấy nhắn "không báo chồng" không vẽ mặt chồng. Ghi "nguồn của hãng". Nhãn "Trang lịch sử của hãng". Thumbnail: "KHÔNG BÁO CHỒNG".
+## 149-dry-january-mot-thang-khong-ruou-khoe-that-hay-chi-thay-khoe (key 0.9, slug dry-january)
+Sức khỏe, trung tính. Hình: lịch tháng 1 với ô gạch, cốc nước, hai thang đo ("TỰ THẤY" và "ĐO ĐƯỢC"), 16 nghiên cứu hơn 150.000 người, bản đồ nước Anh (chỉ Anh), một số ít người "bật lại". Không hình chai rượu hay say, không đùa người nghiện, không số cải thiện. Nhãn "Đại học Brown". Thumbnail: "KHỎE THẬT HAY THẤY KHỎE?".
+## 150-setsubun-3-2-nem-dau-vao-quy-va-co-chua-chi-moi-phuc (key 1.15, slug setsubun)
+Văn hóa, vui. Hình: người trong nhà đeo mặt nạ quỷ giấy bị ném đậu, chữ "QUỶ RA NGOÀI, PHÚC VÀO TRONG", đếm số đậu bằng tuổi, đầu cá mòi cắm cành ô rô ở cửa, cuộn sushi nguyên (ăn im lặng, miệng bịt), chùa không đuổi quỷ ("CHỈ MỜI PHÚC"), lịch 3/2. Nhãn "Nippon.com". Thumbnail: "NÉM ĐẬU ĐUỔI QUỶ".
+## 151-chunyun-cuoc-di-chuyen-lon-nhat-the-gioi-tet-2026-du-kien-9-5-ty-luot (key 0.85, slug chunyun)
+Xã hội, giải thích. Hình: dòng người kéo vali, tàu, máy bay, đường cao tốc (hình khối), bảng "TẾT 2026 · DỰ KIẾN" luôn hiện, 9,5 tỷ lượt đi / 40 ngày, "lượt không phải người", 1,01 tỷ (tàu đến 10/2), 16,32 triệu và 95 triệu (bay). Không bản đồ chính trị, không cờ. Nhãn "Reuters". Thumbnail: "9,5 TỶ LƯỢT ĐI (DỰ KIẾN)".
+## 152-xong-dat-ai-buoc-vao-nha-truoc-va-cach-tu-xong-nha (key 1.2, slug xong-dat)
+Dân gian, hài. Hình: cổng nhà, người đứng trước cửa chờ, bao lì xì, nhân vật bước ra rồi vào lại (tự xông nhà), cửa mở cho đứa nhỏ chạy vào, chung cư gõ cửa từng nhà, lịch giao thừa 5/2 và mùng một 6/2. Nói "quan niệm dân gian" ở nhãn. Không vẽ người thật, không nêu tuổi hợp. Nhãn "Tuổi Trẻ". Thumbnail: "AI BƯỚC VÀO TRƯỚC?".
+## 153-nghich-ly-ky-nghi-troi-nhanh-ma-nho-lai-thi-dai (key 1.0, slug nghich-ly-ky-nghi)
+Tâm lý, hài nhẹ. Hình: hai đồng hồ (lúc đang trải qua chạy nhanh, lúc nhớ lại dài), vali, bãi biển/núi hình khối, cột mốc quen thuộc (giờ làm, cuối tuần, giờ ngủ), kho ảnh "cột mốc ký ức" nhiều khi mới lạ, nhãn "ĐÂY LÀ SUY LUẬN CỦA VIDEO" ở đoạn kỳ nghỉ lặp lại. Không tên tác giả. Nhãn "The Marginalian (tóm tắt sách)". Thumbnail: "NHANH MÀ DÀI".
+## 154-thi-nghiem-giot-nhua-duong-chua-ai-thay-giot-nao-roi-den-2014 (key 1.1, slug giot-nhua-duong)
+Khoa học, hài. Hình: phễu thủy tinh với giọt nhựa đen kéo dài, đồng hồ/lịch nhảy (1927, 1930, 8 năm, 7-9 năm, 1979, 1988, hơn 12 năm), giọt thứ chín chạm giọt thứ tám, máy quay, tờ "ĐẾN 2014" luôn hiện, nhãn Guinness chỉ là chữ. Không tên người. Nhãn "Đại học Queensland (2014)". Thumbnail: "AI THẤY GIỌT RƠI?".

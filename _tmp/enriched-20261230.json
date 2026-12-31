@@ -1,0 +1,243 @@
+{
+  "request": "Lô 10 đề tài ngày 30/12/2026, đăng 30/12/2026 đến đầu tháng 2/2027, tất cả kiểu mix (skill 2.2)",
+  "improvements": [
+    "Kiểu mix chạy 'tất cả 19 kiểu', không hỏi lại (như lô 26/12 và 27/12)",
+    "Collect ngày 30/12 (phiên 20261230-041653): google-trends 10, vnexpress-rss 53, wikipedia-pageviews 40; youtube-rss và user-data bỏ qua; ứng viên gần như toàn tin báo, trang người thật và Wikipedia nhiễu, không đề nào dùng được làm căn cứ chọn",
+    "Bị chặn: earthsky.org từ chối kết nối, timeanddate (như trước); giờ cận nhật 2027 lấy từ kết quả tìm kiếm dẫn US Naval Observatory, chưa mở trang gốc",
+    "Trang HISTORY về cuộc gọi xuyên Đại Tây Dương chỉ có một đoạn ngắn nên đề này nguồn mỏng",
+    "Chưa có số liệu Chunyun 2027 (chưa công bố), chỉ có số liệu 2026 của Reuters",
+    "Thiếu số đo quan tâm thật cho các đề tài ngoài Việt Nam: cần nguồn Trends theo từ khóa để so"
+  ],
+  "topics": [
+    {
+      "name": "iPhone 20 tuổi: ba món 'cách mạng' mà hóa ra là một",
+      "summary": "HISTORY.com: ngày 9/1/2007 Steve Jobs giới thiệu iPhone tại Macworld ở San Francisco, gọi là sản phẩm 'đi trước năm năm'; bán ra ngày 29/6/2007; bản đầu 4GB giá 499 USD, 8GB giá 599 USD; đến tháng 11/2007 bán hơn 1,4 triệu máy; App Store mở 7/2008.",
+      "pillar": "Công nghệ và AI đời thường",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Ai cũng cầm điện thoại cả ngày nhưng ít người nhớ trước đó điện thoại ra sao",
+      "reason": "Đúng mốc 20 năm 9/1/2027; kho chưa có chuyện điện thoại",
+      "hook": "Năm 2007 có người đứng trên sân khấu nói giới thiệu ba món: một máy nghe nhạc, một điện thoại và một thiết bị lên mạng. Sau đó ông nói: ba món đó là một.",
+      "angle": "Chơi chữ 'ba món hay một món' rồi lật về chuyện thứ nằm trong túi bạn hôm nay; chỉ dùng sự kiện và số liệu từ HISTORY, không dùng hình hay clip của buổi giới thiệu",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Steve Jobs debuts the iPhone - HISTORY", "url": "https://www.history.com/this-day-in-history/January-9/steve-jobs-debuts-the-iphone", "collectedAt": "2026-12-30T05:00:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 72, "basis": "inference", "reason": "Mốc kỷ niệm dễ chia sẻ, ai cũng có điện thoại"},
+        "emotion": {"score": 66, "basis": "inference", "reason": "Hoài niệm và bất ngờ nhẹ"},
+        "fit": {"score": 74, "basis": "inference", "reason": "Kiểu lịch sử kể hài, chỉ cần hình khối điện thoại"},
+        "production": {"score": 86, "basis": "inference", "reason": "Một vật chính, ba hình nhỏ hợp nhất thành một"}
+      }
+    },
+    {
+      "name": "Trái Đất gần Mặt Trời nhất đúng giữa mùa đông: ai bảo lạnh là do xa?",
+      "summary": "Space.com: Trái Đất qua điểm gần Mặt Trời nhất vào đầu tháng 1 mỗi năm, khoảng cách Mặt Trời thay đổi trong năm nhưng không gây ra mùa. Năm 2027 điểm này rơi vào 3/1 lúc 02:33 UTC (09:33 giờ Việt Nam), theo kết quả tìm kiếm dẫn US Naval Observatory (chưa mở trang gốc).",
+      "pillar": "Khoa học và sức khỏe",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Nhiều người tin mùa đông là lúc Trái Đất ở xa Mặt Trời",
+      "reason": "Dịp 3/1/2027, tiếp nối video 76 (Đông chí) theo hướng khác",
+      "hook": "Tháng này Trái Đất ôm sát Mặt Trời nhất cả năm. Vậy sao bạn vẫn run?",
+      "angle": "Chơi chữ 'gần mà vẫn lạnh' rồi lật về trục nghiêng; không nói số ngày trong tuần sai giờ, ghi rõ giờ UTC đổi sang giờ Việt Nam",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Perihelion: What is it and when does it occur? - Space.com", "url": "https://www.space.com/what-is-perihelion", "collectedAt": "2026-12-30T05:05:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 68, "basis": "inference", "reason": "Lầm tưởng phổ biến, dễ tranh luận"},
+        "emotion": {"score": 62, "basis": "inference", "reason": "Ồ bất ngờ"},
+        "fit": {"score": 76, "basis": "inference", "reason": "Quả cầu nhỏ và quả cầu lớn, như video 76"},
+        "production": {"score": 88, "basis": "inference", "reason": "Hai hình tròn và một trục nghiêng"}
+      }
+    },
+    {
+      "name": "Dry January: một tháng không rượu bia, nghiên cứu nói gì và không nói gì",
+      "summary": "Brown University (12/1/2026): tổng quan 16 nghiên cứu về Dry January, hơn 150.000 người tham gia, đăng ở Alcohol and Alcoholism; người nghỉ hẳn cả tháng tự báo cáo ngủ tốt hơn, tâm trạng tốt hơn, tập trung hơn; có cải thiện gan và huyết áp; chương trình bắt đầu ở Anh năm 2013; chỉ xét nghiên cứu ở Anh; một số ít người không nghỉ nổi thì uống nhiều hơn sau đó. Phần lớn là tự báo cáo.",
+      "pillar": "Khoa học và sức khỏe",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Sau Tết dương, nhiều người đặt mục tiêu bớt rượu bia",
+      "reason": "Dịp tháng 1; hợp tinh thần mục tiêu năm mới nhưng khác video 59 và 117",
+      "hook": "Bạn nghỉ rượu một tháng và thấy khỏe hơn. Nghiên cứu nói đúng, nhưng chỉ một phần.",
+      "angle": "Phân biệt 'tự thấy khỏe' với 'đo được khỏe'; không khuyên uống hay không uống, không đùa trên người nghiện",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Trying Dry January? - Brown University", "url": "https://www.brown.edu/news/2026-01-12/dry-january", "collectedAt": "2026-12-30T05:10:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 70, "basis": "inference", "reason": "Chủ đề tháng 1 nhiều người quan tâm"},
+        "emotion": {"score": 60, "basis": "inference", "reason": "Tò mò, hơi tự soi mình"},
+        "fit": {"score": 66, "basis": "inference", "reason": "Kiểu khoa học đời thường, nhưng đề tài rượu cần kể nhẹ"},
+        "production": {"score": 80, "basis": "inference", "reason": "Lịch 31 ô và một ly hình khối"}
+      }
+    },
+    {
+      "name": "Từ của năm 2026: từ điển cũng lo về AI",
+      "summary": "Smithsonian Magazine 7/12/2026: Oxford chọn 'slopaganda' (dùng nhiều hơn 1.300%), Collins chọn 'mogging' (tăng 210%), Dictionary.com chọn 'maxxing', Cambridge chọn 'human'; Merriam-Webster chọn 'agency' ngày 14/12 theo tin các báo khác. Bài Smithsonian mới đọc phần đầu.",
+      "pillar": "Ngôn ngữ, tiếng lóng",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Thích biết thế giới đang dùng từ gì, nhất là chuyện AI",
+      "reason": "Cuối năm; khác video 113 vì là từ điển tiếng Anh",
+      "hook": "Từ điển Oxford chọn từ của năm là một từ ghép của 'rác' và 'tuyên truyền'. Đoán xem rác gì?",
+      "angle": "Chơi chữ hai nghĩa của 'agency' (cơ quan, quyền tự quyết) rồi kể từng từ; không nêu người cụ thể; Merriam-Webster chưa đọc bài gốc nên chỉ nói khi nguồn đã mở",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "The 2026 Words of the Year - Smithsonian Magazine", "url": "https://www.smithsonianmag.com/smart-news/the-2026-words-of-the-year-are-here-from-slopaganda-to-maxxing-the-choices-highlight-angst-in-the-age-of-ai-180989992/", "collectedAt": "2026-12-30T05:15:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 66, "basis": "inference", "reason": "Dễ bình luận 'từ của năm tôi là gì'"},
+        "emotion": {"score": 64, "basis": "inference", "reason": "Buồn cười, hơi lo"},
+        "fit": {"score": 78, "basis": "inference", "reason": "Kiểu ngôn ngữ và chơi chữ hai nghĩa"},
+        "production": {"score": 82, "basis": "inference", "reason": "Chữ lớn trên hình khối"}
+      }
+    },
+    {
+      "name": "Đại hàn 20/1: tiết rét lớn nhất, nhưng lại nằm sát Tết",
+      "summary": "VTC News 21/12/2026: tiết Đại hàn 2027 bắt đầu thứ Tư 20/1/2027 (13 tháng Chạp) khoảng 14 giờ 29 giờ Việt Nam khi Mặt Trời đến kinh độ hoàng đạo 300 độ; kéo đến 3/2; Lập xuân sáng 4/2; là tiết thứ 24, cuối cùng trong hệ thống 24 tiết khí; tiết này gồm cả 23 tháng Chạp.",
+      "pillar": "Dịp sắp tới",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Biết Đông chí, ít người biết tiết nào lạnh theo lịch cũ",
+      "reason": "Tiếp nối video 76 (Đông chí) và 90 (tháng Chạp)",
+      "hook": "Lịch cũ có một tiết tên là 'rét lớn', và nó đến đúng lúc bạn đang lo mua đồ Tết.",
+      "angle": "Kể bằng chuyện 24 tiết là 24 mốc của Mặt Trời chứ không theo trăng; không dự báo thời tiết cụ thể, chỉ nói quan niệm truyền thống",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Tiết Đại hàn 2027 bắt đầu vào ngày nào? - VTC News", "url": "https://vtcnews.vn/tiet-dai-han-2027-bat-dau-vao-ngay-nao-ar1058520.html", "collectedAt": "2026-12-30T05:20:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 58, "basis": "inference", "reason": "Dịp có hạn nhưng sức hút vừa"},
+        "emotion": {"score": 56, "basis": "inference", "reason": "Dịu, gần gũi"},
+        "fit": {"score": 70, "basis": "inference", "reason": "Kiểu văn hóa và dịp sắp tới"},
+        "production": {"score": 86, "basis": "inference", "reason": "Vòng tròn 24 mốc và Mặt Trời"}
+      }
+    },
+    {
+      "name": "Setsubun 3/2: ném đậu đuổi quỷ, và cuộn sushi không được nói chuyện",
+      "summary": "Nippon.com (1/2/2026): Setsubun diễn ra quanh 3/2, ngày trước khởi đầu mùa xuân theo lịch cũ; mamemaki là ném đậu nành rang đuổi oni và hô 'Oni wa soto, fuku wa uchi'; có nhà ăn số đậu bằng tuổi hoặc thêm một hạt; ehōmaki là cuộn sushi ăn nguyên cuộn, im lặng, được quảng bá rộng từ thập niên 1990; nguồn gốc mamemaki được cho là từ nghi lễ cổ Trung Hoa.",
+      "pillar": "Văn hóa và lễ hội thế giới",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Mê văn hóa Nhật, thích điều lạ nhưng có lý",
+      "reason": "Dịp 3/2, ngay trước Tết nên hợp bối cảnh lễ hội; khác video 105 (xin vía)",
+      "hook": "Ở Nhật, có một ngày bạn ném đậu vào người đóng vai quỷ rồi ăn một cuộn sushi mà không được nói câu nào.",
+      "angle": "Chơi chữ 'mame' (đậu) rồi kể hai tục lệ; không kể truyền thuyết Kurama là sự thật lịch sử vì nguồn chưa chốt",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Setsubun: Japan's Bean-Throwing Festival - Nippon.com", "url": "https://www.nippon.com/en/articles/-/19453", "collectedAt": "2026-12-30T05:25:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 68, "basis": "inference", "reason": "Dễ chia sẻ, hình ảnh vui"},
+        "emotion": {"score": 66, "basis": "inference", "reason": "Vui, lạ"},
+        "fit": {"score": 74, "basis": "inference", "reason": "Kiểu văn hóa thế giới; nhân vật quỷ hình khối"},
+        "production": {"score": 82, "basis": "inference", "reason": "Một con quỷ hình khối, vài hạt đậu"}
+      }
+    },
+    {
+      "name": "Bà Bertha Benz đi 180 km không xin phép, vì sao chiếc xe mới bán được?",
+      "summary": "Mercedes-Benz Group: ngày 29/1/1886 Carl Benz nộp bằng sáng chế số 37435 cho xe chạy bằng động cơ khí đốt, được coi là 'giấy khai sinh của ô tô'; xe công bố ra phố tháng 7/1886; tháng 8/1888 bà Bertha cùng hai con (15 và 14 tuổi) lái từ Mannheim đến Pforzheim, quãng đường khoảng 180 km cả đi lẫn về, không báo chồng. Nguồn của hãng nên tự nhận 'first'; nguồn khác ghi chiếc xe có thể không phải xe đầu tiên của loại nào.",
+      "pillar": "Lịch sử kể hài",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Thích chuyện người đi trước làm chuyện liều",
+      "reason": "Dịp 29/1; kho chưa có chuyện ô tô",
+      "hook": "Chiếc xe đầu tiên có bằng sáng chế, nhưng chưa ai dám đi xa. Cho đến một ngày bà vợ lấy xe đi mà không nói với chồng.",
+      "angle": "Cú lật 'đứa con của người khác mới là người chạy thử'; ghi rõ nguồn của hãng, không tuyên bố 'xe đầu tiên của lịch sử loài người'",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Benz Patent Motor Car: The first automobile (1885-1886) - Mercedes-Benz Group", "url": "https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html", "collectedAt": "2026-12-30T05:30:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 66, "basis": "inference", "reason": "Chuyện có nhân vật, có cú lật"},
+        "emotion": {"score": 68, "basis": "inference", "reason": "Ngưỡng mộ, hài nhẹ"},
+        "fit": {"score": 76, "basis": "inference", "reason": "Kiểu lịch sử kể hài, xe ba bánh hình khối"},
+        "production": {"score": 78, "basis": "inference", "reason": "Một chiếc xe ba bánh và con đường"}
+      }
+    },
+    {
+      "name": "Thức khuya 'trả thù': vì sao mệt mà vẫn không đi ngủ?",
+      "summary": "Harvard Health (14/4/2026) về nghiên cứu đăng ở tạp chí Sleep ngày 6/3/2026: 280 người lớn (79% phụ nữ) theo dõi giấc ngủ hai tuần; người hay trì hoãn giờ ngủ ngủ ít hơn 50-60 phút mỗi đêm, buồn ngủ gấp đôi hôm sau, tâm trạng xấu hơn; 'social jetlag' dồn bù cuối tuần. Cỡ mẫu nhỏ, đa số nữ.",
+      "pillar": "Tâm lý hài",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Công việc xong mà vẫn thức khuya lướt điện thoại để lấy lại thời gian của mình",
+      "reason": "Hợp kỳ nghỉ cuối năm và đầu tháng 1; khác video 88 (nghỉ mà thấy có lỗi)",
+      "hook": "Bạn không buồn ngủ. Bạn đang đòi lại cái ngày hôm nay đã bị lấy mất.",
+      "angle": "Chơi chữ 'trả thù' rồi lật về người bị thiệt là chính mình; ghi rõ khảo sát 280 người và không phải kết luận cho mọi người",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "When your brain takes revenge at bedtime - Harvard Health", "url": "https://www.health.harvard.edu/sleep/when-your-brain-takes-revenge-at-bedtime", "collectedAt": "2026-12-30T05:35:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 78, "basis": "inference", "reason": "Đúng nỗi đau 18-44 tuổi, dễ gắn bạn bè"},
+        "emotion": {"score": 72, "basis": "inference", "reason": "Đồng cảm, bật cười"},
+        "fit": {"score": 76, "basis": "inference", "reason": "Kiểu tâm lý hài, ngôi bạn"},
+        "production": {"score": 82, "basis": "inference", "reason": "Đồng hồ, ngón tay lướt, ánh sáng điện thoại"}
+      }
+    },
+    {
+      "name": "Chunyun: cuộc di chuyển người lớn nhất năm, bạn đang ở chỗ nào trong đó?",
+      "summary": "Reuters (16/2/2026, số của Tết 2026): Chunyun của Trung Quốc là đợt di chuyển người hằng năm lớn nhất thế giới; năm đó dự kiến kỷ lục 9,5 tỷ lượt đi nội địa trong 40 ngày (năm trước khoảng 9,02 tỷ); đường sắt chở 1,01 tỷ lượt đến 10/2; Reuters ghi cách thống kê được đổi từ 2023 để gồm cả đường cao tốc. Số liệu Tết 2027 chưa công bố.",
+      "pillar": "Chuyện lạ và kỷ lục",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Ai về quê ăn Tết đều hiểu cảnh chen chúc, muốn biết ở nước khác ra sao",
+      "reason": "Trước Tết 2027; nối tiếp video 112 (sợ về quê) và 97 (vé tàu)",
+      "hook": "Mỗi dịp Tết, ở một nước có số lượt đi lại gấp mấy chục lần dân số nước đó. Đoán xem là nước nào.",
+      "angle": "Kể bằng so sánh với dân số Việt Nam; luôn ghi số là của Tết 2026 và là dự kiến, không nói là số 2027, và lưu ý đổi cách thống kê từ 2023",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "trung bình",
+      "candidateIds": [],
+      "sources": [
+        {"title": "Factbox-China's Lunar New Year travel rush - Reuters qua Yahoo", "url": "https://www.yahoo.com/news/articles/factbox-chinas-lunar-travel-rush-010438602.html", "collectedAt": "2026-12-30T05:40:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 66, "basis": "inference", "reason": "Số lớn dễ gây bất ngờ, hợp dịp Tết"},
+        "emotion": {"score": 60, "basis": "inference", "reason": "Tò mò, hơi choáng"},
+        "fit": {"score": 68, "basis": "inference", "reason": "Kiểu chuyện lạ và số liệu"},
+        "production": {"score": 74, "basis": "inference", "reason": "Dòng người hình khối cần nhiều hình nhỏ"}
+      }
+    },
+    {
+      "name": "100 năm cuộc gọi xuyên Đại Tây Dương: lần đầu nói chuyện qua biển",
+      "summary": "HISTORY.com: ngày 7/1/1927, cuộc gọi chính thức đầu tiên xuyên Đại Tây Dương diễn ra khi chủ tịch AT&T gọi thư ký Bưu điện Anh trên đường dây thương mại mới. Trang chỉ có một đoạn ngắn; kết quả tìm kiếm còn nói có cuộc gọi thử trước đó (1926) nên cần kiểm nguồn.",
+      "pillar": "Lịch sử kể hài",
+      "audience": "Người 18-44 tuổi",
+      "audienceInsight": "Cuộc gọi quốc tế giờ miễn phí qua ứng dụng, khác hẳn trăm năm trước",
+      "reason": "Mốc 100 năm 7/1/2027",
+      "hook": "Cuộc gọi đầu tiên qua Đại Tây Dương không phải là chuyện gì quan trọng. Nó là một cuộc gọi chào hỏi.",
+      "angle": "Chỉ nói 'cuộc gọi chính thức đầu tiên', không nói giá cước hay chi tiết chưa mở nguồn gốc",
+      "format": "Video dọc 2 phút",
+      "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+      "complexity": "thấp",
+      "candidateIds": [],
+      "sources": [
+        {"title": "First Transatlantic Telephone Call - HISTORY", "url": "https://www.history.com/speeches/first-transatlantic-telephone-call", "collectedAt": "2026-12-30T05:45:00Z"}
+      ],
+      "criteria": {
+        "engagement": {"score": 52, "basis": "inference", "reason": "Mốc kỷ niệm nhưng ít liên quan cá nhân"},
+        "emotion": {"score": 54, "basis": "inference", "reason": "Dịu, tò mò"},
+        "fit": {"score": 62, "basis": "inference", "reason": "Kiểu lịch sử kể hài, nhưng nguồn mỏng"},
+        "production": {"score": 78, "basis": "inference", "reason": "Hai hình người và đường dây qua biển"}
+      }
+    }
+  ]
+}

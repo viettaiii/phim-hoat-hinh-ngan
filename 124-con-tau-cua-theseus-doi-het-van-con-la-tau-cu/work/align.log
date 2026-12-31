@@ -1,0 +1,67 @@
+59 cụm, 0.190 s/từ, cụm lệch tốc độ nhiều nhất: [(0.75, 'có còn là bạn bây giờ không?'), (0.76, 'Vì vật liệu?'), (0.88, 'Con tàu bên phải,')] [(1.58, 'không,'), (2.28, 'Theo Wikipedia,'), (2.46, 'Theo Wikipedia,')]
+0 39 Một con tàu đã thay hết ván.
+54 60 Hỏi:
+60 97 nó còn là con tàu cũ không?
+119 191 Câu hỏi này đã làm các triết gia đau đầu từ rất lâu.
+209 263 Nó có tên là Con tàu của Theseus.
+281 309 Theo Wikipedia,
+317 368 nguồn của câu chuyện là sử gia Plutarch.
+386 476 Ông kể rằng người Athens giữ gìn con tàu của vị anh hùng Theseus.
+495 525 Mỗi khi có tấm ván mục,
+536 579 họ lại thay bằng một tấm ván mới.
+596 613 Đến một ngày,
+617 664 không còn tấm ván cũ nào trên tàu.
+681 729 Và các triết gia bắt đầu cãi nhau.
+747 764 Một bên nói:
+764 793 vẫn là con tàu cũ,
+800 831 vì nó có cùng hình dáng,
+831 847 cùng vị trí,
+847 863 cùng lịch sử.
+882 900 Một bên nói:
+906 915 không,
+924 979 vì không còn mảnh gỗ nào của con tàu ban đầu.
+995 1067 Rồi một triết gia thời sau thêm vào một câu hỏi khó hơn.
+1086 1112 Theo Wikipedia,
+1121 1140 đó là Hobbes,
+1144 1205 trong một cuốn sách năm một nghìn sáu trăm năm mươi lăm.
+1224 1300 Giả sử có người nhặt tất cả những tấm ván cũ đã bỏ đi,
+1312 1357 rồi dựng lên một con tàu thứ hai.
+1375 1417 Bây giờ có hai con tàu cạnh nhau.
+1437 1499 Một con tàu có lịch sử liên tục nhưng toàn ván mới.
+1515 1550 Một con tàu toàn ván cũ,
+1558 1599 nhưng đã bị tháo ra rồi dựng lại.
+1617 1628 Câu hỏi:
+1637 1694 con tàu nào mới là con tàu của Theseus?
+1713 1743 Mình không có đáp án.
+1762 1798 Và nếu có ai nói chắc chắn,
+1808 1867 bạn nên hỏi họ chắc chắn dựa vào điều gì.
+1885 1939 Bởi vì câu hỏi này không hỏi về con tàu.
+1958 1969 Nó hỏi:
+1969 2012 một thứ là chính nó vì cái gì?
+2031 2044 Vì vật liệu?
+2049 2065 Vì hình dáng?
+2074 2104 Hay vì câu chuyện nối liền?
+2123 2164 Giờ thử nối nó sang đời thường.
+2183 2219 Bạn có một thói quen cũ.
+2238 2272 Mỗi năm bạn thay một chút:
+2280 2311 năm nay đổi giờ ngủ,
+2318 2350 năm sau đổi cách làm việc,
+2355 2393 năm sau nữa đổi cách nói chuyện.
+2411 2433 Mười năm sau,
+2441 2481 không có thói quen nào còn nguyên.
+2499 2534 Vậy bạn của mười năm sau,
+2543 2573 có còn là bạn bây giờ không?
+2590 2623 Mình để câu hỏi ở đó.
+2642 2665 Con tàu bên trái,
+2674 2702 giữ lịch sử liên tục.
+2712 2732 Con tàu bên phải,
+2739 2772 giữ chính những tấm ván cũ.
+2789 2819 Bạn chọn con tàu nào,
+2819 2836 và vì sao?
+NGHE LẠI 1.8-3.2s (chia đều theo số từ): Hỏi: nó còn là con tàu cũ không?
+NGHE LẠI 24.9-26.4s (chia đều theo số từ): Một bên nói: vẫn là con tàu cũ,
+NGHE LẠI 26.7-28.8s (chia đều theo số từ): vì nó có cùng hình dáng, cùng vị trí, cùng lịch sử.
+NGHE LẠI 65.3-67.1s (chia đều theo số từ): Nó hỏi: một thứ là chính nó vì cái gì?
+NGHE LẠI 67.7-68.8s (cắt theo khoảng lặng ngắn): Vì vật liệu? Vì hình dáng?
+NGHE LẠI 93.0-94.5s (chia đều theo số từ): Bạn chọn con tàu nào, và vì sao?
+Đã tách 6 cụm dài (> 46 ký tự); còn 65 cụm.

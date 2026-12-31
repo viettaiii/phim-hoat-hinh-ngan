@@ -1,0 +1,244 @@
+{
+ "request": "Lô 10 đề tài chia nhóm, đăng 28/12/2026 đến Tết 6/2/2027, tất cả kiểu mix (skill 2.2)",
+ "improvements": [
+  "Kiểu mix chạy 'tất cả 19 kiểu', không hỏi lại như lô 26/12",
+  "Chưa mở Google Year in Search gốc, bài Cốc Cốc và Kantar gốc, bài báo Psychological Science gốc",
+  "Bảng đường đi nhật thực NASA bị cắt ở phần đầu khi đọc; chưa mở bản đồ",
+  "youtube-rss và user-data vẫn bỏ qua, chưa có số liệu TikTok, Facebook, YouTube; ứng viên collect hôm nay gần như toàn tin báo và trang Wikipedia nhiễu"
+ ],
+ "topics": [
+  {
+   "name": "Mùng 1 Tết, Mặt Trời đeo nhẫn ở Nam Mỹ còn Việt Nam đang đêm",
+   "summary": "Nhật thực hình khuyên ngày 6/2/2027 (UT), trùng mùng 1 Tết Đinh Mùi. NASA (Espenak): bóng nhật thực quét từ Thái Bình Dương qua nam Nam Mỹ; thời lượng tại đường trung tâm khoảng 6-7 phút. Giờ nhật thực rơi vào đêm theo giờ Việt Nam nên không thấy (suy luận).",
+   "pillar": "Khoa học, thiên văn",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích chuyện trùng hợp với Tết, muốn biết vì sao mình không thấy",
+   "reason": "Dịp trùng mùng 1 Tết; chưa có video nhật thực trong kho",
+   "hook": "Mùng 1 Tết, Mặt Trời đeo nhẫn. Chỉ tiếc người đeo nhẫn cho bạn xem lại ở bên kia Trái Đất.",
+   "angle": "Hình khối: Trái Đất tròn, hai nửa ngày đêm; giải thích vì sao hình khuyên mà không thành thực toàn phần (Mặt Trăng ở xa), không đùa trên giới tính",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Path of the Annular Solar Eclipse of 2027 Feb 06 - NASA Eclipse (Espenak)", "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Feb06Apath.html", "collectedAt": "2026-12-27T03:30:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 62, "basis": "inference", "reason": "Gắn Tết nên dễ chia sẻ, nhưng thiên văn có người xem hẹp"},
+    "emotion": {"score": 66, "basis": "inference", "reason": "Ngạc nhiên, tiếc vì không thấy"},
+    "fit": {"score": 76, "basis": "inference", "reason": "Kiểu 5 và 2, hình tròn gánh trò, đã có hai video thiên văn đạt"},
+    "production": {"score": 85, "basis": "inference", "reason": "Ba hình tròn và một vòng quỹ đạo"}
+   }
+  },
+  {
+   "name": "Ông Công ông Táo: cá chép chở ai lên trời?",
+   "summary": "23 tháng Chạp năm Bính Ngọ là thứ Bảy 30/1/2027. Nhà nghiên cứu văn hóa Trần Đình Sơn (VnExpress 2020): thả cá chép là phương tiện đưa ông Táo về trời theo quan niệm dân gian, không phải phóng sinh theo nghĩa Phật giáo. Ông Công là thần đất, ông Táo là thần bếp.",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Năm nào cũng làm nhưng ít người biết ai là ai",
+   "reason": "Dịp 30/1; kho chưa có video ông Công ông Táo",
+   "hook": "Ông Táo lên trời bằng cá chép, vậy năm nào cũng có ai chở hộ ông Công?",
+   "angle": "Chơi chữ hai ông một bà rồi lật về thần đất, thần nhà, thần bếp; nhắc thả cá chép vào túi ni lông là sai",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Nhà nghiên cứu văn hóa Trần Đình Sơn: Không nên thả cá chép ngày ông Công, ông Táo - Báo Đầu tư (VnExpress 17/01/2020)", "url": "https://baodautu.vn/nha-nghien-cuu-van-hoa-tran-dinh-son-khong-nen-tha-ca-chep-ngay-ong-cong-ong-tao-d114714.html", "collectedAt": "2026-12-27T03:40:00Z"},
+    {"title": "Ông Công ông Táo 2027 ngày nào - FPT Shop", "url": "https://fptshop.com.vn/tin-tuc/for-gamers/ong-cong-ong-tao-2027-ngay-nao-218372", "collectedAt": "2026-12-27T03:42:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 70, "basis": "inference", "reason": "Dịp gần, dễ gửi cho người nhà, chơi chữ hai ông một bà"},
+    "emotion": {"score": 68, "basis": "inference", "reason": "Hoài niệm, buồn cười"},
+    "fit": {"score": 78, "basis": "inference", "reason": "Kiểu 9 và 3, đã có video Giao thừa và xin vía đạt"},
+    "production": {"score": 85, "basis": "inference", "reason": "Cá, bếp, hình khối đơn giản"}
+   }
+  },
+  {
+   "name": "Burns Night 25/1: bữa tối thơ và món ruột cừu của người Scotland",
+   "summary": "25/1 là ngày sinh thi sĩ Robert Burns (1759). Theo Đại học Stirling, bữa Burns đầu tiên do chín người bạn tổ chức ở Burns Cottage (Alloway) năm 1801 nhân giỗ năm năm của ông, có haggis; sau đó chuyển sang ngày sinh. Haggis là tim, gan, phổi cừu băm với hành, yến mạch, nhồi trong dạ dày. Nguồn khác ghi bữa đầu 1802 do nhầm ngày sinh.",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích món lạ nghe ghê nhưng có chuyện phía sau",
+   "reason": "Dịp 25/1; kho chưa có văn hóa Scotland",
+   "hook": "Có nước tổ chức tiệc để đọc thơ cho món ăn nghe trước khi đem nó ra cắt.",
+   "angle": "Kể bữa tiệc ra đời từ một lần họp bạn giỗ, lật về chuyện ngày tổ chức đầu tiên các nguồn lệch nhau",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "A Brief History of Burns Night - University of Stirling", "url": "https://blog.stir.ac.uk/a-brief-history-of-burns-night/", "collectedAt": "2026-12-27T03:35:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 58, "basis": "inference", "reason": "Văn hóa nước ngoài ít liên quan trực tiếp, nhưng món lạ dễ gây tò mò"},
+    "emotion": {"score": 60, "basis": "inference", "reason": "Tò mò, hơi rùng mình"},
+    "fit": {"score": 68, "basis": "inference", "reason": "Kiểu 5, hình khối món ăn và bàn tiệc, đã có video xin vía các nước"},
+    "production": {"score": 82, "basis": "inference", "reason": "Bàn tiệc, nồi, quyển thơ"}
+   }
+  },
+  {
+   "name": "Người kéo xà 12.345 lần trong 24 giờ vào ngày 31/1",
+   "summary": "Guinness (11/12/2026): Enrique Zapata (Mexico) kéo xà 12.345 lần trong 24 giờ ngày 31/1/2026 sau hơn năm năm tập; David Rush mặc 125 áo thun khi chạy bán marathon (16/5); ngoài ra tượng sô-cô-la dài 55,27 m, 22 toa nặng 160 kg mỗi toa.",
+   "pillar": "Chuyện lạ và kỷ lục",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Đầu năm ai cũng đặt mục tiêu, xem kỷ lục để thấy mục tiêu mình nhỏ đến đâu",
+   "reason": "Bảng kỷ lục năm 2026 vừa công bố; nối với mùa quyết tâm đầu năm",
+   "hook": "Đầu năm bạn hứa tập 10 cái hít xà. Có người hứa 12.345 cái, và làm thật.",
+   "angle": "So mục tiêu của bạn với kỷ lục; lật về câu của người giữ kỷ lục: năm năm tập và cả một đội",
+   "format": "Video dọc 90 giây đến 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Best world records of 2026 - Guinness World Records (11/12/2026)", "url": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair", "collectedAt": "2026-12-27T03:32:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 68, "basis": "inference", "reason": "Số lớn gây ngạc nhiên, gắn đầu năm dễ bình luận mục tiêu của mình"},
+    "emotion": {"score": 70, "basis": "inference", "reason": "Ngưỡng mộ, buồn cười"},
+    "fit": {"score": 74, "basis": "inference", "reason": "Kiểu 3 và 6, số lớn đã là kiểu hình đã chốt"},
+    "production": {"score": 84, "basis": "inference", "reason": "Thanh xà và con số đếm"}
+   }
+  },
+  {
+   "name": "79% hay 51%: hai khảo sát Tết, hai con số, ai nói đúng?",
+   "summary": "Kantar (2.938 người, 2026): 79% định chi nhiều hơn cho Tết 2027, 6% định cắt giảm. Cốc Cốc (1.319 người): 51% tăng, 33% giữ nguyên, 16% cắt giảm; nhóm 18-29 tuổi tăng cao nhất, 61%. Theo bài Tạp chí Tiếp thị & Gia đình 23/12/2026; hai khảo sát khác mẫu và cách hỏi.",
+   "pillar": "Tiền bạc đời thường",
+   "audience": "Người 25-44 tuổi",
+   "audienceInsight": "Sắp Tết, đang tính chi tiêu, thích biết con số có đáng tin không",
+   "reason": "Hai con số lệch nhau là cú lật; dạy đọc khảo sát; Tết 6/2",
+   "hook": "Hỏi cùng một câu về Tết mà ra hai kết quả: 79% và 51%. Ai nói dối?",
+   "angle": "Không ai nói dối: khác số người, khác cách hỏi; nói cỡ mẫu và không đại diện, không đưa lời khuyên tiền bạc",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Hơn một nửa người Việt dự định tăng chi tiêu Tết 2027, sàn online tăng tốc - Tạp chí Tiếp thị & Gia đình (23/12/2026)", "url": "https://tiepthigiadinh.vn/hon-mot-nua-nguoi-viet-du-dinh-tang-chi-tieu-tet-2027-san-online-tang-toc-d38324.html", "collectedAt": "2026-12-27T03:30:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 66, "basis": "inference", "reason": "Gắn tiền và Tết, câu hỏi ai đúng dễ bình luận"},
+    "emotion": {"score": 58, "basis": "inference", "reason": "Tò mò, hơi lo về chi tiêu"},
+    "fit": {"score": 72, "basis": "inference", "reason": "Kiểu 3 và 8, đã có video 87 và 89 về số tiền"},
+    "production": {"score": 80, "basis": "inference", "reason": "Hai cột số và hai nhóm người đứng"}
+   }
+  },
+  {
+   "name": "Dịch cabin: nhờ cả mạng phiên dịch câu nói vòng của sếp",
+   "summary": "Tuổi Trẻ 14/12/2026 giải nghĩa slang 2026: dịch cabin (nhờ mọi người giải mã ý thật sau câu nói vòng vo), dự án ma (kế hoạch nói mãi không làm), ủ tê (quen tổn thương đến hết đau), ferrari cũ vẫn là ferrari, hey Siri tua về Chủ nhật. Lốp và lò vi sóng đã có video 113.",
+   "pillar": "Ngôn ngữ, tiếng lóng",
+   "audience": "Người 18-35 tuổi",
+   "audienceInsight": "Công sở nghe sếp nói bóng gió, gửi bạn xem để cùng giải mã",
+   "reason": "Slang cuối năm; kho đã có lốp, peak, manifest, chưa có dịch cabin và dự án ma",
+   "hook": "Sếp nói 'em xem lại giúp anh'. Cần phiên dịch cabin không?",
+   "angle": "Ba câu nói công sở, mỗi câu hai nghĩa, lật về nghĩa thật; không đùa giới tính",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Năm 2026 có gì hot: những câu nói, trend triệu view - Tuổi Trẻ (14/12/2026)", "url": "https://tuoitre.vn/nam-2026-co-gi-hot-diem-danh-nhung-cau-noi-trend-trieu-view-phu-song-mang-xa-hoi-100261213201422655.htm", "collectedAt": "2026-12-27T03:33:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 80, "basis": "inference", "reason": "Dễ gửi cho đồng nghiệp, chơi chữ hai nghĩa đúng khẩu vị 18+"},
+    "emotion": {"score": 72, "basis": "inference", "reason": "Buồn cười, đồng cảm"},
+    "fit": {"score": 82, "basis": "inference", "reason": "Kiểu 9 và 3, đúng nhóm đã có video 113"},
+    "production": {"score": 80, "basis": "inference", "reason": "Khung chat và bong bóng thoại"}
+   }
+  },
+  {
+   "name": "Mục tiêu năm mới: vì sao thích mới giữ lâu hơn quan trọng (tiếp nối video 59)",
+   "summary": "Cornell (Psychological Science, 15/7/2025; Woolley, Giurge, Fishbach): theo 2.000 người Mỹ cả năm, ai thấy mục tiêu vui và hấp dẫn thì giữ bền hơn; mục tiêu quan trọng hay đổi đời không giữ tốt hơn. Lặp lại ở Trung Quốc, kết quả tương tự. Thí nghiệm app: nhóm nghĩ app vui quét nhiều hơn 25%. Video 59 đã kể nghiên cứu Thụy Điển bỏ hay làm.",
+   "pillar": "Tâm lý hài",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Đầu năm hứa nhiều, tháng hai bỏ, muốn biết vì sao",
+   "reason": "Mùa quyết tâm; có góc mới khác video 59 (thích so với quan trọng)",
+   "hook": "Mục tiêu quan trọng nhất đời bạn lại là mục tiêu dễ bỏ nhất.",
+   "angle": "Hai tờ giấy dán tường: 'quan trọng' và 'vui'; lật vì nhóm 'vui' thắng; không nói là bệnh hay lời khuyên y khoa",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "newAngle": "Video 59 nói bỏ hay làm (nghiên cứu Thụy Điển); đề này nói thích so với quan trọng (nghiên cứu Cornell 2025)",
+   "candidateIds": [],
+   "sources": [
+    {"title": "The secret to resolutions? Enjoy the pursuit, not the outcome - Cornell Chronicle (16/7/2025)", "url": "https://news.cornell.edu/stories/2025/07/secret-resolutions-enjoy-pursuit-not-outcome", "collectedAt": "2026-12-27T03:25:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 72, "basis": "inference", "reason": "Đúng mùa quyết tâm, người xem tự đối chiếu mục tiêu của mình"},
+    "emotion": {"score": 70, "basis": "inference", "reason": "Đồng cảm, nhẹ nhõm"},
+    "fit": {"score": 70, "basis": "inference", "reason": "Kiểu 6 và 3, nhưng gần video 59 nên rủi ro lặp"},
+    "production": {"score": 84, "basis": "inference", "reason": "Hai tờ giấy và một bảng đo"}
+   }
+  },
+  {
+   "name": "Wikipedia 25 tuổi: sinh nhật 15/1/2001, nhưng khai sinh có thể là 2000",
+   "summary": "Wikipedia ra mắt 15/1/2001 (Wikipedia Day), là dự án phụ của Nupedia, thành lập 9/3/2000; Sanger đề xuất wiki 10/1/2001. Tới 11/2026: hơn 300 ngôn ngữ, hơn 69 triệu bài, hơn 2 tỉ lượt truy cập thiết bị mỗi tháng (theo trang Wikipedia tiếng Anh).",
+   "pillar": "Công nghệ và AI đời thường",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Ai cũng dùng, ít người biết nó không do chuyên gia viết đầu tiên",
+   "reason": "Sinh nhật 25 năm vào 15/1/2027; chuyện bất ngờ: bản đầu do chuyên gia viết thất bại, bản phụ thành công",
+   "hook": "Bách khoa toàn thư thành công nhất lịch sử khởi đầu là phương án dự phòng.",
+   "angle": "Kể như chiếc 'lốp dự phòng' thành xe chính (chơi chữ nhẹ, không nêu người thật còn sống ngoài tên đã công khai trong nguồn); nêu rõ nguồn là trang Wikipedia",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Wikipedia - Wikipedia (en)", "url": "https://en.wikipedia.org/wiki/Wikipedia", "collectedAt": "2026-12-27T03:50:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 62, "basis": "inference", "reason": "Quen thuộc, nhưng ít điều gây tranh luận"},
+    "emotion": {"score": 64, "basis": "inference", "reason": "Ngạc nhiên nhẹ, hoài niệm"},
+    "fit": {"score": 70, "basis": "inference", "reason": "Kiểu 8 và 5, dễ kể bằng hình khối"},
+    "production": {"score": 82, "basis": "inference", "reason": "Sách, cổng, con số tăng"}
+   }
+  },
+  {
+   "name": "Con tàu của Theseus: đổi hết ván rồi, còn là tàu cũ không?",
+   "summary": "Plutarch kể người Athens giữ con tàu của Theseus bằng cách thay dần ván mục; triết gia tranh cãi nó còn là con tàu cũ không. Hobbes (1655) hỏi thêm: nếu dùng ván cũ dựng tàu khác thì tàu nào là thật? Nguồn: Wikipedia. Lô trước đã trình, chưa được chọn.",
+   "pillar": "Đố vui và bạn chọn gì",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích câu đố không có đáp án, rủ bạn cãi",
+   "reason": "Evergreen; cú lật Hobbes dễ thành tranh luận",
+   "hook": "Thay hết từng chiếc ván, con tàu có còn là nó? Đếm xem bạn đổi bao nhiêu thứ rồi vẫn gọi là 'mình'.",
+   "angle": "Hai con tàu đứng cạnh nhau, người xem chọn bên nào; nối nhẹ sang thói quen cũ đổi dần mỗi năm",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Ship of Theseus - Wikipedia", "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus", "collectedAt": "2026-12-27T03:55:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 74, "basis": "inference", "reason": "Câu hỏi mở dễ bình luận, tương tự video Monty Hall nhưng có tranh luận"},
+    "emotion": {"score": 62, "basis": "inference", "reason": "Tò mò, suy ngẫm"},
+    "fit": {"score": 76, "basis": "inference", "reason": "Kiểu 7 và 8, hình khối con tàu"},
+    "production": {"score": 80, "basis": "inference", "reason": "Hai con tàu và các miếng ván"}
+   }
+  },
+  {
+   "name": "'2016 nói chuyện với 2026': trend ai cũng hỏi bản thân mười năm trước",
+   "summary": "Tuổi Trẻ 14/12/2026: trào lưu quay video bản thân năm 2016 hỏi bản thân 2026 về tình yêu, công việc, gia đình; có bản hài, bản xúc động. Còn trend 'Nếu cả đời không rực rỡ thì sao?' viral trên Threads.",
+   "pillar": "Trend và meme giải thích",
+   "audience": "Người 22-35 tuổi",
+   "audienceInsight": "Cuối năm hay nhìn lại, muốn thấy mình đã đi bao xa",
+   "reason": "Trend còn nóng cuối năm; ghép với video 99 tổng kết đã làm",
+   "hook": "Nếu bạn 2016 hỏi bạn 2026 có giàu chưa, bạn trả lời gì?",
+   "angle": "Hai chiếc ghế đối diện, bản 2016 hỏi, bản 2026 trả lời hài; không dẫn người thật làm trend",
+   "format": "Video dọc 90 giây đến 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "newAngle": "Video 99 nói vì sao thích tổng kết; đề này kể trend '2016 nói chuyện 2026' và chỉ hạn ở cuối tháng 12",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Năm 2026 có gì hot - Tuổi Trẻ (14/12/2026)", "url": "https://tuoitre.vn/nam-2026-co-gi-hot-diem-danh-nhung-cau-noi-trend-trieu-view-phu-song-mang-xa-hoi-100261213201422655.htm", "collectedAt": "2026-12-27T03:33:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 70, "basis": "inference", "reason": "Dễ gửi cho bạn cũ, người xem tự trả lời"},
+    "emotion": {"score": 74, "basis": "inference", "reason": "Hoài niệm, buồn cười xen xúc động"},
+    "fit": {"score": 66, "basis": "inference", "reason": "Kiểu 6 và 3, nhưng gần video 99 và 80 nên rủi ro lặp"},
+    "production": {"score": 78, "basis": "inference", "reason": "Hai chiếc ghế, đơn giản"}
+   }
+  }
+]
+}

@@ -1,0 +1,51 @@
+49 cụm, 0.190 s/từ, cụm lệch tốc độ nhiều nhất: [(0.77, 'Năm một nghìn chín trăm tám mươi mốt,'), (0.85, 'Và nếu chỉ được chọn số nguyên,'), (0.88, 'Cứ loại tiếp,')] [(1.33, 'Wikipedia ghi rằng Alain Ledoux là người đặt nền cho trò này.'), (1.48, 'Wikipedia giải thích bằng cách loại dần.'), (2.19, 'Theo Wikipedia,')]
+0 64 Có một trò chơi mà thông minh một chút thì thắng,
+74 108 thông minh quá thì thua.
+127 153 Luật chơi rất đơn giản.
+173 235 Mỗi người chọn một số bất kỳ từ không đến một trăm.
+252 298 Rồi lấy trung bình tất cả các số.
+316 390 Ai chọn gần hai phần ba của số trung bình đó nhất thì thắng.
+408 433 Theo Wikipedia,
+441 505 trò này tên là "đoán hai phần ba của trung bình".
+523 549 Giờ bạn thử chơi nhé.
+568 603 Bạn nghĩ mọi người chọn bừa,
+612 646 nên trung bình khoảng năm mươi.
+665 727 Hai phần ba của năm mươi là khoảng ba mươi ba.
+744 785 Nhưng nếu mọi người cũng nghĩ như bạn,
+794 828 họ sẽ chọn ba mươi ba.
+846 919 Thì hai phần ba của ba mươi ba là khoảng hai mươi hai.
+939 956 Rồi mười lăm,
+960 974 rồi mười,
+979 989 rồi bảy.
+1007 1035 Con số cứ nhỏ dần,
+1044 1093 như bạn đi xuống cầu thang không có đáy.
+1112 1171 Wikipedia giải thích bằng cách loại dần.
+1189 1223 Dù tất cả chọn một trăm,
+1231 1303 hai phần ba trung bình cũng chỉ là sáu mươi sáu phẩy bảy.
+1321 1381 Vì vậy chọn số lớn hơn đó chắc chắn thua.
+1399 1420 Loại số đó đi,
+1430 1497 thì mức cao nhất còn lại là bốn mươi bốn phẩy bốn.
+1516 1531 Cứ loại tiếp,
+1538 1573 cuối cùng chỉ còn lại số không.
+1590 1651 Số không chính là điểm cân bằng của trò chơi.
+1669 1708 Nhưng có một điều kiện lớn.
+1724 1768 Ai cũng phải nghĩ sâu tới mức đó,
+1779 1830 và tin rằng người khác cũng nghĩ sâu như vậy.
+1849 1903 Nếu đám đông không nghĩ tới bậc cuối cùng,
+1909 1942 chọn số không sẽ thua.
+1958 2002 Đó là chỗ trò chơi này thú vị.
+2020 2061 Bạn không chơi với một con số,
+2061 2118 bạn chơi với những người đang đoán bạn nghĩ gì.
+2137 2228 Wikipedia ghi rằng Alain Ledoux là người đặt nền cho trò này.
+2245 2280 Năm một nghìn chín trăm tám mươi mốt,
+2290 2369 ông dùng nó để phân thắng thua trên một tạp chí trò chơi của Pháp,
+2386 2422 với khoảng bốn nghìn độc giả.
+2441 2453 Về sau,
+2460 2560 nhà nghiên cứu Rosemarie Nagel dùng nó để đo "độ sâu lập luận" của người chơi.
+2579 2613 Và nếu chỉ được chọn số nguyên,
+2622 2656 mọi số khác dần biến mất,
+2661 2688 chỉ còn không hoặc một.
+2706 2808 Chọn không có lợi khi bạn đoán ít nhất một phần tư số người chơi cũng chọn không.
+2826 2852 Còn không thì chọn một.
+2870 2900 Vậy bạn chọn số mấy?
+NGHE LẠI 67.3-70.6s (chia đều theo số từ): Bạn không chơi với một con số, bạn chơi với những người đang đoán bạn nghĩ gì.

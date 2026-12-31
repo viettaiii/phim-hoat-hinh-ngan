@@ -1,0 +1,244 @@
+{
+ "request": "Lô 10 đề tài thứ hai ngày 27/12, đăng 28/12/2026 đến giữa tháng 2/2027, tất cả kiểu mix (skill 2.2)",
+ "improvements": [
+  "Kiểu mix chạy 'tất cả 19 kiểu', không hỏi lại",
+  "Bị chặn Cloudflare: loc.gov (Bell và Gray), kqed.org (Groundhog Day): chỉ có tóm tắt tìm kiếm nên bỏ đề Groundhog Day",
+  "Tin lừa đảo Tết (pháo hoa Công an, vé xe, lì xì, đổi tiền) đã đọc bản Công an phường Xuân Đài (Đắk Lắk) 22/12/2026, nhưng các dạng đã có video 65, 103, 106 nên không đề xuất lại",
+  "Ứng viên collect lần hai vẫn gần như toàn tin báo và trang Wikipedia nhiễu, không có số đo cho đề nào",
+  "Bài Scientific American 2013 và bài Nagel/Ledoux trên Wikipedia chưa mở nguồn gốc học thuật"
+ ],
+ "topics": [
+  {
+   "name": "Năm Mùi: Việt Nam gọi dê, Nhật gọi cừu, vì sao cùng một con giáp?",
+   "summary": "Wikipedia (Goat zodiac): chữ Hán 羊 (yáng) chỉ cả dê lẫn cừu; tiếng Việt 'mùi' thì rõ ràng là dê; Nhật gọi hitsuji là cừu; Hàn, Mông Cổ, Philippines là cừu; ở Trung Quốc miền nam nghiêng về dê, miền bắc nghiêng về cừu. Năm Đinh Mùi bắt đầu mùng 1 Tết 6/2/2027.",
+   "pillar": "Ngôn ngữ, tiếng lóng",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Năm nào cũng nghe 'năm con dê', ít người biết ở nước khác là con cừu",
+   "reason": "Dịp Tết; kho chưa có chuyện con giáp",
+   "hook": "Bạn sinh năm con dê. Bạn bè Nhật nói bạn sinh năm con cừu. Ai đúng?",
+   "angle": "Chơi chữ hai nghĩa của một chữ Hán rồi lật về mỗi nước đọc một kiểu; không nói tính cách theo con giáp, không tử vi",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Goat (zodiac) - Wikipedia", "url": "https://en.wikipedia.org/wiki/Goat_(zodiac)", "collectedAt": "2026-12-27T04:20:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 74, "basis": "inference", "reason": "Dịp Tết, dễ gửi cho bạn bè cùng tuổi, chơi chữ hai nghĩa"},
+    "emotion": {"score": 68, "basis": "inference", "reason": "Buồn cười, bất ngờ"},
+    "fit": {"score": 80, "basis": "inference", "reason": "Kiểu 9 và 5, hai con vật gánh trò"},
+    "production": {"score": 84, "basis": "inference", "reason": "Một chữ lớn và hai con vật"}
+   }
+  },
+  {
+   "name": "Sao Mộc sáng nhất năm đêm 10 và 11/2: mùng 5 và mùng 6 Tết",
+   "summary": "in-the-sky.org: Sao Mộc đối xung 11/2/2027 lúc 07:21 giờ Việt Nam (00:21 UTC), gần Trái Đất nhất 10/2; ở chòm sư tử, thấy từ khoảng 18 giờ đến 5 giờ sáng (tính cho Nha Trang), cao nhất khoảng nửa đêm. Sao Mộc đi lùi từ 13/12/2026 đến 13/4/2027. Tiếp nối video 109 (Galileo và sao Mộc).",
+   "pillar": "Khoa học, thiên văn",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Kỳ nghỉ Tết nhìn lên trời, muốn biết sao sáng kia là gì",
+   "reason": "Đúng kỳ nghỉ Tết; dễ xem bằng mắt thường",
+   "hook": "Đêm mùng 5 Tết, ngôi sao sáng nhất trên trời không phải sao. Nó là hành tinh đang đi lùi.",
+   "angle": "Giải thích đối xung và đi lùi bằng hai vòng quay, mượn chiếc xe vượt xe; nhắc video 109",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "newAngle": "Video 109 kể Galileo tưởng ba chấm cạnh sao Mộc là sao; đề này kể vì sao sao Mộc sáng nhất đêm 10-11/2 và đi lùi",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Jupiter at opposition - In-The-Sky.org (11/2/2027)", "url": "https://in-the-sky.org/news.php?id=20270211_12_100", "collectedAt": "2026-12-27T04:25:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 64, "basis": "inference", "reason": "Gắn kỳ nghỉ Tết, nhưng thiên văn có người xem hẹp"},
+    "emotion": {"score": 68, "basis": "inference", "reason": "Ngạc nhiên, muốn ra ngắm"},
+    "fit": {"score": 78, "basis": "inference", "reason": "Kiểu 2 và 5, hai video thiên văn trước đã đạt"},
+    "production": {"score": 85, "basis": "inference", "reason": "Hai vòng tròn quay"}
+   }
+  },
+  {
+   "name": "Con thằn lằn ngủ 300 giấc mỗi đêm: não ngủ mà người vẫn thức",
+   "summary": "Max Planck (7/12/2026, công bố trên Nature): thằn lằn bờm Úc có chu kỳ ngủ khoảng 2 phút, khoảng 300 chu kỳ mỗi đêm; melatonin bật nhịp não ngủ ngay cả khi hành vi chưa ngủ; hành vi ngủ và nhịp não ngủ có thể tách nhau.",
+   "pillar": "Khoa học và sức khỏe",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Ai cũng mệt và thiếu ngủ, thích chuyện lạ về giấc ngủ",
+   "reason": "Nghiên cứu mới tháng 12/2026, nguồn gốc là viện nghiên cứu",
+   "hook": "Có một loài ngủ 300 giấc mỗi đêm, mỗi giấc hai phút. Bạn ngủ một giấc dài mà vẫn mệt.",
+   "angle": "So một đêm của bạn (năm sáu chu kỳ) với một đêm của thằn lằn; lật về hai thứ tưởng một: tư thế ngủ và nhịp não ngủ; không khuyên chữa mất ngủ",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "When the brain sleeps but the animal is awake - Max Planck Institute for Brain Research (7/12/2026)", "url": "https://maxplanckneuroscience.org/when-the-brain-sleeps-but-the-animal-is-awake/", "collectedAt": "2026-12-27T04:30:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 68, "basis": "inference", "reason": "Chuyện ngủ nhiều người quan tâm, so sánh với bản thân dễ bình luận"},
+    "emotion": {"score": 66, "basis": "inference", "reason": "Ngạc nhiên, buồn cười"},
+    "fit": {"score": 76, "basis": "inference", "reason": "Kiểu 5 và 8, đã có video 83 khoa học cơ thể đạt"},
+    "production": {"score": 80, "basis": "inference", "reason": "Con thằn lằn và vòng chu kỳ"}
+   }
+  },
+  {
+   "name": "Đoán số bằng 2/3 trung bình: vì sao đáp án lý thuyết là 0 mà ai cũng chọn khác",
+   "summary": "Wikipedia: trò chơi chọn số 0 đến 100, thắng là số gần nhất 2/3 trung bình mọi người chọn; đáp án cân bằng lý thuyết là 0; Alain Ledoux dùng năm 1981 trên tạp chí Jeux et Stratégie; Rosemarie Nagel (1995) dùng để đo độ sâu lập luận.",
+   "pillar": "Đố vui và bạn chọn gì",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích trò chọn số và muốn biết người khác chọn gì",
+   "reason": "Evergreen; người xem tự chơi ở phần bình luận",
+   "hook": "Mỗi người chọn một số. Ai chọn gần hai phần ba trung bình thì thắng. Bạn chọn số mấy?",
+   "angle": "Ba lớp nghĩ: 50, 33, 22, ... về 0; ghi rõ không dùng số liệu cuộc thi báo Financial Times vì chưa kiểm; kêu gọi bình luận số bạn chọn",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Guess 2/3 of the average - Wikipedia", "url": "https://en.wikipedia.org/wiki/Guess_2/3_of_the_average", "collectedAt": "2026-12-27T04:22:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 80, "basis": "inference", "reason": "Người xem chơi và bình luận số của mình"},
+    "emotion": {"score": 64, "basis": "inference", "reason": "Tò mò, thích thắng"},
+    "fit": {"score": 78, "basis": "inference", "reason": "Kiểu 7 và 8, bậc thang các số, tương tự kiểu đố vui hình"},
+    "production": {"score": 82, "basis": "inference", "reason": "Dãy số giảm dần"}
+   }
+  },
+  {
+   "name": "Valentine 14/2: ba ông thánh cùng tên và một nhà thơ đổi hết",
+   "summary": "History.com: Giáo hội Công giáo công nhận ít nhất ba thánh tên Valentine tử đạo thế kỷ 3; huyền thoại linh mục Valentine cưới lén cho các cặp thanh niên bị cấm cưới, và lá thư ký 'From your Valentine'; nguồn gốc từ lễ Lupercalia của La Mã chỉ là một giả thuyết, sự thật mơ hồ.",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-35 tuổi",
+   "audienceInsight": "14/2 ai cũng nghe, ít người biết chuyện thánh Valentine mơ hồ",
+   "reason": "Dịp 14/2, ngay sau Tết; kho chưa có Valentine",
+   "hook": "Ngày của tình yêu bắt đầu từ một ông thánh bị chém đầu. Mà có tới ba ông cùng tên.",
+   "angle": "Hài kể ba 'ứng viên' cho một chức danh; lật vì không ai chắc ông nào; không đùa giới tính",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "History of Valentine's Day - HISTORY.com (cập nhật 6/2/2026)", "url": "https://www.history.com/articles/history-of-valentines-day", "collectedAt": "2026-12-27T04:35:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 74, "basis": "inference", "reason": "Dịp hẹn hò, dễ gửi cho người yêu hoặc bạn thân"},
+    "emotion": {"score": 66, "basis": "inference", "reason": "Buồn cười, hơi bất ngờ"},
+    "fit": {"score": 74, "basis": "inference", "reason": "Kiểu 3 và 5, nhưng sát nhiều video hẹn hò đã làm ở kho chung"},
+    "production": {"score": 82, "basis": "inference", "reason": "Ba hình người, trái tim"}
+   }
+  },
+  {
+   "name": "14/2/1876: cùng một ngày hai người nộp giấy cho cái điện thoại",
+   "summary": "Wikipedia (Elisha Gray và Alexander Bell): ngày 14/2/1876 luật sư của Gray nộp caveat về điện thoại, cùng ngày luật sư của Bell nộp đơn bằng sáng chế; 19/2 văn phòng sáng chế hoãn đơn của Bell ba tháng; trang cảnh báo có thể có nội dung nghiên cứu gốc. Trang loc.gov bị chặn.",
+   "pillar": "Lịch sử, dân gian",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích chuyện trùng hợp ngày 14/2, và ai thật sự phát minh",
+   "reason": "Ngày 14/2 trùng Valentine; kho chưa có chuyện phát minh điện thoại",
+   "hook": "Ngày Valentine 1876, hai người cùng chạy tới văn phòng sáng chế. Thứ họ cầm là cái điện thoại.",
+   "angle": "Cuộc chạy đua giữa hai người; lật vì đơn của Gray là caveat chứ không phải đơn sáng chế; nêu thứ tự nộp còn tranh cãi",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Elisha Gray and Alexander Bell telephone controversy - Wikipedia", "url": "https://en.wikipedia.org/wiki/Elisha_Gray_and_Alexander_Bell_telephone_controversy", "collectedAt": "2026-12-27T04:36:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 66, "basis": "inference", "reason": "Chuyện phát minh gây tranh luận 'ai đúng'"},
+    "emotion": {"score": 62, "basis": "inference", "reason": "Tò mò, hơi bực"},
+    "fit": {"score": 70, "basis": "inference", "reason": "Kiểu 8 và 5, đã có video 101 Lumière kể lịch sử đạt"},
+    "production": {"score": 76, "basis": "inference", "reason": "Hai người chạy, hai tờ giấy"}
+   }
+  },
+  {
+   "name": "Đi làm lại sau Tết: kỳ nghỉ nạp pin chỉ giữ được bao lâu?",
+   "summary": "Scientific American (2013, Hilda Bastian) tóm tắt tổng quan de Bloom 2009: kỳ nghỉ giảm kiệt sức và bệnh vặt nhưng tác dụng nhỏ và phai trong khoảng 12 ngày đến một tháng; nghiên cứu về nghỉ phép còn nhiều hạn chế, phần lớn là kỳ nghỉ 10 đến 14 ngày mùa hè. Kỳ nghỉ Tết 2027 nghỉ 4/2 đến hết 10/2, đi làm lại 11/2.",
+   "pillar": "Tâm lý hài",
+   "audience": "Người 22-44 tuổi",
+   "audienceInsight": "Sắp hết Tết, ngày đầu đi làm lại uể oải",
+   "reason": "Dịp đi làm lại 11/2/2027",
+   "hook": "Tết nghỉ bảy ngày để nạp pin. Pin nạp đầy rồi, nó chạy được mấy hôm?",
+   "angle": "Đồng hồ pin tụt dần; kết quả nhỏ và phai nhanh; không chẩn đoán, không khuyên bỏ việc",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "newAngle": "Video 88 nói nghỉ mà thấy có lỗi, 78 nói chờ Tết thì lâu; đề này nói hiệu quả nghỉ phai nhanh sau khi quay lại",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Vacation fade-out: Back to work with a thud? - Scientific American blog (7/8/2013)", "url": "https://www.scientificamerican.com/blog/absolutely-maybe/vacation-fade-out-back-to-work-with-a-thud/", "collectedAt": "2026-12-27T04:37:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 76, "basis": "inference", "reason": "Ai đi làm cũng thấy, dễ gửi cho đồng nghiệp ngày đi làm lại"},
+    "emotion": {"score": 72, "basis": "inference", "reason": "Đồng cảm, buồn cười"},
+    "fit": {"score": 76, "basis": "inference", "reason": "Kiểu 6 và 3, nhưng gần video 78 và 88"},
+    "production": {"score": 84, "basis": "inference", "reason": "Cục pin tụt dần"}
+   }
+  },
+  {
+   "name": "Lì xì: truyền thuyết quỷ Suì và đồng tiền làm nó sợ",
+   "summary": "Truyện dân gian Trung Quốc do UCSD đăng: quỷ Suì (岁, 'năm') mỗi giao thừa sờ đầu trẻ đang ngủ; người ta giữ trẻ thức ('thủ tuế'); đứa bé chơi với đồng tiền gói giấy đỏ, ánh sáng phản chiếu khiến quỷ bỏ chạy. Đây là truyền thuyết, không có bằng chứng lịch sử về thời điểm hình thành. Nhà nghiên cứu Nguyễn Hùng Vĩ giải thích 'lì xì' đọc chệch từ 'lợi thị' (theo kết quả tìm kiếm, chưa mở bài).",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Năm nào cũng lì xì, ít người biết tích",
+   "reason": "Dịp Tết; kho có lì xì lừa đảo và tiếng lóng, chưa có nguồn gốc lì xì",
+   "hook": "Bao lì xì bạn đưa năm nào cũng chỉ để dọa một con quỷ tên là 'Năm'.",
+   "angle": "Chơi chữ 'Suì' vừa là năm vừa là quỷ; nói rõ là truyền thuyết nhiều bản, không nói đó là lịch sử",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "The Story of Demon Suì - UCSD (Jordan, China Resources)", "url": "https://pages.ucsd.edu/~dkjordan/chin/chtales/story281.html", "collectedAt": "2026-12-27T04:38:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 72, "basis": "inference", "reason": "Dịp Tết, chơi chữ 'năm', dễ gửi cho người nhà"},
+    "emotion": {"score": 68, "basis": "inference", "reason": "Hoài niệm, buồn cười"},
+    "fit": {"score": 76, "basis": "inference", "reason": "Kiểu 9 và 3, đã có video 104, 105 Tết đạt"},
+    "production": {"score": 82, "basis": "inference", "reason": "Bao đỏ, đồng xu, bóng quỷ"}
+   }
+  },
+  {
+   "name": "Mèo Donut điếc mà kêu to nhất thế giới (từ lô 26/12, chưa được chọn)",
+   "summary": "18/12/2026 mèo Siberia điếc tên Donut (4 tuổi, Nottingham, Anh) được Guinness công nhận mèo nhà có tiếng kêu lớn nhất, 82,7 decibel, ngang máy hút bụi; ngày kiểm tra chưa đạt mức tối thiểu 80 decibel, chủ thu âm sau đó và Guinness xác nhận (VnExpress theo BBC).",
+   "pillar": "Chuyện lạ và kỷ lục",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích chuyện đáng yêu có cú bất ngờ",
+   "reason": "Kỷ lục mới 18/12/2026",
+   "hook": "Con mèo không nghe được gì lại là con mèo kêu to nhất thế giới.",
+   "angle": "Chi tiết ngày đo chính thức chưa đủ 80 decibel, thu âm sau mới đạt 82,7",
+   "format": "Video dọc 90 giây đến 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "thấp",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Mèo điếc lập kỷ lục về tiếng kêu lớn nhất thế giới - VnExpress (theo BBC)", "url": "https://vnexpress.net/meo-diec-lap-ky-luc-ve-tieng-keu-lon-nhat-the-gioi-5158191.html", "collectedAt": "2026-12-26T07:35:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 66, "basis": "inference", "reason": "Mèo dễ chia sẻ, chuyện tin ngắn"},
+    "emotion": {"score": 72, "basis": "inference", "reason": "Dễ thương, ngạc nhiên"},
+    "fit": {"score": 70, "basis": "inference", "reason": "Kiểu 5, con vật hoạt hình; gần video mèo nhảy dù"},
+    "production": {"score": 82, "basis": "inference", "reason": "Con mèo và thước đo decibel"}
+   }
+  },
+  {
+   "name": "Bánh vua ngày 6/1: cắn trúng hạt đậu là may (từ lô 26/12, chưa được chọn)",
+   "summary": "Hiển linh 6/1: người Pháp ăn galette des rois có giấu vật nhỏ (fève), ai cắn trúng làm vua trong ngày (Sortiraparis). Nguồn gốc từ lễ Saturnalia La Mã là giả thuyết, các nguồn không thống nhất; chỉ có một nguồn.",
+   "pillar": "Văn hóa và lễ hội thế giới",
+   "audience": "Người 18-44 tuổi",
+   "audienceInsight": "Thích tập tục lạ so với Tết mình",
+   "reason": "Đúng ngày 6/1",
+   "hook": "Ở Pháp, cắn trúng thứ cứng trong bánh là chuyện may. Ở nhà bạn, cắn trúng xương là chuyện xui.",
+   "angle": "Chơi chữ cắn trúng may hay xui, rồi lật sang tập tục chọn 'vua'; nguồn gốc Saturnalia ghi là giả thuyết",
+   "format": "Video dọc 2 phút",
+   "platforms": ["TikTok", "Facebook", "YouTube Shorts"],
+   "complexity": "trung bình",
+   "candidateIds": [],
+   "sources": [
+    {"title": "Epiphany: why do we eat a galette des rois on January 6? - Sortiraparis", "url": "https://www.sortiraparis.com/en/where-to-eat-in-paris/food-events/articles/236843-epiphany-what-is-celebrated-on-this-day-and-why-do-we-eat-a-galette-des-rois-on-january-6", "collectedAt": "2026-12-26T08:00:00Z"}
+   ],
+   "criteria": {
+    "engagement": {"score": 56, "basis": "inference", "reason": "Văn hóa xa với phần đông người xem Việt"},
+    "emotion": {"score": 62, "basis": "inference", "reason": "Tò mò, vui"},
+    "fit": {"score": 64, "basis": "inference", "reason": "Kiểu 5, cần nguồn thứ hai về nguồn gốc"},
+    "production": {"score": 72, "basis": "inference", "reason": "Chiếc bánh tròn, vương miện"}
+   }
+  }
+ ]
+}

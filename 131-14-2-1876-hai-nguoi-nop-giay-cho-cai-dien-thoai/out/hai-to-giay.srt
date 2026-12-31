@@ -1,0 +1,192 @@
+1
+00:00:00,000 --> 00:00:02,400
+Cùng một ngày, hai người gõ cửa cùng một văn phòng,
+
+2
+00:00:02,767 --> 00:00:03,667
+vì cùng một chiếc điện thoại.
+
+3
+00:00:04,267 --> 00:00:06,567
+Ngày đó là 14 tháng Hai năm 1876.
+
+4
+00:00:07,200 --> 00:00:08,700
+Đây là một cuộc chạy đua mà đến
+
+5
+00:00:08,700 --> 00:00:10,367
+nay người ta vẫn cãi nhau ai tới trước.
+
+6
+00:00:11,000 --> 00:00:13,400
+Mình dựa vào trang Wikipedia về vụ tranh cãi này.
+
+7
+00:00:13,933 --> 00:00:15,067
+Trang này tự ghi rằng nó
+
+8
+00:00:15,067 --> 00:00:16,167
+có thể có nghiên cứu gốc,
+
+9
+00:00:16,533 --> 00:00:18,400
+nên mình chỉ nêu những mốc nó kể rõ ràng.
+
+10
+00:00:19,033 --> 00:00:22,200
+Hai nhân vật là Alexander Graham Bell và Elisha Gray.
+
+11
+00:00:22,800 --> 00:00:24,533
+Cả hai đều đang tìm cách gửi nhiều tín
+
+12
+00:00:24,533 --> 00:00:26,267
+hiệu cùng lúc trên một sợi dây điện báo.
+
+13
+00:00:26,867 --> 00:00:27,800
+Ngày 11 tháng Hai,
+
+14
+00:00:28,200 --> 00:00:30,400
+Gray vẽ sơ đồ một chiếc điện thoại vào sổ tay.
+
+15
+00:00:30,967 --> 00:00:31,600
+Ba ngày sau,
+
+16
+00:00:31,833 --> 00:00:33,767
+luật sư của Gray nộp lên văn phòng sáng chế
+
+17
+00:00:33,767 --> 00:00:35,733
+của Mỹ một tờ giấy kèm sơ đồ tương tự.
+
+18
+00:00:36,367 --> 00:00:38,233
+Cũng ngày hôm đó, luật sư của Bell nộp đơn
+
+19
+00:00:38,233 --> 00:00:39,333
+xin sáng chế về điện báo,
+
+20
+00:00:39,700 --> 00:00:41,133
+trong đó có cả việc truyền tiếng nói.
+
+21
+00:00:41,733 --> 00:00:43,400
+Hai tờ giấy, một ngày, một văn phòng.
+
+22
+00:00:44,033 --> 00:00:45,667
+Nhưng đây là chi tiết nhiều người bỏ qua.
+
+23
+00:00:46,267 --> 00:00:48,567
+Tờ giấy của Gray không phải đơn xin sáng chế.
+
+24
+00:00:49,200 --> 00:00:50,133
+Nó là một "caveat",
+
+25
+00:00:50,333 --> 00:00:52,433
+tạm hiểu là thông báo giữ chỗ cho một ý tưởng.
+
+26
+00:00:53,067 --> 00:00:54,867
+Còn tờ của Bell là đơn xin sáng chế thật.
+
+27
+00:00:55,500 --> 00:00:56,833
+Vì vậy, ngày 19 tháng Hai,
+
+28
+00:00:57,200 --> 00:00:58,567
+văn phòng hoãn đơn của Bell ba tháng
+
+29
+00:00:58,567 --> 00:01:00,100
+để Gray có thời gian nộp đơn đầy đủ.
+
+30
+00:01:00,733 --> 00:01:02,767
+Nhưng sau đó một quan chức đã hủy việc hoãn này.
+
+31
+00:01:03,400 --> 00:01:05,133
+Lý do: có vẻ như đơn của Bell đến
+
+32
+00:01:05,133 --> 00:01:06,433
+trước đơn của Gray khoảng hai giờ.
+
+33
+00:01:07,067 --> 00:01:08,700
+Tuy vậy, chính trang này nói rằng điều
+
+34
+00:01:08,700 --> 00:01:09,733
+đó cũng còn bị tranh cãi.
+
+35
+00:01:10,367 --> 00:01:12,333
+Bell được cấp bằng sáng chế ngày 7 tháng Ba.
+
+36
+00:01:12,933 --> 00:01:13,767
+Và ngày 10 tháng Ba,
+
+37
+00:01:14,000 --> 00:01:15,267
+cả Bell lẫn người phụ tá đều
+
+38
+00:01:15,267 --> 00:01:17,633
+ghi vào sổ câu nói nổi tiếng: "Watson, lại đây,
+
+39
+00:01:17,933 --> 00:01:18,500
+tôi muốn gặp anh".
+
+40
+00:01:19,133 --> 00:01:20,767
+Còn chuyện ai đúng ai sai trong vụ này,
+
+41
+00:01:21,033 --> 00:01:22,733
+có người cáo buộc, có người bác bỏ,
+
+42
+00:01:23,000 --> 00:01:23,833
+và mình không kết luận.
+
+43
+00:01:24,433 --> 00:01:26,200
+Điều mình muốn bạn nhớ là chi tiết nhỏ này.
+
+44
+00:01:26,800 --> 00:01:28,100
+Một người nộp thông báo giữ chỗ,
+
+45
+00:01:28,333 --> 00:01:30,900
+một người nộp đơn xin sáng chế, trong cùng một ngày.
+
+46
+00:01:31,500 --> 00:01:33,900
+Một tờ giấy, một ngày, có thể đổi cả lịch sử.
+
+47
+00:01:34,533 --> 00:01:35,733
+Nếu bạn đứng ở quầy hôm đó,
+
+48
+00:01:36,033 --> 00:01:37,267
+bạn sẽ đóng dấu tờ nào trước?
+
